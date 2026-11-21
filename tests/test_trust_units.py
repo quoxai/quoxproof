@@ -121,13 +121,32 @@ def test_jcs_combines_surrogate_pairs_held_as_two_code_points():
     assert ei.value.code == "DUPLICATE_KEY"
 
 
-def test_parse_utc_time_matches_the_reference_date_rules():
+def test_parse_utc_time_strict_profile():
+    # Draft Addendum 2 rule 1: strict RFC 3339 UTC, epoch nanoseconds, full precision.
     assert parse_utc_time("1970-01-01T00:00:00Z") == 0
-    assert parse_utc_time("2026-01-01T00:00:00.9999Z") == 1767225600999
-    assert parse_utc_time("2026-02-30T00:00:00Z") == 1772409600000  # rolls over, as V8 does
-    assert parse_utc_time("2026-01-01T24:00:00Z") == 1767312000000
-    for bad in ("2026-13-01T00:00:00Z", "2026-01-01T24:00:01Z", "2026-01-01T23:59:60Z", "2026-01-32T00:00:00Z", "x", None):
-        assert parse_utc_time(bad) is None
+    assert parse_utc_time("2026-01-01T00:00:00.9999Z") == 1767225600999900000
+    assert parse_utc_time("2026-01-01T00:00:00.000000001Z") == 1767225600000000001
+    assert parse_utc_time("2024-02-29T00:00:00Z") == 1709164800000000000  # leap year
+    assert parse_utc_time("2000-02-29T00:00:00Z") is not None  # divisible by 400
+    for bad in (
+        "2026-13-01T00:00:00Z",
+        "2026-01-01T24:00:01Z",
+        "2026-01-01T23:59:60Z",
+        "2026-01-32T00:00:00Z",
+        "2026-02-30T00:00:00Z",  # no rollover
+        "2026-02-29T00:00:00Z",  # 2026 is not a leap year
+        "1900-02-29T00:00:00Z",  # divisible by 100, not 400
+        "2026-01-01T24:00:00Z",  # no hour 24
+        "2026-01-01T00:00:00.0000000001Z",  # at most 9 fraction digits
+        "2026-01-01T00:00:00+00:00",
+        "2026-01-01T00:00:00z",
+        "2026-01-01t00:00:00Z",
+        "2026-01-01T00:00Z",
+        "\u0662026-01-01T00:00:00Z",  # non-ASCII digit
+        "x",
+        None,
+    ):
+        assert parse_utc_time(bad) is None, bad
 
 
 def test_profile_dispatch_and_stubs():

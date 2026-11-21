@@ -73,7 +73,7 @@ def test_ts_and_python_agree_on_every_vector(ts_results):
             if py != ts_results[group].get(v["name"]):
                 mismatches.append((group, v["name"], py, ts_results[group].get(v["name"])))
     counted = len(ts_results["jcs"]) + len(ts_results["keyset"]) + len(ts_results["envelope"])
-    assert counted == len(JCS_VECTORS) + len(KEYSET_CASES) + len(ENVELOPE_CASES) == 107
+    assert counted == len(JCS_VECTORS) + len(KEYSET_CASES) + len(ENVELOPE_CASES) == 165
     assert not mismatches, "\n".join(str(m) for m in mismatches)
 
 
