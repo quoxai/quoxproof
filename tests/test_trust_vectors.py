@@ -86,13 +86,18 @@ def test_jcs_producer_rules(vec):
 
 @pytest.mark.parametrize("vec", JCS_VECTORS)
 def test_jcs_profile_dispatch_agrees(vec):
-    from quoxproof.jcs import parse_jcs_json
+    from quoxproof.jcs import JcsError, parse_jcs_json
     from quoxproof.profiles import canonicalize_for_profile
 
-    if not vec["producer"].get("accept"):
-        pytest.skip("producer refuses this input; covered by test_jcs_producer_rules")
-    value = parse_jcs_json(vec["input_json_text"]) if "input_json_text" in vec else untag(vec["input"])
-    assert canonicalize_for_profile("jcs-rfc8785", value) == vec["jcs"]["output"]
+    try:
+        value = parse_jcs_json(vec["input_json_text"]) if "input_json_text" in vec else untag(vec["input"])
+        got = {"output": canonicalize_for_profile("jcs-rfc8785", value)}
+    except JcsError as e:
+        got = {"reject": e.code}
+    if vec["producer"].get("accept"):
+        assert got == {"output": vec["jcs"]["output"]}
+    else:
+        assert got == {"reject": vec["producer"]["reject"]}
 
 
 # --- legacy profiles ----------------------------------------------------------
