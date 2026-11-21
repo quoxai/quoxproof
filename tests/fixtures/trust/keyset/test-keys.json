@@ -78,6 +78,13 @@
       "public_key": "az2Vwf3DUpSLhK-Z1vgZ23EGymBK9MtUfVP5j_YzK2c",
       "public_key_hex": "6b3d95c1fdc352948b84af99d6f819db7106ca604af4cb547d53f98ff6332b67",
       "key_id": "6b3d95c1fdc35294"
+    },
+    {
+      "name": "frac",
+      "seed_hex": "a56cd25978f6f8de41f7d4f276eafe5e6c5f9fbaef53d7774b0abe7f43f5e757",
+      "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+      "public_key_hex": "871652cbc49b4cd9d9f6d1238cea6f96b5a44c8816746c8f49e332b78aac6454",
+      "key_id": "871652cbc49b4cd9"
     }
   ]
 }

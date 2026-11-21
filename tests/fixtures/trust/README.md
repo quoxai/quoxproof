@@ -106,15 +106,16 @@ libraries are tools only, pinned in `tools/xcheck/package.json` (`npm ci` there 
 | canon/jcs | `canon/jcs/escapes.json` | 6 |
 | canon/jcs | `canon/jcs/structure.json` | 9 |
 | canon/jcs | `canon/jcs/reject.json` | 7 |
-| keyset | `keyset/cases.json` | 27 |
-| envelope | `envelope/cases.json` | 11 |
+| canon/jcs | `canon/jcs/depth.json` | 12 |
+| keyset | `keyset/cases.json` | 63 |
+| envelope | `envelope/cases.json` | 21 |
 
 Also: `keyset/test-keys.json` (seeds, public keys, key_ids) and `keyset/keyset-valid.json` (the
 signed key set plus its exact signed bytes).
 
 ### Independent cross-checks (run on every generate and --check)
 
-- canon/jcs: 58 of 69 vectors are accepted under plain RFC 8785; all 58 are byte-identical with `canonicalize@5.1.0` (Samuel Erdtman, RFC 8785 co-author). 34 expectations are also asserted against literal text copied from RFC 8785 (Appendix B table, 3.2.3 output, 3.2.4 UTF-8 hex, 3.2.3 sort order). Rejected vectors and what the package does with them:
+- canon/jcs: 63 of 81 vectors are accepted under plain RFC 8785; all 63 are byte-identical with `canonicalize@5.1.0` (Samuel Erdtman, RFC 8785 co-author). 34 expectations are also asserted against literal text copied from RFC 8785 (Appendix B table, 3.2.3 output, 3.2.4 UTF-8 hex, 3.2.3 sort order). Rejected vectors and what the package does with them:
   - `numbers/rfc8785_b_7fffffffffffffff`: ours NON_FINITE; canonicalize throws: NaN is not allowed
   - `numbers/rfc8785_b_7ff0000000000000`: ours NON_FINITE; canonicalize throws: Infinity is not allowed
   - `numbers/num_neg_infinity`: ours NON_FINITE; canonicalize throws: Infinity is not allowed
@@ -126,49 +127,85 @@ signed key set plus its exact signed bytes).
   - `reject/nan`: ours NON_FINITE; canonicalize throws: NaN is not allowed
   - `reject/infinity`: ours NON_FINITE; canonicalize throws: Infinity is not allowed
   - `reject/lone_surrogate_in_array`: ours LONE_SURROGATE; canonicalize throws: Lone surrogate is not allowed
-- envelope: 27 CBOR encodings (protected headers, Sig_structures, COSE_Sign1) are byte-identical with `cbor-x@1.6.9` and decode to the intended structure with both `cbor-x` and `cborg@4.5.8` (strict mode).
+  - `depth/parse_array_129`: ours DEPTH_EXCEEDED; canonicalize n/a (parse-time rule; the depth limit is the draft's own, RFC 8785 sets none)
+  - `depth/parse_object_129`: ours DEPTH_EXCEEDED; canonicalize n/a (parse-time rule; the depth limit is the draft's own, RFC 8785 sets none)
+  - `depth/parse_mixed_129`: ours DEPTH_EXCEEDED; canonicalize n/a (parse-time rule; the depth limit is the draft's own, RFC 8785 sets none)
+  - `depth/parse_129_in_second_member`: ours DEPTH_EXCEEDED; canonicalize n/a (parse-time rule; the depth limit is the draft's own, RFC 8785 sets none)
+  - `depth/canon_array_129`: ours DEPTH_EXCEEDED; canonicalize emits "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+  - `depth/canon_object_129`: ours DEPTH_EXCEEDED; canonicalize emits "{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":0}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+  - `depth/canon_empty_leaf_129`: ours DEPTH_EXCEEDED; canonicalize emits "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+- canon/jcs depth: the 128 limit is the draft's own (Addendum 2 rule 3); RFC 8785 sets none, so `canonicalize` emits the in-memory depth-129 values that we reject (asserted).
+- envelope: 51 CBOR encodings (protected headers, Sig_structures, COSE_Sign1) are byte-identical with `cbor-x@1.6.9` and decode to the intended structure with both `cbor-x` and `cborg@4.5.8` (strict mode). Two observed library behaviours are asserted, not hidden:
+  - `cborg` drops a leading U+FEFF from text strings (`cbor-x` keeps it). Rule 4 pins KEEP; the 3 encodings where `cborg` differs are asserted to differ by exactly that (a stripped label that collides keeps the last value).
+  - Neither library rejects invalid UTF-8 in a text string (both substitute U+FFFD). The 3 encodings carrying one are asserted to decode leniently in both and to be refused by a fatal WHATWG `TextDecoder`; they are not byte-compared (neither library can encode them).
 - keys: Ed25519 seed derivation and signing are checked against RFC 8032 section 7.1 TEST 1 first.
 
 ### canon/jcs format
 
 `{ profile: "jcs-rfc8785", group, independent_check, input_encoding, result_shape, vectors: [{name, source, input | input_json_text, jcs, producer}] }`
 
-- `input` is tagged JSON: `{"$f64": "<16 hex>"}` is the IEEE 754 double with those big-endian bits; `{"$utf16": [units]}` is that exact UTF-16 string. `input_json_text` is parsed strictly (duplicate member names rejected).
+- `input` is tagged JSON: `{"$f64": "<16 hex>"}` is the IEEE 754 double with those big-endian bits; `{"$utf16": [units]}` is that exact UTF-16 string; `{"$nest": {"depth": D, "container": "array"|"object", "leaf": <tagged>}}` is the leaf wrapped in D containers (`[x]` or `{"a": x}`), so a deep value does not deepen the vector file itself. `input_json_text` is parsed strictly (duplicate member names rejected).
 - `jcs` is what plain RFC 8785 produces: `{output, utf8_hex}` or `{reject: CODE}`. A third-party JCS verifier must match it.
 - `producer` adds the draft section 1 producer rules (reject non-NFC strings and member names): `{accept: true}` (bytes unchanged) or `{reject: CODE}`.
-- Codes: `DUPLICATE_KEY`, `NON_FINITE`, `LONE_SURROGATE`, `NON_NFC`.
+- Codes: `DUPLICATE_KEY`, `NON_FINITE`, `LONE_SURROGATE`, `NON_NFC`, `DEPTH_EXCEEDED`.
+- Depth (draft Addendum 2 rule 3): parse and canonicalise both refuse nesting deeper than 128 with `DEPTH_EXCEEDED`, in plain JCS too. Depth counts enclosing arrays and objects, the container itself included: a scalar is 0, `[]` is 1, `[[]]` is 2.
 - Note: the RFC 8785 section 3.2.3 sort sample contains U+FB33, which is not NFC, so our producers refuse it even though plain JCS accepts it. Verifiers compute plain JCS; producers refuse.
 
 ### keyset and envelope format
 
 Each vector is `{name, description, inputs, expected_result_code, expected_notes, expected_warnings}`.
 
-- keyset `inputs`: `{keyset | null, pinned_roots, last_seen_seq | null, trusted_time_authorities, artifact}`; `artifact` is `{alg, key_id, purpose, sig, signed_bytes_hex, signed_bytes_source, claimed_time, embedded_public_key?, time_proof?}`. Keys and signatures are base64url without padding. Times are RFC 3339 UTC.
+- keyset `inputs`: `{keyset | null, pinned_roots, last_seen_seq | null, trusted_time_authorities, artifact}`; `artifact` is `{alg, key_id, purpose, sig, signed_bytes_hex, signed_bytes_source, claimed_time, embedded_public_key?, time_proof?}`. Keys and signatures are base64url without padding. Times follow the strict profile below.
 - envelope `inputs`: the same context plus `purpose`, `claimed_time` and `envelope`: `{form: "json", json: {message, signature: {canon, alg, key_id, sig}}}` or `{form: "cose_sign1", cose_hex, diagnostic}`.
 - Time proofs here are `test-time-statement-v0` (a test TSA key signs jcs({digest_alg, digest: sha256(signed bytes), time})). This is a P1 STAND-IN: real RFC 3161 TSR vectors come in P4, and log inclusion proofs in P6.
 - All keys are TEST ONLY (fixed public seeds, see `keyset/test-keys.json`). Never production.
+
+### Pinned rules (draft Addendum 2)
+
+- Times (`issued_at`, `not_before`, `not_after`, `revoked_at`, the artifact's claimed time, a time proof's time): exactly `YYYY-MM-DDTHH:MM:SS[.f{1,9}]Z`, ASCII digits, uppercase `T` and `Z`, no other offset, a real calendar day (no rollover; leap years per the Gregorian rule), hour 00 to 23, second 00 to 59. Times are compared at the full given precision (nanoseconds; never truncated to milliseconds). A bad time in a key set is `KEYSET_INVALID`; a bad claimed time is `ARTIFACT_INVALID`; a time proof whose time is out of profile is a bad proof (ignored, `TIME_PROOF_INVALID`).
+- Key entry fields `not_after`, `revoked_at` and `revocation_reason` must be present, `null` when unset; absent is `KEYSET_INVALID`.
+- JSON nesting depth at most 128 for parse and canonicalise (see canon/jcs format).
+- CBOR text strings in COSE decode strictly: invalid UTF-8 (including overlong forms and encoded surrogates) is `COSE_MALFORMED`, wherever the string sits (protected or unprotected, label or value). A leading U+FEFF is an ordinary character, kept, never stripped (a WHATWG decoder needs `fatal: true, ignoreBOM: true`).
+- NFC is a producer rule only (signing); verifiers follow plain JCS bytes.
 
 ### Rule order (the first failing rule names the result)
 
 Key set path (draft section 4):
 
 1. `alg` must be `Ed25519`, else `UNSUPPORTED_ALG`.
-2. No key set: with an embedded key, verify with it: `INTEGRITY_ONLY` if it verifies, else `SIGNATURE_INVALID`. Without one: `UNKNOWN_KEY`.
-3. Key set: a `set_signatures` entry by a pinned root must verify over jcs(set minus set_signatures), else `KEYSET_SIGNATURE_INVALID` (a malformed set is `KEYSET_INVALID`). `seq < last_seen_seq` is `KEYSET_ROLLBACK` (equal is fine).
-4. Entries whose `key_id` equals the artifact's: none is `UNKNOWN_KEY`; if none of them re-derives to that key_id from its public key, `KEY_ID_MISMATCH`. Each re-deriving candidate is evaluated (steps 5 to 10); the first VALID wins, else the first candidate's result.
-5. Purpose not listed: `KEY_PURPOSE`.
-6. Embedded key not byte-equal to the resolved key: `EMBEDDED_KEY_MISMATCH`.
-7. Signature over the signed bytes: `SIGNATURE_INVALID`.
-8. Time proof, if present: trusted TSA, signature verifies, digest equals sha256(signed bytes). A proof that fails any of these is ignored with warning `TIME_PROOF_INVALID`. A good proof's time is the corroborated time.
-9. Revoked key: VALID with note `SIGNED_BEFORE_REVOCATION` only if the corroborated time is before `revoked_at`; otherwise `KEY_REVOKED`. The claimed time never counts.
-10. Window: T = corroborated time, else claimed time. `T < not_before` or `T > not_after` is `KEY_OUTSIDE_WINDOW`. A retired key with no corroborated time is VALID with warning `TIME_UNCORROBORATED`.
+2. The claimed time must be in the strict time profile, else `ARTIFACT_INVALID` (before any key set work, with or without a key set or time proof).
+3. No key set: with an embedded key, verify with it: `INTEGRITY_ONLY` if it verifies, else `SIGNATURE_INVALID`. Without one: `UNKNOWN_KEY`.
+4. Key set (structure first, including every time and required-null field: `KEYSET_INVALID`): a `set_signatures` entry by a pinned root must verify over jcs(set minus set_signatures), else `KEYSET_SIGNATURE_INVALID` (a malformed set is `KEYSET_INVALID`). `seq < last_seen_seq` is `KEYSET_ROLLBACK` (equal is fine).
+5. Entries whose `key_id` equals the artifact's: none is `UNKNOWN_KEY`; if none of them re-derives to that key_id from its public key, `KEY_ID_MISMATCH`. Each re-deriving candidate is evaluated (steps 6 to 11); the first VALID wins, else the first candidate's result.
+6. Purpose not listed: `KEY_PURPOSE`.
+7. Embedded key not byte-equal to the resolved key: `EMBEDDED_KEY_MISMATCH`.
+8. Signature over the signed bytes: `SIGNATURE_INVALID`.
+9. Time proof, if present: trusted TSA, signature verifies, digest equals sha256(signed bytes). A proof that fails any of these is ignored with warning `TIME_PROOF_INVALID`. A good proof's time is the corroborated time.
+10. Revoked key: VALID with note `SIGNED_BEFORE_REVOCATION` only if the corroborated time is before `revoked_at`; otherwise `KEY_REVOKED`. The claimed time never counts.
+11. Window: T = corroborated time, else claimed time. `T < not_before` or `T > not_after` is `KEY_OUTSIDE_WINDOW`. A retired key with no corroborated time is VALID with warning `TIME_UNCORROBORATED`.
 
 Envelope path, before the rules above:
 
 - JSON: `signature.canon` must be `jcs-rfc8785` (else `CANON_UNKNOWN`); signed bytes = jcs(message).
-- COSE_Sign1: must decode as tag 18 with four elements (else `COSE_MALFORMED`). Protected `1` must be `-8` (else `UNSUPPORTED_ALG`); protected `4` (kid, 8 bytes) is required and the unprotected map must not carry `1` or `4` (else `COSE_HEADER_INVALID`); protected `"canon"` must be `jcs-rfc8785` (else `CANON_UNKNOWN`); the payload must equal jcs(parse(payload)) (else `CANON_MISMATCH`). Signed bytes = the Sig_structure; key_id = hex(kid).
+- COSE_Sign1: must decode as tag 18 with four elements, every text string strict UTF-8 (else `COSE_MALFORMED`). Protected `1` must be `-8` (else `UNSUPPORTED_ALG`); protected `4` (kid, 8 bytes) is required and the unprotected map must not carry `1` or `4` (else `COSE_HEADER_INVALID`); protected `"canon"` must be `jcs-rfc8785` (else `CANON_UNKNOWN`); the payload must equal jcs(parse(payload)) (else `CANON_MISMATCH`). Signed bytes = the Sig_structure; key_id = hex(kid).
 
-Result codes used by these vectors: `CANON_MISMATCH`, `CANON_UNKNOWN`, `COSE_HEADER_INVALID`, `EMBEDDED_KEY_MISMATCH`, `INTEGRITY_ONLY`, `KEYSET_ROLLBACK`, `KEYSET_SIGNATURE_INVALID`, `KEY_ID_MISMATCH`, `KEY_OUTSIDE_WINDOW`, `KEY_PURPOSE`, `KEY_REVOKED`, `SIGNATURE_INVALID`, `UNKNOWN_KEY`, `UNSUPPORTED_ALG`, `VALID`. `KEY_OUTSIDE_WINDOW`, `KEYSET_SIGNATURE_INVALID`, `KEYSET_ROLLBACK`, `KEYSET_INVALID`, `KEY_ID_MISMATCH`, `SIGNATURE_INVALID`, `UNSUPPORTED_ALG`, `COSE_HEADER_INVALID`, `COSE_MALFORMED`, `CANON_UNKNOWN` and `CANON_MISMATCH` are named here for rules the draft states without a code; they go into the spec text with these names.
+Result codes used by these vectors: `ARTIFACT_INVALID`, `CANON_MISMATCH`, `CANON_UNKNOWN`, `COSE_HEADER_INVALID`, `COSE_MALFORMED`, `EMBEDDED_KEY_MISMATCH`, `INTEGRITY_ONLY`, `KEYSET_INVALID`, `KEYSET_ROLLBACK`, `KEYSET_SIGNATURE_INVALID`, `KEY_ID_MISMATCH`, `KEY_OUTSIDE_WINDOW`, `KEY_PURPOSE`, `KEY_REVOKED`, `SIGNATURE_INVALID`, `UNKNOWN_KEY`, `UNSUPPORTED_ALG`, `VALID`. `KEY_OUTSIDE_WINDOW`, `KEYSET_SIGNATURE_INVALID`, `KEYSET_ROLLBACK`, `KEYSET_INVALID`, `KEY_ID_MISMATCH`, `SIGNATURE_INVALID`, `UNSUPPORTED_ALG`, `COSE_HEADER_INVALID`, `COSE_MALFORMED`, `CANON_UNKNOWN` and `CANON_MISMATCH` are named here for rules the draft states without a code; they go into the spec text with these names.
+
+### Verifiers
+
+Every verifier must pass and fail every vector here identically (draft section 7 exit).
+
+| Language | Implementation | Vectors read from | Run |
+|---|---|---|---|
+| TypeScript | ward-sdk (`src/jcs.ts`, `keyset.ts`, `verify-artifact.ts`, `cose.ts`) | copy in `conformance/fixtures/trust/` (`node conformance/sync-trust-vectors.mjs --check`) | `npx vitest run conformance/trust-vectors.test.ts` |
+| Python | quoxproof (`src/quoxproof/jcs.py`, `keyset.py`, `verify_artifact.py`, `cose.py`) | copy in `tests/fixtures/trust/` (`python scripts/sync_trust_vectors.py`) | `pytest tests/test_trust_vectors.py` |
+| Go | this repo, `verifiers/go` (packages `jcs`, `keyset`, `verify`, `cose`; CLI `cmd/ward-verify-go`), standard library only | in place (`../../vectors/trust`) | `cd verifiers/go && make test` |
+| Rust | pending (TRUST-LAYER P9) | | |
+
+The Go verifier computes plain RFC 8785 only: it does not implement the producer NON_NFC rule (no
+Unicode normalisation in the Go standard library), so for the NON_NFC producer vectors it asserts the
+plain `jcs` expectation. It implements neither legacy profile; for `ward-pipe-v0.1` it checks that the
+recorded hashes are sha256 of the recorded preimages.
 
 ### Regenerate / check
 

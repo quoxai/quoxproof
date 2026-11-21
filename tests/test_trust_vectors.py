@@ -338,7 +338,9 @@ def test_every_fixture_file_has_a_handler():
 
 
 def test_vector_counts_match_the_addendum():
-    # Draft addendum 2026-11-21: canon/jcs 69, keyset 27, envelope 11.
-    assert len(JCS_VECTORS) == 69
-    assert len(KEYSET_CASES) == 27
-    assert len(ENVELOPE_CASES) == 11
+    # Draft addendum 2026-11-21: canon/jcs 69, keyset 27, envelope 11; Addendum 2
+    # (strict times, required-null fields, depth 128, strict COSE text) adds
+    # canon/jcs 12, keyset 36, envelope 10.
+    assert len(JCS_VECTORS) == 81
+    assert len(KEYSET_CASES) == 63
+    assert len(ENVELOPE_CASES) == 21

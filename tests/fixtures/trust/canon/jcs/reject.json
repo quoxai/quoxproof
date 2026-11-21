@@ -10,8 +10,8 @@
     "package": "canonicalize@5.1.0",
     "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
   },
-  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
-  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string; {\"$nest\": {\"depth\": D, \"container\": \"array\"|\"object\", \"leaf\": <tagged>}} is the leaf wrapped in D containers ([x] or {\"a\": x}).",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes) with the draft depth limit (Addendum 2 rule 3). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC, DEPTH_EXCEEDED.",
   "vectors": [
     {
       "name": "duplicate_key_top",

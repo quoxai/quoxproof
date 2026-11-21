@@ -3444,6 +3444,4912 @@
       "expected_result_code": "VALID",
       "expected_notes": [],
       "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_1_DIGIT",
+      "description": "claimed time with 1 fraction digit is in profile",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00.5Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_3_DIGITS",
+      "description": "claimed time with 3 fraction digits is in profile",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00.123Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_9_DIGITS",
+      "description": "claimed time with 9 fraction digits is in profile",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00.123456789Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_KEYSET",
+      "description": "key set with issued_at at 3 fraction digits and a key window at 9 is valid",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 8,
+          "issued_at": "2026-11-21T00:00:00.123Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            },
+            {
+              "key_id": "871652cbc49b4cd9",
+              "alg": "Ed25519",
+              "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+              "purposes": [
+                "report"
+              ],
+              "not_before": "2026-07-01T00:00:00.000000001Z",
+              "not_after": "2026-12-31T23:59:59.999999998Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "2zpamwO65osZ4np9hGuK1typWtclQXaNlp6ohSciasHjvb5GRrmjTjtuTBOlNEQDo3VHO51xYzpqmCdiYyyfDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_AT_NOT_BEFORE",
+      "description": "claimed time equal to a 9-digit not_before is inside the window",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 8,
+          "issued_at": "2026-11-21T00:00:00.123Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            },
+            {
+              "key_id": "871652cbc49b4cd9",
+              "alg": "Ed25519",
+              "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+              "purposes": [
+                "report"
+              ],
+              "not_before": "2026-07-01T00:00:00.000000001Z",
+              "not_after": "2026-12-31T23:59:59.999999998Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "2zpamwO65osZ4np9hGuK1typWtclQXaNlp6ohSciasHjvb5GRrmjTjtuTBOlNEQDo3VHO51xYzpqmCdiYyyfDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "871652cbc49b4cd9",
+          "purpose": "report",
+          "sig": "pcKxPiGIyfXrZjXHAUA_4YY6SKK5chw6buTQZ9Yxw-EH2w4rX327At7Tk-wsCwL0L0Rj0hEan1v3bII-yYoGAA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-07-01T00:00:00.000000001Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_SUB_MS_BEFORE_NOT_BEFORE",
+      "description": "claimed time 1 ns before not_before: outside (millisecond truncation would wrongly say inside)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 8,
+          "issued_at": "2026-11-21T00:00:00.123Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            },
+            {
+              "key_id": "871652cbc49b4cd9",
+              "alg": "Ed25519",
+              "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+              "purposes": [
+                "report"
+              ],
+              "not_before": "2026-07-01T00:00:00.000000001Z",
+              "not_after": "2026-12-31T23:59:59.999999998Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "2zpamwO65osZ4np9hGuK1typWtclQXaNlp6ohSciasHjvb5GRrmjTjtuTBOlNEQDo3VHO51xYzpqmCdiYyyfDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "871652cbc49b4cd9",
+          "purpose": "report",
+          "sig": "pcKxPiGIyfXrZjXHAUA_4YY6SKK5chw6buTQZ9Yxw-EH2w4rX327At7Tk-wsCwL0L0Rj0hEan1v3bII-yYoGAA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-07-01T00:00:00Z"
+        }
+      },
+      "expected_result_code": "KEY_OUTSIDE_WINDOW",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_SUB_MS_AFTER_NOT_AFTER",
+      "description": "claimed time 1 ns after not_after: outside (millisecond truncation would wrongly say inside)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 8,
+          "issued_at": "2026-11-21T00:00:00.123Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            },
+            {
+              "key_id": "871652cbc49b4cd9",
+              "alg": "Ed25519",
+              "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+              "purposes": [
+                "report"
+              ],
+              "not_before": "2026-07-01T00:00:00.000000001Z",
+              "not_after": "2026-12-31T23:59:59.999999998Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "2zpamwO65osZ4np9hGuK1typWtclQXaNlp6ohSciasHjvb5GRrmjTjtuTBOlNEQDo3VHO51xYzpqmCdiYyyfDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "871652cbc49b4cd9",
+          "purpose": "report",
+          "sig": "pcKxPiGIyfXrZjXHAUA_4YY6SKK5chw6buTQZ9Yxw-EH2w4rX327At7Tk-wsCwL0L0Rj0hEan1v3bII-yYoGAA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-12-31T23:59:59.999999999Z"
+        }
+      },
+      "expected_result_code": "KEY_OUTSIDE_WINDOW",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_FRACTION_MIXED_PRECISION_INSIDE",
+      "description": "claimed time at 7 digits (.9999999) before a 9-digit not_after (.999999998): compared at full precision, inside",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 8,
+          "issued_at": "2026-11-21T00:00:00.123Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            },
+            {
+              "key_id": "871652cbc49b4cd9",
+              "alg": "Ed25519",
+              "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
+              "purposes": [
+                "report"
+              ],
+              "not_before": "2026-07-01T00:00:00.000000001Z",
+              "not_after": "2026-12-31T23:59:59.999999998Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "2zpamwO65osZ4np9hGuK1typWtclQXaNlp6ohSciasHjvb5GRrmjTjtuTBOlNEQDo3VHO51xYzpqmCdiYyyfDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "871652cbc49b4cd9",
+          "purpose": "report",
+          "sig": "pcKxPiGIyfXrZjXHAUA_4YY6SKK5chw6buTQZ9Yxw-EH2w4rX327At7Tk-wsCwL0L0Rj0hEan1v3bII-yYoGAA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-12-31T23:59:59.9999999Z"
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_OFFSET",
+      "description": "issued_at with a +01:00 offset (only Z is in profile)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T01:00:00+01:00",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "RPDACB9vO0OHGFiaotCCp0n1QMIGhVoNLgFNDDjjMHwPpn8dH5NZNx25fmsIee1zFhyeFRC7Fv2D81v83z82BA"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_LOWERCASE_Z",
+      "description": "not_before ending in lowercase z",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "0NgILjCAYoCDxc5s0Z2r7GjYjazATWaRo5_T1lW1yqKCNAQMrBiCM7I6FitxVSHLjTAM5tzRLwo_ihEnPtoIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_LOWERCASE_T",
+      "description": "not_before with a lowercase t separator",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01t00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "KDKKCeQF4vV0vUxUpx2K85wUb5i8TNCu_ZJX7bb5GwXgs-rlrnlw4qLJkC9BGQdPA8u1RnSKLDTaIiaBPcT9CQ"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_DAY_PAST_MONTH_END",
+      "description": "not_before 2026-02-30 (V8 Date.parse rolls over to 2026-03-02; the profile rejects)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-02-30T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "qBZaai18mb1SLlFegDVEsd1OfCEzEcnFrwZenbW4mCwGlqYwWgaohKm7YZIRBKOob1GvIhEYpd75RMKNdAKdDg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_FEB_29_NON_LEAP",
+      "description": "not_before 2026-02-29 (2026 is not a leap year)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-02-29T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "FAEvZULi_elSTvFf0JVEQ8Ej5yYaOkSumryUrP7pRO85eSNUuQpFngY9dtoIU9xv_kt5zRnC2RqN6RGpgunzBA"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_HOUR_24",
+      "description": "not_after 24:00:00 (V8 Date.parse reads the next midnight; the profile rejects)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-06-30T24:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "hnuTBZ-cyHj2RzrS13jKh_ZQyuaz_ZFUTzz5mTOevmH8ZSg_1n1LpqZwDeYVOKXij8QzdQmLzFGwQpuvrXutAA"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_LEAP_SECOND",
+      "description": "revoked_at with second 60",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-08-31T23:59:60Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "b76wV7diphTaPUsJkwztXXlcco0dYiceVNZGv--GrLapd6mcNlNW9jhfb363XqjIJdTthaWdBDqwByp1OCTcBA"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_MISSING_SECONDS",
+      "description": "issued_at without seconds",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "pz40zuQKdU28TwjPMOLv5H-WY8HUEgDPqc_9zfSm22lRQSTqXKKaBpNfY2-0quca3vqPBDRJxLRFkXuWglqTAQ"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_TEN_FRACTION_DIGITS",
+      "description": "not_before with 10 fraction digits (at most 9)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00.0000000001Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "7KKX1_rYLM3KY_u1GjVsSh-e8gDk_1-gDIk0bUd2NYxTefn3e14SSUXpAZaDeHBx4WHyWWDQ3n4sAQOVfjyyCg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_TIME_NON_ASCII_DIGIT",
+      "description": "issued_at whose first digit is U+0662 ARABIC-INDIC DIGIT TWO (only ASCII digits are in profile)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "٢026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "HoWPNcXPozX0H4Z56h-RSSfzrXcWuDE9qQepLzxAupIyJjNtWy4lqJf1Wo27uFQocUTtgNSmBbuC1603kKFlAA"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_FIELD_ABSENT_NOT_AFTER",
+      "description": "active key entry with not_after absent (must be present, null when unset)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "arDACw_Kx_QfHeNVcFbUv0XXewXPm7TzFoabGXm9n2Rg0CNepUT6n__Q0RtNLmLfYO9D52yKLGwlufFtxDftCQ"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_FIELD_ABSENT_REVOKED_AT",
+      "description": "active key entry with revoked_at absent (must be present, null when unset)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "wqx1Ajy5TdUTyClj-1hkd-6FpsTfB1NWTZS_1PRV4r8RzTivbkggLTGzMNPuU5mkYkbTf6rNfDD6HjNoTP_GCQ"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "KEYSET_FIELD_ABSENT_REVOCATION_REASON",
+      "description": "retired key entry with revocation_reason absent (must be present, null when unset)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "yHw7bl-XhXEx9hsb7rObBYNyU-fJs2P05aaX_92IL1QVZIBJ8Ux2ZaT4GrPeeCgeeAWtma02xLTafP9ufUYpBw"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "KEYSET_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_OFFSET",
+      "description": "claimed time with a +01:00 offset (the same instant as an in-window Z time)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T13:00:00+01:00"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_LOWERCASE_Z",
+      "description": "claimed time ending in lowercase z",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_LOWERCASE_T",
+      "description": "claimed time with a lowercase t separator",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20t12:00:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_DAY_PAST_MONTH_END",
+      "description": "claimed time 2026-11-31 (V8 Date.parse rolls over to 2026-12-01, inside the window; the profile rejects)",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-31T12:00:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_HOUR_24",
+      "description": "claimed time 24:00:00",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T24:00:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_LEAP_SECOND",
+      "description": "claimed time with second 60",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T23:59:60Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_MISSING_SECONDS",
+      "description": "claimed time without seconds",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_TEN_FRACTION_DIGITS",
+      "description": "claimed time with 10 fraction digits",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00:00.1234567890Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_TIME_NON_ASCII_DIGIT",
+      "description": "claimed time whose first digit is U+0662 ARABIC-INDIC DIGIT TWO",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "٢026-11-20T12:00:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "UNSUPPORTED_ALG_BEFORE_ARTIFACT_INVALID",
+      "description": "alg is checked first: a non-Ed25519 alg with a bad claimed time is UNSUPPORTED_ALG",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "ES256",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T24:00:00Z"
+        }
+      },
+      "expected_result_code": "UNSUPPORTED_ALG",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_INVALID_NO_KEYSET",
+      "description": "the claimed time is checked before the no-key-set path: embedded key, no key set, bad time",
+      "inputs": {
+        "keyset": null,
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T24:00:00Z",
+          "embedded_public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_INVALID_BEFORE_KEYSET",
+      "description": "the claimed time is checked before the key set: tampered set and a bad time",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 9,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "53513dd352e4bd64",
+          "purpose": "report",
+          "sig": "xcyqyTXffW9zDR5LwSn9c6vOp_ZafqiLcpeikEdE5Qr6Lzg9gsjGBQ6WCfk6p3s4Py1zqA0RlpA0X4NwjczkCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-11-20T12:00Z"
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "ARTIFACT_INVALID_WITH_GOOD_TIME_PROOF",
+      "description": "a good time proof does not excuse a bad claimed time",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "375699eefcdae78b",
+          "purpose": "report",
+          "sig": "XKGv7boIiOO3Ma8scEelvm4z3vbx50Zy6C1PkjsQUoFe9Yv_2ZizkflissZbWn9ectkcT-X7hKGVP5ftoa_-AA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-02-30T00:00:00Z",
+          "time_proof": {
+            "type": "test-time-statement-v0",
+            "tsa_key_id": "58ac0a8faa619820",
+            "statement": {
+              "digest_alg": "sha-256",
+              "digest": "d686e01a6860c1297efa3669966e3d50cda3fb7be7983d6659eae63061840c74",
+              "time": "2026-03-01T00:00:03Z"
+            },
+            "sig": "wkCySbrNtAAtn6Xe72mGIawBzXID-a5zpQ6_A5H0mjE8HCrfdAlu6Yf_WWNXeN0uVelR6H9hCPuJ6jRu83IfBw"
+          }
+        }
+      },
+      "expected_result_code": "ARTIFACT_INVALID",
+      "expected_notes": [],
+      "expected_warnings": []
+    },
+    {
+      "name": "TIME_PROOF_TIME_DAY_PAST_MONTH_END",
+      "description": "retired key, trusted proof with time 2026-02-30 (V8 would corroborate 2026-03-02): proof ignored",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "375699eefcdae78b",
+          "purpose": "report",
+          "sig": "XKGv7boIiOO3Ma8scEelvm4z3vbx50Zy6C1PkjsQUoFe9Yv_2ZizkflissZbWn9ectkcT-X7hKGVP5ftoa_-AA",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-03-01T00:00:00Z",
+          "time_proof": {
+            "type": "test-time-statement-v0",
+            "tsa_key_id": "58ac0a8faa619820",
+            "statement": {
+              "digest_alg": "sha-256",
+              "digest": "d686e01a6860c1297efa3669966e3d50cda3fb7be7983d6659eae63061840c74",
+              "time": "2026-02-30T00:00:00Z"
+            },
+            "sig": "0QleHHg0FlXjF4pk5hHZIdzxcNum9aMA-WlyC3gf5CCmwDiqzc1uQ9S1-s8_BAw1nn_udRlCyue5JSXHSn3zCg"
+          }
+        }
+      },
+      "expected_result_code": "VALID",
+      "expected_notes": [],
+      "expected_warnings": [
+        "TIME_PROOF_INVALID",
+        "TIME_UNCORROBORATED"
+      ]
+    },
+    {
+      "name": "TIME_PROOF_TIME_HOUR_24",
+      "description": "revoked key, trusted proof at 2026-08-01T24:00:00Z (V8 would read 2026-08-02, before revoked_at): proof ignored, so revoked",
+      "inputs": {
+        "keyset": {
+          "type": "quox-keyset",
+          "version": 1,
+          "issuer": "quox:org/trust-vectors-test",
+          "seq": 7,
+          "issued_at": "2026-11-21T00:00:00Z",
+          "keys": [
+            {
+              "key_id": "53513dd352e4bd64",
+              "alg": "Ed25519",
+              "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "329a8a5f82625b77",
+              "alg": "Ed25519",
+              "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+              "purposes": [
+                "report",
+                "facts"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "cafa6293ca380832",
+              "alg": "Ed25519",
+              "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+              "purposes": [
+                "approval"
+              ],
+              "not_before": "2026-07-01T00:00:00Z",
+              "not_after": null,
+              "status": "active",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "375699eefcdae78b",
+              "alg": "Ed25519",
+              "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-07-01T00:00:00Z",
+              "status": "retired",
+              "revoked_at": null,
+              "revocation_reason": null
+            },
+            {
+              "key_id": "00c121ed62a46cee",
+              "alg": "Ed25519",
+              "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+              "purposes": [
+                "ward-tip",
+                "volt-bundle",
+                "report"
+              ],
+              "not_before": "2026-01-01T00:00:00Z",
+              "not_after": "2026-09-01T00:00:00Z",
+              "status": "revoked",
+              "revoked_at": "2026-09-01T00:00:00Z",
+              "revocation_reason": "key_compromise"
+            }
+          ],
+          "set_signatures": [
+            {
+              "key_id": "82103fa879a0407e",
+              "alg": "Ed25519",
+              "sig": "VKt6FVjJNGJZydB8A1DdQik56n_HCsZYiDsRYDm_hpPg9u6ys3SFI5pFBKsRLLlFs46kigNdMo8RuAsFyhFIAg"
+            }
+          ]
+        },
+        "pinned_roots": [
+          {
+            "key_id": "82103fa879a0407e",
+            "alg": "Ed25519",
+            "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek"
+          }
+        ],
+        "last_seen_seq": null,
+        "trusted_time_authorities": [
+          {
+            "key_id": "58ac0a8faa619820",
+            "alg": "Ed25519",
+            "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak"
+          }
+        ],
+        "artifact": {
+          "alg": "Ed25519",
+          "key_id": "00c121ed62a46cee",
+          "purpose": "report",
+          "sig": "Mh-MCRbPW_uW1eB7y7EgtWEJKwqLGlq_SkIsRUX6UNkkX8DJ250YZCr19bYMfzvlcynq0thsMY3FPTgcgUwJCQ",
+          "signed_bytes_hex": "7b226973737565645f6174223a22323032362d31312d32305431323a30303a30305a222c22697373756572223a2271756f783a6f72672f74727573742d766563746f72732d74657374222c227265706f72745f6964223a227270745f74727573745f766563746f72735f30303031222c227375626a656374223a7b2266696e64696e6773223a332c226b696e64223a2277617a75682d6175646974222c2273636f7265223a302e3837357d2c227469746c65223a22547275737420766563746f72732073616d706c65207265706f7274222c2274797065223a2271756f782d7265706f7274227d",
+          "signed_bytes_source": {
+            "kind": "jcs-rfc8785",
+            "message": {
+              "type": "quox-report",
+              "report_id": "rpt_trust_vectors_0001",
+              "issuer": "quox:org/trust-vectors-test",
+              "issued_at": "2026-11-20T12:00:00Z",
+              "subject": {
+                "kind": "wazuh-audit",
+                "findings": 3,
+                "score": 0.875
+              },
+              "title": "Trust vectors sample report"
+            }
+          },
+          "claimed_time": "2026-08-01T00:00:00Z",
+          "time_proof": {
+            "type": "test-time-statement-v0",
+            "tsa_key_id": "58ac0a8faa619820",
+            "statement": {
+              "digest_alg": "sha-256",
+              "digest": "d686e01a6860c1297efa3669966e3d50cda3fb7be7983d6659eae63061840c74",
+              "time": "2026-08-01T24:00:00Z"
+            },
+            "sig": "5146URfyZMSTIAxcADqSrvcJG-jKoWfB5MrGr9zQhvTLL0O_MCitvfnmIx0F8xTg7oNDwpUoZpvBqiqmUFocBw"
+          }
+        }
+      },
+      "expected_result_code": "KEY_REVOKED",
+      "expected_notes": [],
+      "expected_warnings": [
+        "TIME_PROOF_INVALID"
+      ]
     }
   ]
 }

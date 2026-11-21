@@ -1,20 +1,21 @@
 {
   "source": "github.com/quoxai/ward vectors/trust",
-  "commit": "b94a2b1a1f0014c3b61da70b2ac19f0ed2221d88",
+  "commit": "9c78b623fb2b5f272eeea7dd482e9325f2d20e25",
   "files": {
-    "README.md": "4b6f189c2a0bf5778faa4283ff9d52adf4b3735aea2d079e44f366248ccfb8ec",
-    "canon/jcs/escapes.json": "d466a8052080d25a8cce689f0d03f0b249c61bcd118e6b4333211a505a0f18b9",
-    "canon/jcs/numbers.json": "b6173d4df459bf1770ce4072484a87293223278e3ccd0e27f0117aca5e002e20",
-    "canon/jcs/reject.json": "20d7816c8fc33f7f5da74f5ceb3d1da9c74afad82bfb3d7372657a3b6e29af7f",
-    "canon/jcs/structure.json": "107ea55b139798880481e1ae8689cd25672828a9b7779335029f8cdf842da38d",
-    "canon/jcs/unicode.json": "7626f5e14c1f420fa8213b2e908f7f099ccbc5d57ffe8a917acfe8ae56ed632c",
+    "README.md": "b1128fef28f21d5baf297e35afdc03632069a0ce237032b7a8cd3d7149d4fb9a",
+    "canon/jcs/depth.json": "2262f38ec45cbee730bda40b41ceec9261686da24e936b92da49fa76723b6773",
+    "canon/jcs/escapes.json": "5a6096501f81a7790ac6dd1ef23e6290f4230214c612b63a08bad0fdc0100e34",
+    "canon/jcs/numbers.json": "867ded9dea8c0e549b8a8347044b4c9a0fc1b85e7a85c72adbeb066a1e004d1d",
+    "canon/jcs/reject.json": "0c2fd906204404ed3b5983d7a351e721584f78df665e5842d94719a1e15e4be8",
+    "canon/jcs/structure.json": "deaf1c0dcac6f752726282cac120724c796e8676c05c9220f35720cc32331826",
+    "canon/jcs/unicode.json": "63c2b96aaf01cac9c40de96f6a961df645bd5855b440c5c78abc1586c1b251f3",
     "canon/legacy/quox-sortkeys-v1.json": "b8f6118bcb2bfad03f1aac16f1e86f6a1e39722e1972d7810f3e2c43e0384557",
     "canon/legacy/volt-canonical-src.json": "c8a4dffe7bbf1e94dd81be30c75862c24bec27431fba7f8b6cb556703f12220b",
     "canon/legacy/volt-sdk-canonical.json": "00c395a17c038b59ae8fd8ad1a85fdf4af7373711d6c735956b00d72f478d3d2",
     "canon/legacy/ward-pipe-v0.1.json": "16b54dc1f2072cae6ea97e56a8563b1ea4671c0b62c0afb88737bd82b1b6d127",
-    "envelope/cases.json": "de6afa8106515da1469e36056a20a6a11a8cea8f8ce09b03ffc31590d2d7f8b2",
-    "keyset/cases.json": "136ceda9e929cbfc62d7e8b92b561b4d7208561b5b6f60e5276e8f575ba94800",
+    "envelope/cases.json": "8bf143697ded8f6b6b42cfbce511dfe2e102c10e3a669743ef67a150ae6db78e",
+    "keyset/cases.json": "829dab15db40dbfdcf0922d49aad5afa293112a3acf9223ae4bd5d7dab743604",
     "keyset/keyset-valid.json": "e0cdae9476207e7ca9a5386d9da4831fc7eb444fb025d33cc691312cd8593ec4",
-    "keyset/test-keys.json": "91e4cc0514df5bd83c5cfe71709ce758e8ee0c6c574ffb01672dfdf473875eb1"
+    "keyset/test-keys.json": "e6168dcad8af59c88f2ff23beeffc30f768945ed816a5fd4bdb32dc40f546f3c"
   }
 }
