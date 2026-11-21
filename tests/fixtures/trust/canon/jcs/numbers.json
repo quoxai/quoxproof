@@ -1,0 +1,543 @@
+{
+  "profile": "jcs-rfc8785",
+  "group": "numbers",
+  "generated_by": "vectors/trust/tools/build-p1-vectors.mjs",
+  "spec": [
+    "RFC 8785",
+    "TRUST-LAYER P1 draft section 1 (producer rules)"
+  ],
+  "independent_check": {
+    "package": "canonicalize@5.1.0",
+    "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
+  },
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "vectors": [
+    {
+      "name": "rfc8785_b_0000000000000000",
+      "source": "RFC 8785 Appendix B (Zero)",
+      "input": {
+        "$f64": "0000000000000000"
+      },
+      "jcs": {
+        "output": "0",
+        "utf8_hex": "30"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_8000000000000000",
+      "source": "RFC 8785 Appendix B (Minus zero)",
+      "input": {
+        "$f64": "8000000000000000"
+      },
+      "jcs": {
+        "output": "0",
+        "utf8_hex": "30"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_0000000000000001",
+      "source": "RFC 8785 Appendix B (Min pos number)",
+      "input": {
+        "$f64": "0000000000000001"
+      },
+      "jcs": {
+        "output": "5e-324",
+        "utf8_hex": "35652d333234"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_8000000000000001",
+      "source": "RFC 8785 Appendix B (Min neg number)",
+      "input": {
+        "$f64": "8000000000000001"
+      },
+      "jcs": {
+        "output": "-5e-324",
+        "utf8_hex": "2d35652d333234"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_7fefffffffffffff",
+      "source": "RFC 8785 Appendix B (Max pos number)",
+      "input": {
+        "$f64": "7fefffffffffffff"
+      },
+      "jcs": {
+        "output": "1.7976931348623157e+308",
+        "utf8_hex": "312e37393736393331333438363233313537652b333038"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_ffefffffffffffff",
+      "source": "RFC 8785 Appendix B (Max neg number)",
+      "input": {
+        "$f64": "ffefffffffffffff"
+      },
+      "jcs": {
+        "output": "-1.7976931348623157e+308",
+        "utf8_hex": "2d312e37393736393331333438363233313537652b333038"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_4340000000000000",
+      "source": "RFC 8785 Appendix B (Max pos int (2^53))",
+      "input": {
+        "$f64": "4340000000000000"
+      },
+      "jcs": {
+        "output": "9007199254740992",
+        "utf8_hex": "39303037313939323534373430393932"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_c340000000000000",
+      "source": "RFC 8785 Appendix B (Max neg int (-2^53))",
+      "input": {
+        "$f64": "c340000000000000"
+      },
+      "jcs": {
+        "output": "-9007199254740992",
+        "utf8_hex": "2d39303037313939323534373430393932"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_4430000000000000",
+      "source": "RFC 8785 Appendix B (~2**68)",
+      "input": {
+        "$f64": "4430000000000000"
+      },
+      "jcs": {
+        "output": "295147905179352830000",
+        "utf8_hex": "323935313437393035313739333532383330303030"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_7fffffffffffffff",
+      "source": "RFC 8785 Appendix B (NaN)",
+      "input": {
+        "$f64": "7fffffffffffffff"
+      },
+      "jcs": {
+        "reject": "NON_FINITE"
+      },
+      "producer": {
+        "reject": "NON_FINITE"
+      }
+    },
+    {
+      "name": "rfc8785_b_7ff0000000000000",
+      "source": "RFC 8785 Appendix B (Infinity)",
+      "input": {
+        "$f64": "7ff0000000000000"
+      },
+      "jcs": {
+        "reject": "NON_FINITE"
+      },
+      "producer": {
+        "reject": "NON_FINITE"
+      }
+    },
+    {
+      "name": "rfc8785_b_44b52d02c7e14af5",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "44b52d02c7e14af5"
+      },
+      "jcs": {
+        "output": "9.999999999999997e+22",
+        "utf8_hex": "392e393939393939393939393939393937652b3232"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_44b52d02c7e14af6",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "44b52d02c7e14af6"
+      },
+      "jcs": {
+        "output": "1e+23",
+        "utf8_hex": "31652b3233"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_44b52d02c7e14af7",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "44b52d02c7e14af7"
+      },
+      "jcs": {
+        "output": "1.0000000000000001e+23",
+        "utf8_hex": "312e30303030303030303030303030303031652b3233"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_444b1ae4d6e2ef4e",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "444b1ae4d6e2ef4e"
+      },
+      "jcs": {
+        "output": "999999999999999700000",
+        "utf8_hex": "393939393939393939393939393939373030303030"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_444b1ae4d6e2ef4f",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "444b1ae4d6e2ef4f"
+      },
+      "jcs": {
+        "output": "999999999999999900000",
+        "utf8_hex": "393939393939393939393939393939393030303030"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_444b1ae4d6e2ef50",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "444b1ae4d6e2ef50"
+      },
+      "jcs": {
+        "output": "1e+21",
+        "utf8_hex": "31652b3231"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_3eb0c6f7a0b5ed8c",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "3eb0c6f7a0b5ed8c"
+      },
+      "jcs": {
+        "output": "9.999999999999997e-7",
+        "utf8_hex": "392e393939393939393939393939393937652d37"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_3eb0c6f7a0b5ed8d",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "3eb0c6f7a0b5ed8d"
+      },
+      "jcs": {
+        "output": "0.000001",
+        "utf8_hex": "302e303030303031"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_41b3de4355555553",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "41b3de4355555553"
+      },
+      "jcs": {
+        "output": "333333333.3333332",
+        "utf8_hex": "3333333333333333332e33333333333332"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_41b3de4355555554",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "41b3de4355555554"
+      },
+      "jcs": {
+        "output": "333333333.33333325",
+        "utf8_hex": "3333333333333333332e3333333333333235"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_41b3de4355555555",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "41b3de4355555555"
+      },
+      "jcs": {
+        "output": "333333333.3333333",
+        "utf8_hex": "3333333333333333332e33333333333333"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_41b3de4355555556",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "41b3de4355555556"
+      },
+      "jcs": {
+        "output": "333333333.3333334",
+        "utf8_hex": "3333333333333333332e33333333333334"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_41b3de4355555557",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "41b3de4355555557"
+      },
+      "jcs": {
+        "output": "333333333.33333343",
+        "utf8_hex": "3333333333333333332e3333333333333433"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_becbf647612f3696",
+      "source": "RFC 8785 Appendix B",
+      "input": {
+        "$f64": "becbf647612f3696"
+      },
+      "jcs": {
+        "output": "-0.0000033333333333333333",
+        "utf8_hex": "2d302e30303030303333333333333333333333333333333333"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_b_43143ff3c1cb0959",
+      "source": "RFC 8785 Appendix B (Round to even)",
+      "input": {
+        "$f64": "43143ff3c1cb0959"
+      },
+      "jcs": {
+        "output": "1424953923781206.2",
+        "utf8_hex": "313432343935333932333738313230362e32"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_1e21",
+      "source": "draft section 7 (1e21)",
+      "input": {
+        "$f64": "444b1ae4d6e2ef50"
+      },
+      "jcs": {
+        "output": "1e+21",
+        "utf8_hex": "31652b3231"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_1e-7",
+      "source": "draft section 7 (1e-7)",
+      "input": {
+        "$f64": "3e7ad7f29abcaf48"
+      },
+      "jcs": {
+        "output": "1e-7",
+        "utf8_hex": "31652d37"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_neg_zero",
+      "source": "draft section 7 (-0)",
+      "input": {
+        "$f64": "8000000000000000"
+      },
+      "jcs": {
+        "output": "0",
+        "utf8_hex": "30"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_2pow53",
+      "source": "draft section 7 (2^53)",
+      "input": {
+        "$f64": "4340000000000000"
+      },
+      "jcs": {
+        "output": "9007199254740992",
+        "utf8_hex": "39303037313939323534373430393932"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_2pow53_minus_1",
+      "source": "largest safe integer",
+      "input": {
+        "$f64": "433fffffffffffff"
+      },
+      "jcs": {
+        "output": "9007199254740991",
+        "utf8_hex": "39303037313939323534373430393931"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_min_subnormal",
+      "source": "draft task list (5e-324)",
+      "input": {
+        "$f64": "0000000000000001"
+      },
+      "jcs": {
+        "output": "5e-324",
+        "utf8_hex": "35652d333234"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_max_double",
+      "source": "draft task list (1.7976931348623157e308)",
+      "input": {
+        "$f64": "7fefffffffffffff"
+      },
+      "jcs": {
+        "output": "1.7976931348623157e+308",
+        "utf8_hex": "312e37393736393331333438363233313537652b333038"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_0.1_plus_0.2",
+      "source": "draft section 7 (0.1+0.2 as the double)",
+      "input": {
+        "$f64": "3fd3333333333334"
+      },
+      "jcs": {
+        "output": "0.30000000000000004",
+        "utf8_hex": "302e3330303030303030303030303030303034"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_neg_infinity",
+      "source": "non-finite",
+      "input": {
+        "$f64": "fff0000000000000"
+      },
+      "jcs": {
+        "reject": "NON_FINITE"
+      },
+      "producer": {
+        "reject": "NON_FINITE"
+      }
+    },
+    {
+      "name": "num_in_array",
+      "source": "numbers inside a container",
+      "input": [
+        {
+          "$f64": "444b1ae4d6e2ef50"
+        },
+        {
+          "$f64": "8000000000000000"
+        },
+        {
+          "$f64": "3fd3333333333334"
+        },
+        {
+          "$f64": "3e7ad7f29abcaf48"
+        },
+        1,
+        -1
+      ],
+      "jcs": {
+        "output": "[1e+21,0,0.30000000000000004,1e-7,1,-1]",
+        "utf8_hex": "5b31652b32312c302c302e33303030303030303030303030303030342c31652d372c312c2d315d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "num_json_text_forms",
+      "source": "numbers parsed from JSON text (exponent and trailing-zero forms)",
+      "input_json_text": "[1E2,1e-0,100.000,-0.0,0.00001,1e-6,1e-7,123456789012345678901234567890]",
+      "jcs": {
+        "output": "[100,1,100,0,0.00001,0.000001,1e-7,1.2345678901234568e+29]",
+        "utf8_hex": "5b3130302c312c3130302c302c302e30303030312c302e3030303030312c31652d372c312e32333435363738393031323334353638652b32395d"
+      },
+      "producer": {
+        "accept": true
+      }
+    }
+  ]
+}

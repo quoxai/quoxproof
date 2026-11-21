@@ -1,0 +1,101 @@
+{
+  "profile": "jcs-rfc8785",
+  "group": "escapes",
+  "generated_by": "vectors/trust/tools/build-p1-vectors.mjs",
+  "spec": [
+    "RFC 8785",
+    "TRUST-LAYER P1 draft section 1 (producer rules)"
+  ],
+  "independent_check": {
+    "package": "canonicalize@5.1.0",
+    "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
+  },
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "vectors": [
+    {
+      "name": "short_escapes",
+      "source": "RFC 8785 3.2.2.2: \\b \\t \\n \\f \\r",
+      "input": {
+        "s": "\b\t\n\f\r"
+      },
+      "jcs": {
+        "output": "{\"s\":\"\\b\\t\\n\\f\\r\"}",
+        "utf8_hex": "7b2273223a225c625c745c6e5c665c72227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "control_lowercase_hex",
+      "source": "RFC 8785 3.2.2.2: other C0 controls as lowercase \\u00hh",
+      "input": {
+        "s": "\u0000\u0001\u000b\u000e\u001f"
+      },
+      "jcs": {
+        "output": "{\"s\":\"\\u0000\\u0001\\u000b\\u000e\\u001f\"}",
+        "utf8_hex": "7b2273223a225c75303030305c75303030315c75303030625c75303030655c7530303166227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "quote_backslash",
+      "source": "only \" and \\ escaped outside C0",
+      "input": {
+        "s": "\"\\"
+      },
+      "jcs": {
+        "output": "{\"s\":\"\\\"\\\\\"}",
+        "utf8_hex": "7b2273223a225c225c5c227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "slash_not_escaped",
+      "source": "/ is emitted as is",
+      "input_json_text": "{\"s\":\"a\\/b\"}",
+      "jcs": {
+        "output": "{\"s\":\"a/b\"}",
+        "utf8_hex": "7b2273223a22612f62227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "del_not_escaped",
+      "source": "U+007F is outside C0, emitted as is",
+      "input": {
+        "s": ""
+      },
+      "jcs": {
+        "output": "{\"s\":\"\"}",
+        "utf8_hex": "7b2273223a227f227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "escaped_key",
+      "source": "escapes in member names, sorted on the raw form",
+      "input": {
+        "\n": 1,
+        "\t": 2,
+        "\"": 3
+      },
+      "jcs": {
+        "output": "{\"\\t\":2,\"\\n\":1,\"\\\"\":3}",
+        "utf8_hex": "7b225c74223a322c225c6e223a312c225c22223a337d"
+      },
+      "producer": {
+        "accept": true
+      }
+    }
+  ]
+}

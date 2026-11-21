@@ -1,0 +1,165 @@
+{
+  "profile": "jcs-rfc8785",
+  "group": "unicode",
+  "generated_by": "vectors/trust/tools/build-p1-vectors.mjs",
+  "spec": [
+    "RFC 8785",
+    "TRUST-LAYER P1 draft section 1 (producer rules)"
+  ],
+  "independent_check": {
+    "package": "canonicalize@5.1.0",
+    "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
+  },
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "vectors": [
+    {
+      "name": "rfc8785_323_sort_sample",
+      "source": "RFC 8785 section 3.2.3 sort sample (contains U+FB33, which NFC maps to U+05D3 U+05BC, so the P1 producer rule rejects it)",
+      "input_json_text": "{\n  \"\\u20ac\": \"Euro Sign\",\n  \"\\r\": \"Carriage Return\",\n  \"\\ufb33\": \"Hebrew Letter Dalet With Dagesh\",\n  \"1\": \"One\",\n  \"\\ud83d\\ude00\": \"Emoji: Grinning Face\",\n  \"\\u0080\": \"Control\",\n  \"\\u00f6\": \"Latin Small Letter O With Diaeresis\"\n}",
+      "jcs": {
+        "output": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+        "utf8_hex": "7b225c72223a2243617272696167652052657475726e222c2231223a224f6e65222c22c280223a22436f6e74726f6c222c22c3b6223a224c6174696e20536d616c6c204c6574746572204f205769746820446961657265736973222c22e282ac223a224575726f205369676e222c22f09f9880223a22456d6f6a693a204772696e6e696e672046616365222c22efacb3223a22486562726577204c65747465722044616c6574205769746820446167657368227d"
+      },
+      "producer": {
+        "reject": "NON_NFC"
+      }
+    },
+    {
+      "name": "keys_supplementary_vs_bmp_private_use",
+      "source": "UTF-16 order puts U+10000 (D800 DC00) before U+E000; UTF-8 order would not",
+      "input": {
+        "": "e000",
+        "𐀀": "10000"
+      },
+      "jcs": {
+        "output": "{\"𐀀\":\"10000\",\"\":\"e000\"}",
+        "utf8_hex": "7b22f0908080223a223130303030222c22ee8080223a2265303030227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "keys_emoji_vs_fffd",
+      "source": "UTF-16 order: U+1F600 (D83D) before U+FFFD",
+      "input": {
+        "�": "fffd",
+        "😀": "1f600",
+        "z": "z"
+      },
+      "jcs": {
+        "output": "{\"z\":\"z\",\"😀\":\"1f600\",\"�\":\"fffd\"}",
+        "utf8_hex": "7b227a223a227a222c22f09f9880223a223166363030222c22efbfbd223a2266666664227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "keys_prefix_and_case",
+      "source": "RFC 8785 3.2.3: shorter prefix first, code unit order",
+      "input": {
+        "aa": 1,
+        "a": 2,
+        "": 3,
+        "ab": 4,
+        "B": 5,
+        "b": 6
+      },
+      "jcs": {
+        "output": "{\"\":3,\"B\":5,\"a\":2,\"aa\":1,\"ab\":4,\"b\":6}",
+        "utf8_hex": "7b22223a332c2242223a352c2261223a322c226161223a312c226162223a342c2262223a367d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "values_non_ascii_as_is",
+      "source": "non-ASCII emitted as raw UTF-8, never escaped",
+      "input": {
+        "s": "café € 😀     "
+      },
+      "jcs": {
+        "output": "{\"s\":\"café € 😀     \"}",
+        "utf8_hex": "7b2273223a22636166c3a920e282ac20f09f988020e280a820e280a9207f227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "nfc_string_ok",
+      "source": "precomposed NFC string accepted by both",
+      "input": {
+        "name": "Zoë"
+      },
+      "jcs": {
+        "output": "{\"name\":\"Zoë\"}",
+        "utf8_hex": "7b226e616d65223a225a6fc3ab227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "nfd_string",
+      "source": "draft section 1 producer rule: non-NFC rejected at input (JCS itself does not normalise)",
+      "input": {
+        "name": "Zoë"
+      },
+      "jcs": {
+        "output": "{\"name\":\"Zoë\"}",
+        "utf8_hex": "7b226e616d65223a225a6f65cc88227d"
+      },
+      "producer": {
+        "reject": "NON_NFC"
+      }
+    },
+    {
+      "name": "nfd_key",
+      "source": "draft section 1 producer rule applies to member names too",
+      "input": {
+        "é": 1
+      },
+      "jcs": {
+        "output": "{\"é\":1}",
+        "utf8_hex": "7b2265cc81223a317d"
+      },
+      "producer": {
+        "reject": "NON_NFC"
+      }
+    },
+    {
+      "name": "lone_high_surrogate_value",
+      "source": "RFC 8785 3.2.2.2: lone surrogates MUST error",
+      "input": {
+        "s": {
+          "$utf16": [
+            97,
+            55296,
+            98
+          ]
+        }
+      },
+      "jcs": {
+        "reject": "LONE_SURROGATE"
+      },
+      "producer": {
+        "reject": "LONE_SURROGATE"
+      }
+    },
+    {
+      "name": "lone_low_surrogate_key",
+      "source": "RFC 8785 3.2.2.2: lone surrogates MUST error (member name)",
+      "input_json_text": "{\"\\udead\":1}",
+      "jcs": {
+        "reject": "LONE_SURROGATE"
+      },
+      "producer": {
+        "reject": "LONE_SURROGATE"
+      }
+    }
+  ]
+}

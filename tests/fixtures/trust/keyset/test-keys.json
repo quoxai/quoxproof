@@ -1,0 +1,83 @@
+{
+  "warning": "TEST KEYS ONLY. Derived from public fixed seeds; anyone can sign with them. NEVER use in production, never add to a production key set.",
+  "derivation": "seed = SHA-256(UTF-8(\"WARD TRUST-LAYER P1 TEST KEY (TEST ONLY, NEVER PRODUCTION): \" + name)); Ed25519 private key = seed (RFC 8032); key_id = hex(public_key[0:8]) (draft section 2); public_key is base64url, no padding",
+  "keys": [
+    {
+      "name": "root",
+      "seed_hex": "a62d63a35bdeb12f40d58ce47460f879429b27035ca05101f9891bddbebfd710",
+      "public_key": "ghA_qHmgQH6Jq9ykCXCOwS5LB2jWAiUiIqFde3T-Dek",
+      "public_key_hex": "82103fa879a0407e89abdca409708ec12e4b0768d602252222a15d7b74fe0de9",
+      "key_id": "82103fa879a0407e"
+    },
+    {
+      "name": "root-attacker",
+      "seed_hex": "1ca99284b3c624140d4ca3973697774b5ed45c2edd401112b25e243bd3949fa7",
+      "public_key": "1sMMBpS57dexDHoIfZiCUifGfMH5KB2PKZ5V2v8o_xw",
+      "public_key_hex": "d6c30c0694b9edd7b10c7a087d98825227c67cc1f9281d8f299e55daff28ff1c",
+      "key_id": "d6c30c0694b9edd7"
+    },
+    {
+      "name": "active",
+      "seed_hex": "8bf8624163deefe1f980536a2a82f5aaf2c439a99a441f43bec4b0707da5cd40",
+      "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+      "public_key_hex": "53513dd352e4bd6433b3138bce9b6a730feed187626d395e73d8505a13e326c2",
+      "key_id": "53513dd352e4bd64"
+    },
+    {
+      "name": "facts2",
+      "seed_hex": "0826332bb7be4f0ccdc26503dde9077b8a5fb6f57fdc5a9abfb540404c121e86",
+      "public_key": "MpqKX4JiW3f4ky0JNLrCI1k0K8SJjPj59TUwkps1rLs",
+      "public_key_hex": "329a8a5f82625b77f8932d0934bac22359342bc4898cf8f9f53530929b35acbb",
+      "key_id": "329a8a5f82625b77"
+    },
+    {
+      "name": "approval",
+      "seed_hex": "f4ecf5e09af70c766cf43f9516fc9ade6a5048aaafccbc674d62a2d8f5a74708",
+      "public_key": "yvpik8o4CDKWQu3YuSfvur0ks3fKa2I7c13PLfIM1-E",
+      "public_key_hex": "cafa6293ca3808329642edd8b927efbabd24b377ca6b623b735dcf2df20cd7e1",
+      "key_id": "cafa6293ca380832"
+    },
+    {
+      "name": "retired",
+      "seed_hex": "8eca433b2578e52526790e6d0b54bce6255d41cdbcf2d44d64d4de38ec3a83bb",
+      "public_key": "N1aZ7vza54vcdQpPI5ExutBBrXMH3Xmp8CtGZDMXAUI",
+      "public_key_hex": "375699eefcdae78bdc750a4f239131bad041ad7307dd79a9f02b466433170142",
+      "key_id": "375699eefcdae78b"
+    },
+    {
+      "name": "revoked",
+      "seed_hex": "3b87d960059a530de2b04f68aa46b930bcd532216d53b916360db7f015178228",
+      "public_key": "AMEh7WKkbO59UONVGGgqTP9Ydv79jJLys3o_e0Jw-2Y",
+      "public_key_hex": "00c121ed62a46cee7d50e35518682a4cff5876fefd8c92f2b37a3f7b4270fb66",
+      "key_id": "00c121ed62a46cee"
+    },
+    {
+      "name": "unlisted",
+      "seed_hex": "f7905cac201c615ac10dbe1ac6f24d26ea83de86f27934c8c458db4ec089a5b0",
+      "public_key": "aQofKGnIdKO5dodkODI9LFliPQ_Y56QsL6WtaAlppQU",
+      "public_key_hex": "690a1f2869c874a3b976876438323d2c59623d0fd8e7a42c2fa5ad680969a505",
+      "key_id": "690a1f2869c874a3"
+    },
+    {
+      "name": "tsa",
+      "seed_hex": "5fb4b4ab7dd8112826aca9591ddf71e2138235ed3a349340012a124333fb668b",
+      "public_key": "WKwKj6phmCAw_thd9uq9WfvGNmOrhDF44m-N11UImak",
+      "public_key_hex": "58ac0a8faa61982030fed85df6eabd59fbc63663ab843178e26f8dd7550899a9",
+      "key_id": "58ac0a8faa619820"
+    },
+    {
+      "name": "tsa-untrusted",
+      "seed_hex": "7a2ccf7d6252d11eed53a339d05f73bc3929f1ced6007873293e49f2cf54316e",
+      "public_key": "645GLV2M2x_-0gA9egYDVrTq8rlgCdBUIK8GWuRknIg",
+      "public_key_hex": "eb8e462d5d8cdb1ffed2003d7a060356b4eaf2b96009d05420af065ae4649c88",
+      "key_id": "eb8e462d5d8cdb1f"
+    },
+    {
+      "name": "badid",
+      "seed_hex": "364fd1f49a5cc00202b2ace5be0d98cbcd0e8d1cbc3aece735d5def920c6bdd6",
+      "public_key": "az2Vwf3DUpSLhK-Z1vgZ23EGymBK9MtUfVP5j_YzK2c",
+      "public_key_hex": "6b3d95c1fdc352948b84af99d6f819db7106ca604af4cb547d53f98ff6332b67",
+      "key_id": "6b3d95c1fdc35294"
+    }
+  ]
+}

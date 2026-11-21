@@ -1,0 +1,115 @@
+{
+  "profile": "jcs-rfc8785",
+  "group": "reject",
+  "generated_by": "vectors/trust/tools/build-p1-vectors.mjs",
+  "spec": [
+    "RFC 8785",
+    "TRUST-LAYER P1 draft section 1 (producer rules)"
+  ],
+  "independent_check": {
+    "package": "canonicalize@5.1.0",
+    "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
+  },
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "vectors": [
+    {
+      "name": "duplicate_key_top",
+      "source": "I-JSON (RFC 7493 2.3, required by RFC 8785 3.1): duplicate member names rejected at parse",
+      "input_json_text": "{\"a\":1,\"a\":2}",
+      "jcs": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "producer": {
+        "reject": "DUPLICATE_KEY"
+      }
+    },
+    {
+      "name": "duplicate_key_nested",
+      "source": "duplicates rejected at every level",
+      "input_json_text": "{\"x\":[{\"k\":1,\"k\":1}]}",
+      "jcs": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "producer": {
+        "reject": "DUPLICATE_KEY"
+      }
+    },
+    {
+      "name": "duplicate_key_after_unescape",
+      "source": "duplicates compared after unescaping",
+      "input_json_text": "{\"a\":1,\"\\u0061\":2}",
+      "jcs": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "producer": {
+        "reject": "DUPLICATE_KEY"
+      }
+    },
+    {
+      "name": "nan",
+      "source": "RFC 8785 3.2.2.3: NaN MUST error",
+      "input": {
+        "n": {
+          "$f64": "7ff8000000000000"
+        }
+      },
+      "jcs": {
+        "reject": "NON_FINITE"
+      },
+      "producer": {
+        "reject": "NON_FINITE"
+      }
+    },
+    {
+      "name": "infinity",
+      "source": "RFC 8785 3.2.2.3: Infinity MUST error",
+      "input": [
+        {
+          "$f64": "7ff0000000000000"
+        }
+      ],
+      "jcs": {
+        "reject": "NON_FINITE"
+      },
+      "producer": {
+        "reject": "NON_FINITE"
+      }
+    },
+    {
+      "name": "lone_surrogate_in_array",
+      "source": "RFC 8785 3.2.2.2",
+      "input": [
+        {
+          "$utf16": [
+            56320
+          ]
+        }
+      ],
+      "jcs": {
+        "reject": "LONE_SURROGATE"
+      },
+      "producer": {
+        "reject": "LONE_SURROGATE"
+      }
+    },
+    {
+      "name": "nfd_nested",
+      "source": "draft section 1 producer rule",
+      "input": {
+        "a": [
+          {
+            "b": "Å"
+          }
+        ]
+      },
+      "jcs": {
+        "output": "{\"a\":[{\"b\":\"Å\"}]}",
+        "utf8_hex": "7b2261223a5b7b2262223a2241cc8a227d5d7d"
+      },
+      "producer": {
+        "reject": "NON_NFC"
+      }
+    }
+  ]
+}

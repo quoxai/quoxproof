@@ -1,0 +1,159 @@
+{
+  "profile": "jcs-rfc8785",
+  "group": "structure",
+  "generated_by": "vectors/trust/tools/build-p1-vectors.mjs",
+  "spec": [
+    "RFC 8785",
+    "TRUST-LAYER P1 draft section 1 (producer rules)"
+  ],
+  "independent_check": {
+    "package": "canonicalize@5.1.0",
+    "rule": "every vector whose jcs result is accepted was serialised byte-identically by the canonicalize package; every RFC-sourced vector is also asserted against the RFC text"
+  },
+  "input_encoding": "Exactly one of input (tagged JSON value) or input_json_text (JSON text to parse strictly, duplicate member names rejected). Tags: {\"$f64\": \"<16 hex>\"} is the IEEE 754 double with those big-endian bits; {\"$utf16\": [code units]} is that exact UTF-16 string.",
+  "result_shape": "jcs: {output, utf8_hex} | {reject: CODE} is plain RFC 8785 (what a third-party verifier computes). producer: {accept: true} | {reject: CODE} adds the P1 producer rules; when it accepts, the bytes are jcs.utf8_hex unchanged. Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC.",
+  "vectors": [
+    {
+      "name": "rfc8785_322_sample",
+      "source": "RFC 8785 sections 3.2.2 to 3.2.4 (input text, canonical text, UTF-8 hex)",
+      "input_json_text": "{\n  \"numbers\": [333333333.33333329, 1E30, 4.50,\n              2e-3, 0.000000000000000000000000001],\n  \"string\": \"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\n  \"literals\": [null, true, false]\n}",
+      "jcs": {
+        "output": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+        "utf8_hex": "7b226c69746572616c73223a5b6e756c6c2c747275652c66616c73655d2c226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d2c22737472696e67223a22e282ac245c75303030665c6e4127425c225c5c5c5c5c222f227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "rfc8785_appendix_c_address",
+      "source": "RFC 8785 Appendix C record (properties reorder to address, city, name, state, zip)",
+      "input_json_text": "{\"name\":\"John Doe\",\"address\":\"2000 Sunset Boulevard\",\"city\":\"Los Angeles\",\"zip\":\"90001\",\"state\":\"CA\"}",
+      "jcs": {
+        "output": "{\"address\":\"2000 Sunset Boulevard\",\"city\":\"Los Angeles\",\"name\":\"John Doe\",\"state\":\"CA\",\"zip\":\"90001\"}",
+        "utf8_hex": "7b2261646472657373223a22323030302053756e73657420426f756c6576617264222c2263697479223a224c6f7320416e67656c6573222c226e616d65223a224a6f686e20446f65222c227374617465223a224341222c227a6970223a223930303031227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "nested_objects_sorted_at_every_level",
+      "source": "RFC 8785 3.2.3: recursive sort",
+      "input": {
+        "z": {
+          "y": {
+            "b": 1,
+            "a": [
+              {
+                "d": 1,
+                "c": 2
+              }
+            ]
+          }
+        },
+        "a": {
+          "c": null,
+          "b": true
+        }
+      },
+      "jcs": {
+        "output": "{\"a\":{\"b\":true,\"c\":null},\"z\":{\"y\":{\"a\":[{\"c\":2,\"d\":1}],\"b\":1}}}",
+        "utf8_hex": "7b2261223a7b2262223a747275652c2263223a6e756c6c7d2c227a223a7b2279223a7b2261223a5b7b2263223a322c2264223a317d5d2c2262223a317d7d7d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "array_order_preserved",
+      "source": "arrays are never sorted",
+      "input": [
+        3,
+        1,
+        2,
+        {
+          "b": 1,
+          "a": 2
+        },
+        [],
+        {}
+      ],
+      "jcs": {
+        "output": "[3,1,2,{\"a\":2,\"b\":1},[],{}]",
+        "utf8_hex": "5b332c312c322c7b2261223a322c2262223a317d2c5b5d2c7b7d5d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "empty_containers",
+      "source": "empty object and array",
+      "input": {
+        "a": {},
+        "b": [],
+        "c": ""
+      },
+      "jcs": {
+        "output": "{\"a\":{},\"b\":[],\"c\":\"\"}",
+        "utf8_hex": "7b2261223a7b7d2c2262223a5b5d2c2263223a22227d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "literals",
+      "source": "RFC 8785 3.2.2.1",
+      "input": [
+        null,
+        true,
+        false
+      ],
+      "jcs": {
+        "output": "[null,true,false]",
+        "utf8_hex": "5b6e756c6c2c747275652c66616c73655d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "top_level_string",
+      "source": "scalars are valid top-level values",
+      "input": "x",
+      "jcs": {
+        "output": "\"x\"",
+        "utf8_hex": "227822"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "whitespace_removed",
+      "source": "RFC 8785 3.2.1",
+      "input_json_text": " { \"b\" : [ 1 , 2 ] ,\n \"a\" : { } } ",
+      "jcs": {
+        "output": "{\"a\":{},\"b\":[1,2]}",
+        "utf8_hex": "7b2261223a7b7d2c2262223a5b312c325d7d"
+      },
+      "producer": {
+        "accept": true
+      }
+    },
+    {
+      "name": "proto_key_is_data",
+      "source": "\"__proto__\" is an ordinary member name",
+      "input_json_text": "{\"__proto__\":1,\"a\":2}",
+      "jcs": {
+        "output": "{\"__proto__\":1,\"a\":2}",
+        "utf8_hex": "7b225f5f70726f746f5f5f223a312c2261223a327d"
+      },
+      "producer": {
+        "accept": true
+      }
+    }
+  ]
+}

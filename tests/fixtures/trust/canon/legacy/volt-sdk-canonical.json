@@ -1,0 +1,504 @@
+{
+  "profile": "volt-sdk-canonical (legacy, no profile id of its own; compare to quox-sortkeys-v1)",
+  "producer": "volt-sdk src/canonical.ts canonicalize",
+  "source": {
+    "repo": "volt-sdk",
+    "remote": "github.com/quoxai/volt-sdk",
+    "commit": "61e07c03a888480fb1795b693f5c5dc8ae46147a",
+    "path": "src/canonical.ts",
+    "blob": "fb4179724ae06c884f8aaf159e23e439512049f2"
+  },
+  "notes": "Same input set. Its comment claims byte-wise key order but it uses Array.prototype.sort (UTF-16 code units). Throws on undefined, non-finite and exponent-form numbers.",
+  "input_encoding": "Tagged JSON: {\"$js\": \"undefined\"|\"NaN\"|\"Infinity\"|\"-Infinity\"|\"-0\"} stands for that JS value. Strings are exact code units.",
+  "result_shape": "output (string) + utf8_hex + sha256 [+ emits_invalid_json: true]; or throws: <message>; or returns_non_string: <type>",
+  "vectors": [
+    {
+      "name": "nested_object",
+      "input": {
+        "b": {
+          "d": 1,
+          "c": [
+            3,
+            2,
+            1
+          ]
+        },
+        "a": "x"
+      },
+      "result": {
+        "output": "{\"a\":\"x\",\"b\":{\"c\":[3,2,1],\"d\":1}}",
+        "utf8_hex": "7b2261223a2278222c2262223a7b2263223a5b332c322c315d2c2264223a317d7d",
+        "sha256": "3f4114d907f386ac8380349073c10fef717900cab81b997df79d8ea9ceddee26"
+      }
+    },
+    {
+      "name": "array_order_kept",
+      "input": [
+        3,
+        1,
+        2,
+        {
+          "b": 1,
+          "a": 2
+        }
+      ],
+      "result": {
+        "output": "[3,1,2,{\"a\":2,\"b\":1}]",
+        "utf8_hex": "5b332c312c322c7b2261223a322c2262223a317d5d",
+        "sha256": "5e21d54df1a71703f6f25216ff0c5dbd78bca73255f936a50c0128cb5e801c5b"
+      }
+    },
+    {
+      "name": "keys_ascii_order",
+      "input": {
+        "b": 1,
+        "B": 2,
+        "a": 3,
+        "_": 4,
+        "aa": 5,
+        "": 6
+      },
+      "result": {
+        "output": "{\"\":6,\"B\":2,\"_\":4,\"a\":3,\"aa\":5,\"b\":1}",
+        "utf8_hex": "7b22223a362c2242223a322c225f223a342c2261223a332c226161223a352c2262223a317d",
+        "sha256": "a0509c1cecb58a1123bf0617db9e5b3384b01739e3c29c2320b2bf36905be793"
+      }
+    },
+    {
+      "name": "keys_integer_like",
+      "input": {
+        "9": "nine",
+        "10": "ten",
+        "a": "a",
+        "-1": "neg"
+      },
+      "result": {
+        "output": "{\"-1\":\"neg\",\"10\":\"ten\",\"9\":\"nine\",\"a\":\"a\"}",
+        "utf8_hex": "7b222d31223a226e6567222c223130223a2274656e222c2239223a226e696e65222c2261223a2261227d",
+        "sha256": "d183a5261143bcb110c7489b752db829da2cf6f11e1e36b47262805fe50b2f4b"
+      }
+    },
+    {
+      "name": "keys_supplementary_vs_bmp",
+      "input": {
+        "": "bmp-private-use",
+        "𐀀": "linear-b"
+      },
+      "result": {
+        "output": "{\"𐀀\":\"linear-b\",\"\":\"bmp-private-use\"}",
+        "utf8_hex": "7b22f0908080223a226c696e6561722d62222c22ee8080223a22626d702d707269766174652d757365227d",
+        "sha256": "de6b724b9cded1f1adaec12eae69f3f6137ca1bdf70d4083ed7f9501e303b6ff"
+      }
+    },
+    {
+      "name": "keys_supplementary_vs_fffd",
+      "input": {
+        "�": "replacement",
+        "😀": "emoji",
+        "z": "ascii"
+      },
+      "result": {
+        "output": "{\"z\":\"ascii\",\"😀\":\"emoji\",\"�\":\"replacement\"}",
+        "utf8_hex": "7b227a223a226173636969222c22f09f9880223a22656d6f6a69222c22efbfbd223a227265706c6163656d656e74227d",
+        "sha256": "24ce5788d3001e0a07ac6cb8801266e0fa0b7de5977dc8aedb55835e0dd4a84b"
+      }
+    },
+    {
+      "name": "keys_nfd_vs_nfc",
+      "input": {
+        "é": "nfd-key",
+        "é": "nfc-key"
+      },
+      "result": {
+        "output": "{\"é\":\"nfd-key\",\"é\":\"nfc-key\"}",
+        "utf8_hex": "7b2265cc81223a226e66642d6b6579222c22c3a9223a226e66632d6b6579227d",
+        "sha256": "4eaa8b5976d41f19683d774bff6b285c5c8e09e61923c66092ad2d17997248b2"
+      }
+    },
+    {
+      "name": "string_nfc",
+      "input": "é",
+      "result": {
+        "output": "\"é\"",
+        "utf8_hex": "22c3a922",
+        "sha256": "f2886017e9c7abacf804b54d64787dce2b611c9544ba21f3affdd126a6e50086"
+      }
+    },
+    {
+      "name": "string_nfd",
+      "input": "é",
+      "result": {
+        "output": "\"é\"",
+        "utf8_hex": "22c3a922",
+        "sha256": "f2886017e9c7abacf804b54d64787dce2b611c9544ba21f3affdd126a6e50086"
+      }
+    },
+    {
+      "name": "string_nfd_in_object",
+      "input": {
+        "name": "Zoë"
+      },
+      "result": {
+        "output": "{\"name\":\"Zoë\"}",
+        "utf8_hex": "7b226e616d65223a225a6fc3ab227d",
+        "sha256": "6bd0ee7972d372ec1f8a3cc44302e5449751305d73c2b69b5a79c62f88a4ca77"
+      }
+    },
+    {
+      "name": "string_empty",
+      "input": "",
+      "result": {
+        "output": "\"\"",
+        "utf8_hex": "2222",
+        "sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      }
+    },
+    {
+      "name": "string_emoji",
+      "input": "😀",
+      "result": {
+        "output": "\"😀\"",
+        "utf8_hex": "22f09f988022",
+        "sha256": "7a0c50b92434b015545fe93ab723db2d4b2cdd14a441405624a9ce8be29f1d5a"
+      }
+    },
+    {
+      "name": "string_lone_surrogate",
+      "input": "\ud800",
+      "result": {
+        "output": "\"\\ud800\"",
+        "utf8_hex": "225c756438303022",
+        "sha256": "8c0c59dd0d275aadcd462a5fe12eb352cbdfeaf961eae4f85a4660521df7d2f5"
+      }
+    },
+    {
+      "name": "escape_slash",
+      "input": "a/b</script>",
+      "result": {
+        "output": "\"a/b</script>\"",
+        "utf8_hex": "22612f623c2f7363726970743e22",
+        "sha256": "7ea4f226eee5ac9f0b4ff66845f8640fee4e743ecc5b81f5816df967a3d8097e"
+      }
+    },
+    {
+      "name": "escape_quote_backslash",
+      "input": "\"\\",
+      "result": {
+        "output": "\"\\\"\\\\\"",
+        "utf8_hex": "225c225c5c22",
+        "sha256": "c7061f0fe2692c517003ff6f2a463fc36aab70e30ea6a45f97fcf7b5611aec74"
+      }
+    },
+    {
+      "name": "escape_controls",
+      "input": "\u0000\u0001\b\t\n\f\r\u001f",
+      "result": {
+        "output": "\"\\u0000\\u0001\\b\\t\\n\\f\\r\\u001f\"",
+        "utf8_hex": "225c75303030305c75303030315c625c745c6e5c665c725c75303031667f22",
+        "sha256": "a692ae325ae20657a2e6cb76bf1eb6d572257483bf2c27ab8b1391ab767d87f8"
+      }
+    },
+    {
+      "name": "escape_line_separators",
+      "input": "a b c",
+      "result": {
+        "output": "\"a b c\"",
+        "utf8_hex": "2261e280a862e280a96322",
+        "sha256": "18c6bee2c10cadf5dec772e4b216f9060a21814a302ce989e183178afcf43e1a"
+      }
+    },
+    {
+      "name": "int_zero",
+      "input": 0,
+      "result": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    {
+      "name": "int_negative",
+      "input": -42,
+      "result": {
+        "output": "-42",
+        "utf8_hex": "2d3432",
+        "sha256": "fec80006df0542549b4cbaafb8987eee00bb49bca396eefe9ac8be5b5928e8f6"
+      }
+    },
+    {
+      "name": "int_max_safe",
+      "input": 9007199254740991,
+      "result": {
+        "output": "9007199254740991",
+        "utf8_hex": "39303037313939323534373430393931",
+        "sha256": "f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26"
+      }
+    },
+    {
+      "name": "int_2_pow_53",
+      "input": 9007199254740992,
+      "result": {
+        "output": "9007199254740992",
+        "utf8_hex": "39303037313939323534373430393932",
+        "sha256": "c681da39d7273a6a24c15c9cac3a75526ff2ecf8ba4ee60346a0c70c8163bdb2"
+      }
+    },
+    {
+      "name": "int_1e20",
+      "input": 100000000000000000000,
+      "result": {
+        "output": "100000000000000000000",
+        "utf8_hex": "313030303030303030303030303030303030303030",
+        "sha256": "c344e9487bfbd5c4e03c9fb90d62a5dde5e00b54d55c46e9f4a803aea162b80c"
+      }
+    },
+    {
+      "name": "float_0_1",
+      "input": 0.1,
+      "result": {
+        "output": "0.1",
+        "utf8_hex": "302e31",
+        "sha256": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310"
+      }
+    },
+    {
+      "name": "float_0_1_plus_0_2",
+      "input": 0.30000000000000004,
+      "result": {
+        "output": "0.30000000000000004",
+        "utf8_hex": "302e3330303030303030303030303030303034",
+        "sha256": "06bad31060c1212ae832de4c031f7b31e3b48aed57858294478cb19450cf34ca"
+      }
+    },
+    {
+      "name": "float_1_5",
+      "input": 1.5,
+      "result": {
+        "output": "1.5",
+        "utf8_hex": "312e35",
+        "sha256": "9f29a130438b81170b92a42650f9a94291ecad60bd47af2a3886e75f7f728725"
+      }
+    },
+    {
+      "name": "float_1e21",
+      "input": 1e+21,
+      "result": {
+        "throws": "NonConformantNumber: 1e+21 requires exponent notation, forbidden by VOLT Canonical JSON (SPEC 3.2 point 3)"
+      }
+    },
+    {
+      "name": "float_1e-7",
+      "input": 1e-7,
+      "result": {
+        "throws": "NonConformantNumber: 1e-7 requires exponent notation, forbidden by VOLT Canonical JSON (SPEC 3.2 point 3)"
+      }
+    },
+    {
+      "name": "float_1e-6",
+      "input": 0.000001,
+      "result": {
+        "output": "0.000001",
+        "utf8_hex": "302e303030303031",
+        "sha256": "159fb29a827ad04b260aa6c8ab6d8637f8f2b38af5c4f3cb49d6a21205e040f8"
+      }
+    },
+    {
+      "name": "neg_zero",
+      "input": {
+        "$js": "-0"
+      },
+      "result": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    {
+      "name": "neg_zero_in_object",
+      "input": {
+        "n": {
+          "$js": "-0"
+        }
+      },
+      "result": {
+        "output": "{\"n\":0}",
+        "utf8_hex": "7b226e223a307d",
+        "sha256": "f3013f933b9fb80ab6d995e7ad9da36f683837ba1d81e950c943d40111eac2f0"
+      }
+    },
+    {
+      "name": "nan",
+      "input": {
+        "$js": "NaN"
+      },
+      "result": {
+        "throws": "NonConformantNumber: NaN is not a finite JSON number (SPEC 3.2)"
+      }
+    },
+    {
+      "name": "nan_in_object",
+      "input": {
+        "n": {
+          "$js": "NaN"
+        }
+      },
+      "result": {
+        "throws": "NonConformantNumber: NaN is not a finite JSON number (SPEC 3.2)"
+      }
+    },
+    {
+      "name": "infinity",
+      "input": {
+        "$js": "Infinity"
+      },
+      "result": {
+        "throws": "NonConformantNumber: Infinity is not a finite JSON number (SPEC 3.2)"
+      }
+    },
+    {
+      "name": "neg_infinity_in_array",
+      "input": [
+        {
+          "$js": "-Infinity"
+        }
+      ],
+      "result": {
+        "throws": "NonConformantNumber: -Infinity is not a finite JSON number (SPEC 3.2)"
+      }
+    },
+    {
+      "name": "undefined_top",
+      "input": {
+        "$js": "undefined"
+      },
+      "result": {
+        "throws": "canonicalize: undefined is not representable in VOLT Canonical JSON (SPEC 3.2); omit the key or use null before hashing"
+      }
+    },
+    {
+      "name": "undefined_in_object",
+      "input": {
+        "a": 1,
+        "b": {
+          "$js": "undefined"
+        },
+        "c": 3
+      },
+      "result": {
+        "throws": "canonicalize: undefined is not representable in VOLT Canonical JSON (SPEC 3.2); omit the key or use null before hashing"
+      }
+    },
+    {
+      "name": "undefined_in_array",
+      "input": [
+        1,
+        {
+          "$js": "undefined"
+        },
+        2
+      ],
+      "result": {
+        "throws": "canonicalize: undefined is not representable in VOLT Canonical JSON (SPEC 3.2); omit the key or use null before hashing"
+      }
+    },
+    {
+      "name": "undefined_only_in_array",
+      "input": [
+        {
+          "$js": "undefined"
+        }
+      ],
+      "result": {
+        "throws": "canonicalize: undefined is not representable in VOLT Canonical JSON (SPEC 3.2); omit the key or use null before hashing"
+      }
+    },
+    {
+      "name": "null_top",
+      "input": null,
+      "result": {
+        "output": "null",
+        "utf8_hex": "6e756c6c",
+        "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    },
+    {
+      "name": "null_in_object",
+      "input": {
+        "a": null
+      },
+      "result": {
+        "output": "{\"a\":null}",
+        "utf8_hex": "7b2261223a6e756c6c7d",
+        "sha256": "d091f9c83c091f79652fe8786375b3fe4ce0861a56f5bfbafedbe431877ff0e8"
+      }
+    },
+    {
+      "name": "true",
+      "input": true,
+      "result": {
+        "output": "true",
+        "utf8_hex": "74727565",
+        "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      }
+    },
+    {
+      "name": "false",
+      "input": false,
+      "result": {
+        "output": "false",
+        "utf8_hex": "66616c7365",
+        "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+      }
+    },
+    {
+      "name": "empty_object",
+      "input": {},
+      "result": {
+        "output": "{}",
+        "utf8_hex": "7b7d",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    {
+      "name": "empty_array",
+      "input": [],
+      "result": {
+        "output": "[]",
+        "utf8_hex": "5b5d",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    {
+      "name": "nested_empties",
+      "input": {
+        "a": {},
+        "b": [],
+        "c": [
+          {},
+          []
+        ]
+      },
+      "result": {
+        "output": "{\"a\":{},\"b\":[],\"c\":[{},[]]}",
+        "utf8_hex": "7b2261223a7b7d2c2262223a5b5d2c2263223a5b7b7d2c5b5d5d7d",
+        "sha256": "010b96c1533bb5ba7bcc83f5e2688860025e4c0e555490a9a1a1a7a18a32fb42"
+      }
+    },
+    {
+      "name": "volt_bundle_message",
+      "input": {
+        "run_id": "run_01K7XWYZJ7D9KMXW679F8MHS61",
+        "bundle_id": "bnd_01K7XWZ0Q3T1M0R8VZ6C2E5A4P",
+        "hash_alg": "sha256",
+        "first_event_hash": "a3f1c9e2b7d4f6081e2c3b4a5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80",
+        "last_event_hash": "0f9e8d7c6b5a49382716f5e4d3c2b1a0ffeeddccbbaa99887766554433221100",
+        "event_count": 42
+      },
+      "result": {
+        "output": "{\"bundle_id\":\"bnd_01K7XWZ0Q3T1M0R8VZ6C2E5A4P\",\"event_count\":42,\"first_event_hash\":\"a3f1c9e2b7d4f6081e2c3b4a5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80\",\"hash_alg\":\"sha256\",\"last_event_hash\":\"0f9e8d7c6b5a49382716f5e4d3c2b1a0ffeeddccbbaa99887766554433221100\",\"run_id\":\"run_01K7XWYZJ7D9KMXW679F8MHS61\"}",
+        "utf8_hex": "7b2262756e646c655f6964223a22626e645f30314b3758575a30513354314d305238565a3643324535413450222c226576656e745f636f756e74223a34322c2266697273745f6576656e745f68617368223a2261336631633965326237643466363038316532633362346135643665376638303931613262336334643565366637303831393261336234633564366537663830222c22686173685f616c67223a22736861323536222c226c6173745f6576656e745f68617368223a2230663965386437633662356134393338323731366635653464336332623161306666656564646363626261613939383837373636353534343333323231313030222c2272756e5f6964223a2272756e5f30314b375857595a4a3744394b4d585736373946384d48533631227d",
+        "sha256": "26d8748cbd8714403cd7265a56972bcd25fdc57399202d187fa53fcda5710133"
+      }
+    }
+  ]
+}
