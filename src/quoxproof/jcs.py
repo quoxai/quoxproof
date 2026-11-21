@@ -31,13 +31,19 @@ import unicodedata
 from decimal import Decimal
 from typing import Any
 
-__all__ = ["JcsError", "jcs_canonicalize", "jcs_bytes", "parse_jcs_json", "es_number_to_string"]
+__all__ = ["JcsError", "JCS_MAX_DEPTH", "jcs_canonicalize", "jcs_bytes", "parse_jcs_json", "es_number_to_string"]
+
+#: Maximum JSON nesting depth for parse and canonicalise (draft Addendum 2
+#: rule 3). Depth counts enclosing arrays and objects, the container itself
+#: included: a scalar is 0, ``[]`` is 1, ``[[]]`` is 2. Deeper is DEPTH_EXCEEDED.
+JCS_MAX_DEPTH = 128
 
 
 class JcsError(ValueError):
     """Raised for any input the profile refuses; ``code`` is the shared vector code.
 
-    Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC, UNSUPPORTED_VALUE, PARSE_ERROR.
+    Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC, UNSUPPORTED_VALUE, PARSE_ERROR,
+    DEPTH_EXCEEDED.
     """
 
     def __init__(self, code: str, message: str):
@@ -112,7 +118,13 @@ def es_number_to_string(v: float) -> str:
     return sign + body
 
 
-def _serialize(v: Any, producer: bool) -> str:
+def _too_deep():
+    raise JcsError("DEPTH_EXCEEDED", f"nesting deeper than {JCS_MAX_DEPTH}")
+
+
+def _serialize(v: Any, producer: bool, depth: int = 0) -> str:
+    if isinstance(v, (list, tuple, dict)) and depth + 1 > JCS_MAX_DEPTH:
+        _too_deep()
     if v is None:
         return "null"
     if v is True:
@@ -132,7 +144,7 @@ def _serialize(v: Any, producer: bool) -> str:
     if isinstance(v, str):
         return _serialize_string(v, producer)
     if isinstance(v, (list, tuple)):
-        return "[" + ",".join(_serialize(e, producer) for e in v) + "]"
+        return "[" + ",".join(_serialize(e, producer, depth + 1) for e in v) + "]"
     if isinstance(v, dict):
         parts = []
         seen = set()
@@ -146,7 +158,7 @@ def _serialize(v: Any, producer: bool) -> str:
             seen.add(norm)
             parts.append((_utf16_units(norm), ks, v[k]))
         parts.sort(key=lambda p: p[0])  # big-endian code units: byte order == code unit order
-        return "{" + ",".join(ks + ":" + _serialize(val, producer) for _, ks, val in parts) + "}"
+        return "{" + ",".join(ks + ":" + _serialize(val, producer, depth + 1) for _, ks, val in parts) + "}"
     raise JcsError("UNSUPPORTED_VALUE", f"type {type(v).__name__} is not JSON")
 
 
@@ -172,6 +184,7 @@ def parse_jcs_json(text: str) -> Any:
     level after unescaping; escaped surrogate pairs combined and escaped lone
     surrogates preserved (so the serialiser can refuse them); every number is
     a float (the JavaScript Number model). ``"__proto__"`` is ordinary data.
+    Nesting deeper than JCS_MAX_DEPTH is refused (DEPTH_EXCEEDED).
     """
     n = len(text)
     i = 0
@@ -218,10 +231,12 @@ def parse_jcs_json(text: str) -> Any:
             else:
                 out.append(c)
 
-    def value() -> Any:
+    def value(depth: int = 0) -> Any:
         nonlocal i
         ws()
         c = text[i] if i < n else ""
+        if c in ("{", "[") and depth + 1 > JCS_MAX_DEPTH:
+            _too_deep()
         if c == "{":
             i += 1
             o: dict = {}
@@ -241,7 +256,7 @@ def parse_jcs_json(text: str) -> Any:
                     i += 1
                     fail('expected ":"')
                 i += 1
-                o[k] = value()
+                o[k] = value(depth + 1)
                 ws()
                 if i < n and text[i] == ",":
                     i += 1
@@ -258,7 +273,7 @@ def parse_jcs_json(text: str) -> Any:
                 i += 1
                 return a
             while True:
-                a.append(value())
+                a.append(value(depth + 1))
                 ws()
                 if i < n and text[i] == ",":
                     i += 1

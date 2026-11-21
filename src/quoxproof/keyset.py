@@ -51,7 +51,10 @@ class KeysetError(ValueError):
 
 _B64URL = re.compile(r"[A-Za-z0-9_-]*")
 _HEX16 = re.compile(r"[0-9a-f]{16}")
-_RFC3339_UTC = re.compile(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(\.\d+)?Z")
+# ASCII digits only ([0-9], never \d, which matches every Unicode decimal digit).
+_RFC3339_UTC = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{1,9}))?Z")
+#: Draft Addendum 2 rule 2: these key fields must be present, null when unset.
+_REQUIRED_NULLABLE = ("not_after", "revoked_at", "revocation_reason")
 MAX_SAFE_INTEGER = 2**53 - 1
 
 
@@ -80,13 +83,16 @@ def _days_from_civil(y: int, m: int, d: int) -> int:
     return era * 146097 + doe - 719468
 
 
-def parse_utc_time(s: Any) -> Optional[int]:
-    """Parse an RFC 3339 UTC timestamp ("...Z") to epoch milliseconds, or None.
+_DAYS_IN_MONTH = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
-    Matches the JavaScript reference (``Date.parse`` behind the same regex):
-    month 1..12, day 1..31 (a day past the month's end rolls over, as V8
-    does), hour 0..24 (24 only as 24:00:00), minute and second 0..59,
-    fractional seconds truncated to milliseconds.
+
+def parse_utc_time(s: Any) -> Optional[int]:
+    """Parse a time under the strict RFC 3339 UTC profile to epoch nanoseconds, or None.
+
+    Draft Addendum 2 rule 1: ``YYYY-MM-DDTHH:MM:SS[.f{1,9}]Z``, ASCII digits,
+    uppercase T and Z, no other offset, a real calendar day (no rollover),
+    hour 00..23, second 00..59. The result keeps the full given precision
+    (never truncated to milliseconds).
     """
     if not isinstance(s, str):
         return None
@@ -94,13 +100,14 @@ def parse_utc_time(s: Any) -> Optional[int]:
     if not m:
         return None
     y, mo, d, hh, mi, ss = (int(g) for g in m.groups()[:6])
-    frac = m.group(7)
-    ms = int((frac[1:] + "00")[:3]) if frac else 0
-    if not (1 <= mo <= 12 and 1 <= d <= 31 and hh <= 24 and mi <= 59 and ss <= 59):
+    if not (1 <= mo <= 12 and d >= 1 and hh <= 23 and mi <= 59 and ss <= 59):
         return None
-    if hh == 24 and (mi or ss or (frac and int(frac[1:]) != 0)):
+    leap = y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+    if d > (29 if mo == 2 and leap else _DAYS_IN_MONTH[mo - 1]):
         return None
-    return ((_days_from_civil(y, mo, d) * 24 + hh) * 60 + mi) * 60000 + ss * 1000 + ms
+    nanos = int(m.group(7).ljust(9, "0")) if m.group(7) else 0
+    secs = ((_days_from_civil(y, mo, d) * 24 + hh) * 60 + mi) * 60 + ss
+    return secs * 1_000_000_000 + nanos
 
 
 def key_id_from_raw_public_key(raw: bytes) -> str:
@@ -166,6 +173,9 @@ def parse_keyset(doc: Any) -> dict:
         p = e.get("purposes")
         if not isinstance(p, list) or not all(isinstance(x, str) for x in p):
             bad("purposes must be strings")
+        for f in _REQUIRED_NULLABLE:
+            if f not in e:
+                bad(f"{f} must be present (null when unset)")
         if parse_utc_time(e.get("not_before")) is None:
             bad("not_before must be RFC 3339 UTC")
         if not _nullable_time(e.get("not_after")):

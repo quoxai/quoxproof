@@ -41,6 +41,12 @@ def untag(v):
         if list(v) == ["$utf16"]:
             units = v["$utf16"]
             return struct.pack(">%dH" % len(units), *units).decode("utf-16-be", "surrogatepass")
+        if list(v) == ["$nest"]:
+            # {"$nest": {depth, container: "array" | "object", leaf}}: leaf wrapped in depth containers
+            x = untag(v["$nest"]["leaf"])
+            for _ in range(v["$nest"]["depth"]):
+                x = [x] if v["$nest"]["container"] == "array" else {"a": x}
+            return x
         return {k: untag(e) for k, e in v.items()}
     return v
 

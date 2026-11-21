@@ -21,6 +21,14 @@ function untag(v) {
     const ks = Object.keys(v);
     if (ks.length === 1 && ks[0] === '$f64') return Buffer.from(v.$f64, 'hex').readDoubleBE(0);
     if (ks.length === 1 && ks[0] === '$utf16') return String.fromCharCode(...v.$utf16);
+    if (ks.length === 1 && ks[0] === '$nest') {
+      let x = untag(v.$nest.leaf);
+      for (let d = 0; d < v.$nest.depth; d++) {
+        if (v.$nest.container === 'array') x = [x];
+        else { const o = Object.create(null); o.a = x; x = o; }
+      }
+      return x;
+    }
     const o = Object.create(null);
     for (const k of ks) o[k] = untag(v[k]);
     return o;

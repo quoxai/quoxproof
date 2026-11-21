@@ -166,9 +166,9 @@ def cbor_decode(data: bytes) -> Any:
             need(n)
             i += n
             try:
-                # utf-8-sig drops one leading BOM, as the reference's WHATWG
-                # TextDecoder (fatal, BOM not ignored) does.
-                return buf[i - n : i].decode("utf-8-sig")
+                # Strict UTF-8 (draft Addendum 2 rule 4): invalid UTF-8 is
+                # refused and a leading U+FEFF is KEPT as a character.
+                return buf[i - n : i].decode("utf-8")
             except UnicodeDecodeError:
                 fail("invalid UTF-8 text string")
         if major == 4:
@@ -266,7 +266,7 @@ def verify_cose_sign1(
         return _fail("CANON_UNKNOWN", f"canon {prot.get(H_CANON)}")
 
     try:
-        text = payload.decode("utf-8-sig")
+        text = payload.decode("utf-8")
         if jcs_bytes(parse_jcs_json(text), producer_rules=False) != payload:
             return _fail("CANON_MISMATCH", "payload is not its own JCS form")
     except (JcsError, UnicodeDecodeError) as e:

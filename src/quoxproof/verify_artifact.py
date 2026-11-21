@@ -8,13 +8,15 @@ and fail identically everywhere.
 
 Rule order (vectors README "Rule order"):
  1. alg must be Ed25519, else UNSUPPORTED_ALG.
- 2. No key set: embedded key gives at most INTEGRITY_ONLY; none is UNKNOWN_KEY.
- 3. Key set signature by a pinned root, seq not below last seen.
- 4. Resolve key_id (UNKNOWN_KEY, KEY_ID_MISMATCH); try each re-deriving candidate.
- 5. Purpose (KEY_PURPOSE). 6. Embedded key equality (EMBEDDED_KEY_MISMATCH).
- 7. Signature (SIGNATURE_INVALID). 8. Time proof (bad proof ignored, TIME_PROOF_INVALID warning).
- 9. Revocation (KEY_REVOKED unless a proof predates revoked_at: note SIGNED_BEFORE_REVOCATION).
-10. Window (KEY_OUTSIDE_WINDOW); retired without proof warns TIME_UNCORROBORATED.
+ 2. Claimed time in the strict time profile, else ARTIFACT_INVALID.
+ 3. No key set: embedded key gives at most INTEGRITY_ONLY; none is UNKNOWN_KEY.
+ 4. Key set structure (KEYSET_INVALID), signature by a pinned root, seq not below last seen.
+ 5. Resolve key_id (UNKNOWN_KEY, KEY_ID_MISMATCH); try each re-deriving candidate.
+ 6. Purpose (KEY_PURPOSE). 7. Embedded key equality (EMBEDDED_KEY_MISMATCH).
+ 8. Signature (SIGNATURE_INVALID). 9. Time proof (bad proof ignored, TIME_PROOF_INVALID warning).
+10. Revocation (KEY_REVOKED unless a proof predates revoked_at: note SIGNED_BEFORE_REVOCATION).
+11. Window (KEY_OUTSIDE_WINDOW); retired without proof warns TIME_UNCORROBORATED.
+Times are compared at full precision (integer nanoseconds).
 
 Result codes (shared, all languages): VALID, INTEGRITY_ONLY, UNKNOWN_KEY,
 KEY_PURPOSE, EMBEDDED_KEY_MISMATCH, KEY_REVOKED, KEY_OUTSIDE_WINDOW,
@@ -133,7 +135,7 @@ class TrustContext:
 
 
 def _check_time_proof(proof: Any, signed_bytes: bytes, tsas: Sequence[Mapping[str, Any]]) -> Optional[int]:
-    """Verify a ``test-time-statement-v0`` proof; return the corroborated time (epoch ms) or None.
+    """Verify a ``test-time-statement-v0`` proof; return the corroborated time (epoch ns) or None.
 
     A trusted time authority signs jcs({digest_alg: "sha-256", digest: hex
     sha256(signed bytes), time}). This is the P1 stand-in for an RFC 3161 TSR
@@ -206,6 +208,8 @@ def verify_artifact(a: ArtifactSignature, ctx: TrustContext) -> TrustResult:
     """Apply the draft section 4 rules to one artifact signature. Never raises on bad input."""
     if a.alg != "Ed25519":
         return TrustResult("UNSUPPORTED_ALG", detail=f"alg {a.alg}")
+    if parse_utc_time(a.claimed_time) is None:
+        return TrustResult("ARTIFACT_INVALID", detail=f"claimed time {a.claimed_time!r} is not strict RFC 3339 UTC")
 
     if ctx.keyset is None or ctx.keyset is MISSING:
         if a.embedded_public_key is MISSING:
