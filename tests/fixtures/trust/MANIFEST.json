@@ -1,8 +1,8 @@
 {
   "source": "github.com/quoxai/ward vectors/trust",
-  "commit": "62be63b37bc2cc2aa2e22725788deddc1d50e9a4",
+  "commit": "6706299ca34c6b3028bf512adca8b20569a4f4f0",
   "files": {
-    "README.md": "e8744727c113cf36f23f13c35348f8722527c896848b0fa806d2151c890e0dfa",
+    "README.md": "01b58de9a15710d4e20146f22c196c00c7d31c920e2d703290a69cc9bd79a5b5",
     "canon/jcs/depth.json": "2262f38ec45cbee730bda40b41ceec9261686da24e936b92da49fa76723b6773",
     "canon/jcs/escapes.json": "5a6096501f81a7790ac6dd1ef23e6290f4230214c612b63a08bad0fdc0100e34",
     "canon/jcs/numbers.json": "867ded9dea8c0e549b8a8347044b4c9a0fc1b85e7a85c72adbeb066a1e004d1d",
