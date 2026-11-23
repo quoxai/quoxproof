@@ -55,3 +55,16 @@ Status: local signing, chaining, checkpoints, and offline verification are drive
 end to end (Python + an in-browser verifier). LangChain and MCP auto-hooks are
 driven against the real frameworks. QuoxCORE witnessing and governed execution are
 the upgrade tiers.
+
+## Canonical forms and WARD chains
+
+- Receipt hashes (`receipt_hash`, `payload_hash`) use QuoxProof's own receipt
+  canonical form (`quoxproof.canonical`). It is not the `ward-canon-1` profile:
+  it serialises finite non-integers, which `ward-canon-1` refuses.
+- `ward-canon-1` (`quoxproof.wardcanon`, and `canonicalize_for_profile("ward-canon-1")`)
+  is the strict WARD SPEC 3.2 profile. `quoxproof.chain.verify_ward_chain` verifies
+  WARD chains (v0.1 pipe hash and v0.2 canonical hash). Both pass the shared WARD
+  trust vectors (`tests/fixtures/trust/`).
+- Limit: Unicode NFC decisions depend on the running Python's `unicodedata` version.
+  Tested on Python 3.12; the CI matrix's 3.9 to 3.11 have not been run against the
+  NFC vectors here.

@@ -5,9 +5,12 @@ verifiers dispatch on that name and never guess. Mirrors ward-sdk
 ``src/profiles.ts``.
 
 - ``jcs-rfc8785``: RFC 8785 (quoxproof.jcs), current for new signed messages.
-- ``ward-canon-1``: the existing WARD-CANON-1 canonicaliser (quoxproof.canonical).
-- ``ward-pipe-v0.1``: the frozen v0.1 WARD pipe chain hash. STUB: a chain-hash
-  preimage, not a JSON canonicaliser, and quoxproof has no WARD chain code.
+- ``ward-canon-1``: strict WARD-CANON-1 (quoxproof.wardcanon): integers only,
+  NFC refused not repaired, depth 128. NOT quoxproof.canonical, which is the
+  receipt canonical form (it also serialises finite non-integers).
+- ``ward-pipe-v0.1``: the frozen v0.1 WARD pipe chain hash. Refused here: it is
+  a chain-hash preimage, not a JSON canonicaliser; quoxproof.chain
+  (ward_chain_hash_v0_1, verify_ward_chain) implements it.
 - ``quox-sortkeys-v1``: frozen VOLT/report canonicaliser. STUB: not
   implemented in quoxproof; dispatch refuses with ProfileNotImplementedError.
 """
@@ -16,8 +19,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from .canonical import canonicalize
 from .jcs import jcs_canonicalize
+from .wardcanon import ward_canonicalize
 
 __all__ = ["CANON_PROFILES", "is_canon_profile_id", "ProfileNotImplementedError", "canonicalize_for_profile"]
 
@@ -39,7 +42,7 @@ def canonicalize_for_profile(profile: str, value: Any, producer_rules: bool = Tr
     if profile == "jcs-rfc8785":
         return jcs_canonicalize(value, producer_rules=producer_rules)
     if profile == "ward-canon-1":
-        return canonicalize(value)
+        return ward_canonicalize(value)
     if profile == "quox-sortkeys-v1":
         raise ProfileNotImplementedError(
             profile,
@@ -48,6 +51,8 @@ def canonicalize_for_profile(profile: str, value: Any, producer_rules: bool = Tr
         )
     if profile == "ward-pipe-v0.1":
         raise ProfileNotImplementedError(
-            profile, "ward-pipe-v0.1 is a chain-hash preimage, not a JSON canonicaliser; not implemented in quoxproof"
+            profile,
+            "ward-pipe-v0.1 is a chain-hash preimage, not a JSON canonicaliser; "
+            "use quoxproof.chain.ward_chain_hash_v0_1",
         )
     raise ProfileNotImplementedError(str(profile), f"unknown canon profile {profile!r}")

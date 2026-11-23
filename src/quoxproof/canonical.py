@@ -1,4 +1,15 @@
-"""Canonical JSON for hashing, profile WARD-CANON-1 (a faithful Python port).
+"""QuoxProof's own receipt canonical form (receipt_hash, payload_hash).
+
+This is NOT the ``ward-canon-1`` profile. It is the form every QuoxProof
+receipt hash has been computed under, kept byte-stable so existing receipts
+keep verifying. It follows WARD-CANON-1 as it stood before ward-sdk 79c9578
+and differs from today's strict profile (quoxproof.wardcanon, what
+``canonicalize_for_profile("ward-canon-1")`` dispatches to) in two ways: a
+finite non-integer is serialised (shortest round-trip decimal) where
+ward-canon-1 refuses NON_INTEGER, and there is no nesting depth cap. For the
+integer-only, NFC, shallow objects WARD hashes, the bytes are identical.
+
+History (the original port note):
 
 This is a byte-for-byte port of the ``canonicalize()`` in ward-sdk
 (``ward-sdk/src/crypto.ts``, profile WARD-CANON-1) and compatible with the
@@ -8,7 +19,7 @@ the TypeScript ward-sdk, and in the VOLT recorder, so a QuoxProof receipt can
 be verified by any of them. The cross-language parity is asserted by
 ``tests/test_cross_language.py`` (Python vs the real ward-sdk in node).
 
-Rules (WARD-CANON-1, SPEC section 3.2):
+Rules as implemented here (pre-79c9578 WARD-CANON-1, SPEC section 3.2):
   1. UTF-8, no insignificant whitespace.
   2. Object keys sorted by UTF-8 byte order at every nesting level.
   3. Strings MUST be well-formed Unicode and already in NFC; a string that is
