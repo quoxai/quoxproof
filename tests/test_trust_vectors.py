@@ -300,6 +300,21 @@ def test_chain_case(vec):
     assert _without_message(run_chain_case(vec)) == _without_message(vec["expected"])
 
 
+def test_ward_canon_1_dispatch_is_the_strict_profile():
+    # One profile name, one meaning: dispatch goes to quoxproof.wardcanon, which
+    # refuses what the receipt canonicaliser (quoxproof.canonical) would serialise.
+    from quoxproof.profiles import canonicalize_for_profile
+    from quoxproof.wardcanon import WardCanonError
+
+    with pytest.raises(WardCanonError) as ei:
+        canonicalize_for_profile("ward-canon-1", {"a": 1.5})
+    assert ei.value.code == "NON_INTEGER"
+    with pytest.raises(WardCanonError) as ei:
+        canonicalize_for_profile("ward-canon-1", {"\U00010000": 1, "\ue000": 2, "e\u0301": 3})
+    assert ei.value.code == "NON_NFC"
+    assert canonicalize_for_profile("ward-canon-1", {"\U00010000": 1, "\ue000": 2}) == '{"\ue000":2,"\U00010000":1}'
+
+
 # --- keys and key set ---------------------------------------------------------
 def _priv_from_seed(seed_hex: str):
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
