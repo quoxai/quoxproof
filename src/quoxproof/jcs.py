@@ -9,7 +9,8 @@ tests/fixtures/trust/canon/jcs/.
   Number::toString number form, object members sorted by UTF-16 code unit,
   lone surrogates and non-finite numbers refused.
 - Producer rules (``producer_rules=True``, the default) additionally refuse
-  strings and member names that are not NFC. The bytes of anything accepted
+  strings and member names that are not NFC (decided by :mod:`quoxproof.nfc`:
+  fully on a tested Unicode version, else NFC_UNVERIFIABLE outside Latin-1). The bytes of anything accepted
   are unchanged, so third-party JCS verifiers still interoperate.
 
 Values follow the JavaScript model: every number is an IEEE 754 double. A
@@ -27,9 +28,10 @@ from __future__ import annotations
 
 import math
 import re
-import unicodedata
 from decimal import Decimal
 from typing import Any
+
+from . import nfc as _nfc
 
 __all__ = ["JcsError", "JCS_MAX_DEPTH", "jcs_canonicalize", "jcs_bytes", "parse_jcs_json", "es_number_to_string"]
 
@@ -42,8 +44,8 @@ JCS_MAX_DEPTH = 128
 class JcsError(ValueError):
     """Raised for any input the profile refuses; ``code`` is the shared vector code.
 
-    Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC, UNSUPPORTED_VALUE, PARSE_ERROR,
-    DEPTH_EXCEEDED.
+    Codes: DUPLICATE_KEY, NON_FINITE, LONE_SURROGATE, NON_NFC, NFC_UNVERIFIABLE, UNSUPPORTED_VALUE,
+    PARSE_ERROR, DEPTH_EXCEEDED.
     """
 
     def __init__(self, code: str, message: str):
@@ -75,8 +77,16 @@ _SHORT = {0x22: '\\"', 0x5C: "\\\\", 0x08: "\\b", 0x09: "\\t", 0x0A: "\\n", 0x0C
 
 def _serialize_string(s: str, producer: bool) -> str:
     s = _well_formed(s)
-    if producer and unicodedata.normalize("NFC", s) != s:
-        raise JcsError("NON_NFC", f"string is not NFC (refused, never repaired): {s!r}")
+    if producer:
+        d = _nfc.check_nfc(s)
+        if d == _nfc.NOT_NFC:
+            raise JcsError("NON_NFC", f"string is not NFC (refused, never repaired): {s!r}")
+        if d == _nfc.UNKNOWN:
+            raise JcsError(
+                _nfc.NFC_UNVERIFIABLE,
+                f"NFC is decided only on Unicode {sorted(_nfc.TESTED_UNIDATA)} (running {_nfc.UNIDATA_VERSION}); "
+                f"a string outside U+0000..U+00FF is refused: {s!r}",
+            )
     out = ['"']
     for ch in s:
         c = ord(ch)

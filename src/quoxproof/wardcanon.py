@@ -18,8 +18,11 @@ tests/fixtures/trust/canon/ward-canon-1/.
 
 Nesting deeper than 128 is DEPTH_EXCEEDED (the container counts: ``[]`` is 1).
 
-NFC is decided fully with :mod:`unicodedata`, so unlike the Go verifier
-(standard library only, Latin-1 tables) nothing is left undecidable here.
+NFC is decided by :mod:`quoxproof.nfc`: fully with :mod:`unicodedata` on a
+tested Unicode version; on any other version only as far as the Go verifier
+decides it (Latin-1 tables), and a string it cannot decide is refused as
+NFC_UNVERIFIABLE (never an accept, never NON_NFC). A definite failure anywhere
+in a value is reported in preference to an undecidable string, as in Go.
 
 Error order follows the reference: within an object every member name is
 checked first, then the values in sorted order; the first failure wins.
@@ -33,8 +36,9 @@ from __future__ import annotations
 
 import math
 import unicodedata
-from typing import Any, Callable, Optional
+from typing import Any
 
+from . import nfc as _nfc
 from .jcs import JcsError, parse_jcs_json
 
 __all__ = [
@@ -62,7 +66,8 @@ class WardCanonError(ValueError):
     """Refusal under ward-canon-1; ``code`` is the shared vector code.
 
     Codes: DUPLICATE_KEY, NON_FINITE, INTEGER_RANGE, NON_INTEGER,
-    LONE_SURROGATE, NON_NFC, DEPTH_EXCEEDED, UNSUPPORTED_VALUE, PARSE_ERROR.
+    LONE_SURROGATE, NON_NFC, NFC_UNVERIFIABLE, DEPTH_EXCEEDED, UNSUPPORTED_VALUE,
+    PARSE_ERROR.
     """
 
     def __init__(self, code: str, message: str):
@@ -86,7 +91,11 @@ def _has_lone_surrogate(s: str) -> bool:
 
 
 def is_nfc(s: str) -> bool:
-    """True when ``s`` (well-formed) is in NFC."""
+    """True when ``s`` (well-formed) is in NFC under the running :mod:`unicodedata`.
+
+    Machine-dependent; the canonicaliser and the chain walker decide through
+    :func:`quoxproof.nfc.check_nfc` instead.
+    """
     return unicodedata.normalize("NFC", s) == s
 
 
@@ -121,15 +130,20 @@ def _string(s: str) -> str:
 
 
 class _Encoder:
-    def __init__(self, nfc: Optional[Callable[[str], bool]]):
-        self.nfc = nfc
+    def __init__(self, check_nfc: bool):
+        self.check_nfc = check_nfc
+        self.undecided = False
 
     def check(self, s: str) -> str:
         s = repair_pairs(s)
         if _has_lone_surrogate(s):
             raise WardCanonError("LONE_SURROGATE", "string contains an unpaired surrogate (SPEC 3.2 rule 3)")
-        if self.nfc is not None and not self.nfc(s):
-            raise WardCanonError("NON_NFC", "string is not in NFC (SPEC 3.2 rule 3 rejects, never repairs)")
+        if self.check_nfc:
+            d = _nfc.check_nfc(s)
+            if d == _nfc.NOT_NFC:
+                raise WardCanonError("NON_NFC", "string is not in NFC (SPEC 3.2 rule 3 rejects, never repairs)")
+            if d == _nfc.UNKNOWN:
+                self.undecided = True
         return s
 
     def value(self, v: Any, depth: int) -> str:
@@ -168,9 +182,19 @@ def ward_canonicalize(value: Any, check_nfc: bool = True) -> str:
 
     ``check_nfc=False`` skips only the NFC rule (for a caller that has already
     decided NFC itself); well-formedness is always required and the bytes never
-    depend on the NFC rule, only acceptance does.
+    depend on the NFC rule, only acceptance does. On an untested Unicode version
+    a string outside U+0000..U+00FF that the Latin-1 tables cannot decide is
+    NFC_UNVERIFIABLE (:mod:`quoxproof.nfc`).
     """
-    return _Encoder(is_nfc if check_nfc else None).value(value, 0)
+    enc = _Encoder(check_nfc)
+    out = enc.value(value, 0)
+    if enc.undecided:
+        raise WardCanonError(
+            _nfc.NFC_UNVERIFIABLE,
+            f"a string outside U+0000..U+00FF needs Unicode {sorted(_nfc.TESTED_UNIDATA)} to decide NFC "
+            f"(running {_nfc.UNIDATA_VERSION}); refused, not accepted",
+        )
+    return out
 
 
 def ward_canonical_bytes(value: Any, check_nfc: bool = True) -> bytes:

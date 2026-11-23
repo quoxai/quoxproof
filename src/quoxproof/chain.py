@@ -27,8 +27,11 @@ warnings. Recorded as is, from the reference:
 - The v0.1 hash uses the chain_id the walker was given; the v0.2 hash uses
   the entry's own chain_id.
 
-NFC is decided fully (:mod:`unicodedata`), so there is no UNVERIFIABLE status
-here (the Go verifier needs one outside Latin-1).
+NFC is decided by :mod:`quoxproof.nfc`: fully on a tested Unicode version.
+On any other version a hash-body string the Latin-1 tables cannot decide never
+yields INTACT: a definite failure elsewhere in the walk is still reported
+(BROKEN), otherwise the result is status UNVERIFIABLE, reason
+NFC_UNVERIFIABLE, exactly as the Go verifier does.
 
 Tip signatures: a public key the deployment resolved out of band
 (``public_key``, the ward-sdk behaviour), or a key set (``keyset``, a
@@ -50,7 +53,8 @@ from typing import Any, List, Mapping, Optional, Sequence
 from .canonical import canonicalize, sha256_hex
 from .jcs import JcsError, es_number_to_string
 from .keyset import key_id_from_raw_public_key
-from .wardcanon import MAX_SAFE_INTEGER, WardCanonError, is_nfc, repair_pairs, ward_canonical_bytes
+from . import nfc as _nfc
+from .wardcanon import MAX_SAFE_INTEGER, WardCanonError, repair_pairs, ward_canonical_bytes
 
 # VOLT SPEC section 7.2: the genesis (seq=1) receipt's prev_hash is 64 hex zeros.
 GENESIS_PREV_HASH = "0" * 64
@@ -274,10 +278,12 @@ def _std_b64_to_b64url(s: Any) -> str:
 
 
 # --- Step 0 --------------------------------------------------------------------
-def _well_formedness(e: Any, warnings: List[str]) -> Optional[tuple]:
+def _well_formedness(e: Any, warnings: List[str], undecided: Optional[List[str]] = None) -> Optional[tuple]:
     """ward-sdk validateEntryWellFormedness: (field, rule, message) of the first
     failure, or None. A ward_version "0.1" entry's "::" and NFC findings are
-    appended to ``warnings`` instead (SPEC Appendix A)."""
+    appended to ``warnings`` instead (SPEC Appendix A). The first hash-body
+    field whose NFC cannot be decided (:mod:`quoxproof.nfc`) is appended to
+    ``undecided``."""
     for f in _HASH_BODY_STRING_FIELDS:
         v = _get(e, f)
         if v is None:
@@ -307,7 +313,12 @@ def _well_formedness(e: Any, warnings: List[str]) -> Optional[tuple]:
         )
     for f in _HASH_BODY_STRING_FIELDS:
         s = repair_pairs(_get(e, f))
-        if any(0xD800 <= ord(c) <= 0xDFFF for c in s) or not is_nfc(s):
+        d = _nfc.NOT_NFC if any(0xD800 <= ord(c) <= 0xDFFF for c in s) else _nfc.check_nfc(s)
+        if d == _nfc.UNKNOWN:
+            if undecided is not None and not undecided:
+                undecided.append(f)
+            continue
+        if d == _nfc.NOT_NFC:
             if not legacy:
                 return (f, "nfc-well-formed", f"{f} is not well-formed Unicode in NFC (WARD-CANON-1 rule 3)")
             warnings.append(
@@ -344,13 +355,43 @@ def verify_ward_chain(
     """Verify a WARD chain whose ``entries`` (parsed JSON objects) are ordered by seq.
 
     Returns a ward_verification_result dict in the ward-sdk shape:
-    ``{status, chain_id, ...}`` with ``reason`` and ``details`` for BROKEN or
-    PARTIAL, and ward_version, entry_count, head_seq, head_chain_hash,
-    genesis_verified, tips_verified, signatures_verified and warnings for
-    INTACT. ``public_key`` is a raw 32-byte Ed25519 key; ``keyset`` is a
-    :class:`quoxproof.verify_artifact.TrustContext`. Never raises on bad
-    entries. An empty chain is INTACT with head = genesis.
+    ``{status, chain_id, ...}`` with ``reason`` and ``details`` for BROKEN,
+    PARTIAL or UNVERIFIABLE, and ward_version, entry_count, head_seq,
+    head_chain_hash, genesis_verified, tips_verified, signatures_verified and
+    warnings for INTACT. ``public_key`` is a raw 32-byte Ed25519 key; ``keyset``
+    is a :class:`quoxproof.verify_artifact.TrustContext`. Never raises on bad
+    entries. An empty chain is INTACT with head = genesis. UNVERIFIABLE
+    (reason NFC_UNVERIFIABLE) only on an untested Unicode version (see the
+    module doc).
     """
+    undecided: List[dict] = []
+    r = _verify_ward_chain(
+        chain_id,
+        entries,
+        undecided,
+        tips=tips,
+        public_key=public_key,
+        expected_key_id=expected_key_id,
+        keyset=keyset,
+        require_signatures=require_signatures,
+    )
+    if undecided and r["status"] != "BROKEN":
+        return {"status": "UNVERIFIABLE", "chain_id": chain_id, "reason": _nfc.NFC_UNVERIFIABLE, "details": undecided[0]}
+    return r
+
+
+def _verify_ward_chain(
+    chain_id: str,
+    entries: Sequence[Any],
+    undecided: List[dict],
+    *,
+    tips: Optional[Sequence[Any]] = None,
+    public_key: Optional[bytes] = None,
+    expected_key_id: Optional[str] = None,
+    keyset: Any = None,
+    require_signatures: bool = False,
+) -> dict:
+    """:func:`verify_ward_chain`; the first undecidable NFC string's details go to ``undecided``."""
     genesis = ward_genesis_hash(chain_id)
 
     def broken(reason: str, details: dict) -> dict:
@@ -373,7 +414,8 @@ def verify_ward_chain(
     # Step 0: every entry, before anything else.
     legacy_warnings: List[str] = []
     for e in entries:
-        fail = _well_formedness(e, legacy_warnings)
+        field_undecided: List[str] = []
+        fail = _well_formedness(e, legacy_warnings, field_undecided)
         if fail is not None:
             field, rule, message = fail
             return broken(
@@ -385,6 +427,16 @@ def verify_ward_chain(
                     ("rule", rule),
                     ("message", message),
                 ),
+            )
+        if field_undecided and not undecided:
+            u = field_undecided[0]
+            undecided.append(
+                _details(
+                    ("seq", _get(e, "seq")),
+                    ("ward_entry_id", _get(e, "ward_entry_id")),
+                    ("field", u),
+                    ("message", f"{u} is outside U+0000..U+00FF: NFC cannot be decided on this Unicode version"),
+                )
             )
 
     # Step 1: genesis.
@@ -413,7 +465,8 @@ def verify_ward_chain(
         if version == WARD_CURRENT_VERSION:
             saw_current = True
             try:
-                computed = ward_chain_hash_v0_2(_fields(e, chain_id, False))
+                # Step 0 already decided NFC for every hash-body string.
+                computed = ward_chain_hash_v0_2(_fields(e, chain_id, False), check_nfc=False)
             except WardCanonError as err:
                 return broken("SCHEMA_INVALID", _details(("seq", seq), ("ward_entry_id", eid), ("message", str(err))))
         elif version == WARD_LEGACY_VERSION:
