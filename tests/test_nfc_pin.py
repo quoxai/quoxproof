@@ -170,9 +170,14 @@ def test_older_data_chain_vectors_agree_or_refuse(older_data):
         if _without_message(got) == _without_message(want):
             agreed += 1
             continue
-        assert got["status"] == "UNVERIFIABLE" and got["reason"] == "NFC_UNVERIFIABLE", vec["name"]
         assert _non_latin1(vec["input"]["entries"]), vec["name"]
         nfc_reject = want.get("reason") == "SCHEMA_INVALID" and want.get("details", {}).get("rule") == "nfc-well-formed"
-        assert want["status"] in ("INTACT", "PARTIAL") or nfc_reject, vec["name"]
+        if got["status"] == "BROKEN":
+            # The reference rejected the string as non-NFC; with it undecided the walk
+            # still reaches a definite failure, whose reason may differ (as in Go).
+            assert nfc_reject, vec["name"]
+        else:
+            assert got["status"] == "UNVERIFIABLE" and got["reason"] == "NFC_UNVERIFIABLE", vec["name"]
+            assert want["status"] in ("INTACT", "PARTIAL") or nfc_reject, vec["name"]
         refused += 1
     assert refused > 0 and agreed > 0
