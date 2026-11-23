@@ -27,11 +27,12 @@ warnings. Recorded as is, from the reference:
 - The v0.1 hash uses the chain_id the walker was given; the v0.2 hash uses
   the entry's own chain_id.
 
-NFC is decided by :mod:`quoxproof.nfc`: fully on a tested Unicode version.
-On any other version a hash-body string the Latin-1 tables cannot decide never
-yields INTACT: a definite failure elsewhere in the walk is still reported
-(BROKEN), otherwise the result is status UNVERIFIABLE, reason
-NFC_UNVERIFIABLE, exactly as the Go verifier does.
+NFC is decided by :mod:`quoxproof.nfc`: with :mod:`unicodedata` when every
+code point is assigned in the local data. A hash-body string holding a locally
+unassigned code point never yields INTACT: a definite failure elsewhere in the
+walk is still reported (BROKEN), otherwise the result is status UNVERIFIABLE,
+reason NFC_UNVERIFIABLE (details carry the local ``unicode_version``), as the
+Go verifier does for its own undecidable strings.
 
 Tip signatures: a public key the deployment resolved out of band
 (``public_key``, the ward-sdk behaviour), or a key set (``keyset``, a
@@ -361,8 +362,8 @@ def verify_ward_chain(
     warnings for INTACT. ``public_key`` is a raw 32-byte Ed25519 key; ``keyset``
     is a :class:`quoxproof.verify_artifact.TrustContext`. Never raises on bad
     entries. An empty chain is INTACT with head = genesis. UNVERIFIABLE
-    (reason NFC_UNVERIFIABLE) only on an untested Unicode version (see the
-    module doc).
+    (reason NFC_UNVERIFIABLE) only when a hash-body string holds a code point
+    unassigned in the local Unicode data (see the module doc).
     """
     undecided: List[dict] = []
     r = _verify_ward_chain(
@@ -435,7 +436,8 @@ def _verify_ward_chain(
                     ("seq", _get(e, "seq")),
                     ("ward_entry_id", _get(e, "ward_entry_id")),
                     ("field", u),
-                    ("message", f"{u} is outside U+0000..U+00FF: NFC cannot be decided on this Unicode version"),
+                    ("unicode_version", _nfc.UNIDATA_VERSION),
+                    ("message", f"{u}: {_nfc.unverifiable_message(repair_pairs(_get(e, u)))}"),
                 )
             )
 

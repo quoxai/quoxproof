@@ -9,8 +9,8 @@ tests/fixtures/trust/canon/jcs/.
   Number::toString number form, object members sorted by UTF-16 code unit,
   lone surrogates and non-finite numbers refused.
 - Producer rules (``producer_rules=True``, the default) additionally refuse
-  strings and member names that are not NFC (decided by :mod:`quoxproof.nfc`:
-  fully on a tested Unicode version, else NFC_UNVERIFIABLE outside Latin-1). The bytes of anything accepted
+  strings and member names that are not NFC (decided by :mod:`quoxproof.nfc`;
+  a code point unassigned in the local Unicode data is NFC_UNVERIFIABLE). The bytes of anything accepted
   are unchanged, so third-party JCS verifiers still interoperate.
 
 Values follow the JavaScript model: every number is an IEEE 754 double. A
@@ -82,11 +82,7 @@ def _serialize_string(s: str, producer: bool) -> str:
         if d == _nfc.NOT_NFC:
             raise JcsError("NON_NFC", f"string is not NFC (refused, never repaired): {s!r}")
         if d == _nfc.UNKNOWN:
-            raise JcsError(
-                _nfc.NFC_UNVERIFIABLE,
-                f"NFC is decided only on Unicode {sorted(_nfc.TESTED_UNIDATA)} (running {_nfc.UNIDATA_VERSION}); "
-                f"a string outside U+0000..U+00FF is refused: {s!r}",
-            )
+            raise JcsError(_nfc.NFC_UNVERIFIABLE, f"{_nfc.unverifiable_message(s)}: {s!r}")
     out = ['"']
     for ch in s:
         c = ord(ch)

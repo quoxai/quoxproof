@@ -65,5 +65,6 @@ the upgrade tiers.
   is the strict WARD SPEC 3.2 profile. `quoxproof.chain.verify_ward_chain` verifies
   WARD chains (v0.1 pipe hash and v0.2 canonical hash). Both pass the shared WARD
   trust vectors (`tests/fixtures/trust/`).
-- NFC decided on Unicode 15.0.0 (Python 3.12's `unicodedata`); other versions refuse
-  non-Latin-1 as NFC_UNVERIFIABLE (`quoxproof.nfc`), so verdicts never differ by machine.
+- NFC is decided with `unicodedata` when every code point is assigned in the local
+  Unicode data (stable on every later version, UAX #15); a locally unassigned code point
+  is refused as NFC_UNVERIFIABLE (`quoxproof.nfc`), so verdicts never differ by machine.

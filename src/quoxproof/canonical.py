@@ -24,6 +24,8 @@ Rules as implemented here (pre-79c9578 WARD-CANON-1, SPEC section 3.2):
   2. Object keys sorted by UTF-8 byte order at every nesting level.
   3. Strings MUST be well-formed Unicode and already in NFC; a string that is
      not is REJECTED (raised), never silently repaired.
+     A string holding a code point unassigned in the local Unicode data is
+     refused as NFC_UNVERIFIABLE (:mod:`quoxproof.nfc`).
   4. Integers are bounded to +/-(2**53 - 1) and serialised in exact decimal
      form (no leading zeros, no plus sign). Non-finite numbers are rejected.
      A finite non-integer whose shortest form needs exponent notation is
@@ -37,8 +39,9 @@ from __future__ import annotations
 
 import hashlib
 import math
-import unicodedata
 from typing import Any
+
+from . import nfc as _nfc
 
 # 2**53 - 1, the WARD-CANON-1 integer magnitude bound (SPEC section 3.2 rule 4).
 MAX_SAFE_MAGNITUDE = 9007199254740991
@@ -59,12 +62,22 @@ _SHORT_ESCAPES = {
 
 
 def is_well_formed_nfc(s: str) -> bool:
-    """True if ``s`` is well-formed Unicode (no surrogate code points) and NFC."""
+    """True if ``s`` is well-formed Unicode (no surrogate code points) and NFC.
+
+    False too when ``s`` holds a code point unassigned in the local Unicode
+    data: its NFC status is not decidable here (:mod:`quoxproof.nfc`), so it is
+    never accepted; :func:`canonicalize` names that refusal NFC_UNVERIFIABLE.
+    """
     for ch in s:
         code = ord(ch)
         if 0xD800 <= code <= 0xDFFF:
             return False
-    return unicodedata.normalize("NFC", s) == s
+    return _nfc.check_nfc(s) == _nfc.IS_NFC
+
+
+def _refuse_non_nfc(s: str, what: str) -> None:
+    if _nfc.first_unassigned(s) is not None and not any(0xD800 <= ord(c) <= 0xDFFF for c in s):
+        raise ValueError(f"canonicalize: {_nfc.NFC_UNVERIFIABLE}: {what} {s!r}: {_nfc.unverifiable_message(s)}")
 
 
 def _json_string(s: str) -> str:
@@ -120,6 +133,7 @@ def canonicalize(value: Any) -> str:
         return _number(value)
     if isinstance(value, str):
         if not is_well_formed_nfc(value):
+            _refuse_non_nfc(value, "string")
             raise ValueError(
                 "canonicalize: string is not well-formed Unicode in NFC "
                 "(WARD-CANON-1 rule 3 rejects, never repairs): "
@@ -134,6 +148,7 @@ def canonicalize(value: Any) -> str:
             if not isinstance(k, str):
                 raise TypeError(f"canonicalize: object key must be a string, got {type(k)}")
             if not is_well_formed_nfc(k):
+                _refuse_non_nfc(k, "object key")
                 raise ValueError(
                     "canonicalize: object key is not well-formed Unicode in NFC "
                     f"(WARD-CANON-1 rule 3): {k!r}"
