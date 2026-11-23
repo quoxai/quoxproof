@@ -1125,6 +1125,41 @@
       "outside_latin1": true
     },
     {
+      "name": "str_nfd_pair_with_undecidable",
+      "group": "string",
+      "note": "NFD pair (e + U+0301) beside U+0436: NON_NFC with full data; one undecidable code point makes the whole string undecidable (nfc_undecidable)",
+      "input": "café-ж",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"café-ж\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true,
+      "nfc_undecidable": {
+        "code_points": [
+          1078
+        ],
+        "note": "Treat these code points as unassigned in the local Unicode data (NFC undecidable), as each verifier models it in `model`; the result must then equal `expected_by_verifier` for that verifier. `expect` is the full-data result.",
+        "model": {
+          "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
+          "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
+          "go": "nothing injected: wardcanon decides only strings whose every code point is Latin-1 or a latin1_nfd_pairs mark right after its base"
+        },
+        "expected_by_verifier": {
+          "typescript": {
+            "reject": "NFC_UNVERIFIABLE"
+          },
+          "python": {
+            "reject": "NFC_UNVERIFIABLE"
+          },
+          "go": {
+            "reject": "NFC_UNVERIFIABLE"
+          }
+        }
+      }
+    },
+    {
       "name": "str_lone_high",
       "group": "string",
       "note": "unpaired surrogate",

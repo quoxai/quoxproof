@@ -4177,7 +4177,7 @@
         "model": {
           "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
           "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
-          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+          "go": "nothing injected: wardcanon decides only strings whose every code point is Latin-1 or a latin1_nfd_pairs mark right after its base"
         },
         "expected_by_verifier": {
           "typescript": {
@@ -4292,7 +4292,7 @@
         "model": {
           "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
           "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
-          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+          "go": "nothing injected: wardcanon decides only strings whose every code point is Latin-1 or a latin1_nfd_pairs mark right after its base"
         },
         "expected_by_verifier": {
           "typescript": {
@@ -4403,7 +4403,7 @@
         "model": {
           "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
           "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
-          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+          "go": "nothing injected: wardcanon decides only strings whose every code point is Latin-1 or a latin1_nfd_pairs mark right after its base"
         },
         "expected_by_verifier": {
           "typescript": {
@@ -4437,6 +4437,118 @@
               "ward_entry_id": "01WARD-P9-E002",
               "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
               "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nfc_undecidable_nfd_pair_otherwise_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.2 entry 2 source_id holds a non-NFC Latin-1 pair (e + U+0301) AND an undecidable code point, hashes consistent: the whole string is undecidable, so UNVERIFIABLE NFC_UNVERIFIABLE (SCHEMA_INVALID nfc-well-formed with full data)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "café-ж",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "67c482b825072903a7e2e59c24a79cc5fa5d9524fe2e1d63e1ab29c9056e80ef"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "67c482b825072903a7e2e59c24a79cc5fa5d9524fe2e1d63e1ab29c9056e80ef",
+            "issuer_id": "quox-collector",
+            "chain_hash": "6b1e5ab42e037f599ca7f3b690ac160529d909533f2fda4ada7b9b7841308c86"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "field": "source_id",
+          "rule": "nfc-well-formed",
+          "message": "source_id is not well-formed Unicode in NFC (WARD-CANON-1 rule 3)"
+        }
+      },
+      "nfc_undecidable": {
+        "code_points": [
+          1078
+        ],
+        "note": "Treat these code points as unassigned in the local Unicode data (NFC undecidable), as each verifier models it in `model`; the result must then equal `expected_by_verifier` for that verifier (details compared without message and unicode_version). `expected` is the result with full Unicode data.",
+        "model": {
+          "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
+          "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
+          "go": "nothing injected: wardcanon decides only strings whose every code point is Latin-1 or a latin1_nfd_pairs mark right after its base"
+        },
+        "expected_by_verifier": {
+          "typescript": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
+            }
+          },
+          "python": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
+            }
+          },
+          "go": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
             }
           }
         }

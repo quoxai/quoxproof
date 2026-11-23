@@ -174,6 +174,7 @@ OLDER_DATA_CHAIN = {
     "v0_1_nfd_source_id_intact_warning": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 2),
     "v0_1_nfd_two_fields_intact_warnings": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 1),
     "nfc_undecidable_otherwise_intact": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 2),
+    "nfc_undecidable_nfd_pair_otherwise_intact": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 2),
 }
 
 
@@ -217,3 +218,19 @@ def test_nfc_undecidable_vectors_decided_failure_dominates(monkeypatch):
         assert _strip_volatile(got) == vec["nfc_undecidable"]["expected_by_verifier"]["python"], vec["name"]
         # With the real data the same input gives the reference result.
         assert _strip_volatile(run_chain_case(vec)) == _strip_volatile(vec["expected"]), vec["name"]
+
+
+def test_nfc_undecidable_canon_vectors_whole_string(monkeypatch):
+    # One undecidable code point makes the whole string undecidable, even beside a
+    # non-NFC Latin-1 pair: exact, per verifier.
+    from test_trust_vectors import WARD_CANON_FILE, run_ward_canon
+
+    vecs = [v for v in WARD_CANON_FILE["vectors"] if "nfc_undecidable" in v]
+    assert len(vecs) >= 1
+    for vec in vecs:
+        cps = set(vec["nfc_undecidable"]["code_points"])
+        with monkeypatch.context() as m:
+            m.setattr(nfc, "is_unassigned", lambda c: c in cps)
+            got = run_ward_canon(vec)
+        assert got == vec["nfc_undecidable"]["expected_by_verifier"]["python"], vec["name"]
+        assert run_ward_canon(vec) == vec["expect"], vec["name"]

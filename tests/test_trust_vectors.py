@@ -502,6 +502,6 @@ def test_vector_counts_match_the_addendum():
     assert len(JCS_VECTORS) == 81
     assert len(KEYSET_CASES) == 63
     assert len(ENVELOPE_CASES) == 21
-    # TRUST-LAYER P9 (README "P9 vectors"): ward-canon-1 101, chain 68 (3 nfc_undecidable).
-    assert len(WARD_CANON_VECTORS) == 101
-    assert len(CHAIN_CASES) == 68
+    # TRUST-LAYER P9 (README "P9 vectors"): ward-canon-1 102, chain 69 (1 + 4 nfc_undecidable).
+    assert len(WARD_CANON_VECTORS) == 102
+    assert len(CHAIN_CASES) == 69
