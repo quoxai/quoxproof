@@ -181,3 +181,29 @@ def test_older_data_chain_vectors_agree_or_refuse(older_data):
             assert want["status"] in ("INTACT", "PARTIAL") or nfc_reject, vec["name"]
         refused += 1
     assert refused > 0 and agreed > 0
+
+
+# --- one precedence in every verifier, pinned by the shared nfc_undecidable vectors ---
+def _strip_volatile(r):
+    r = dict(r)
+    if isinstance(r.get("details"), dict):
+        r["details"] = {k: v for k, v in r["details"].items() if k not in ("message", "unicode_version")}
+    return r
+
+
+def test_nfc_undecidable_vectors_decided_failure_dominates(monkeypatch):
+    # Decided failure -> that BROKEN reason; else an undecidable string -> UNVERIFIABLE
+    # NFC_UNVERIFIABLE; else the verdict. The vector names the code points to treat as
+    # locally unassigned; the expectation is exact, per verifier.
+    from test_trust_vectors import CHAIN_FILE, run_chain_case
+
+    vecs = [v for v in CHAIN_FILE["vectors"] if "nfc_undecidable" in v]
+    assert len(vecs) >= 3
+    for vec in vecs:
+        cps = set(vec["nfc_undecidable"]["code_points"])
+        with monkeypatch.context() as m:
+            m.setattr(nfc, "is_unassigned", lambda c: c in cps)
+            got = run_chain_case(vec)
+        assert _strip_volatile(got) == vec["nfc_undecidable"]["expected_by_verifier"]["python"], vec["name"]
+        # With the real data the same input gives the reference result.
+        assert _strip_volatile(run_chain_case(vec)) == _strip_volatile(vec["expected"]), vec["name"]

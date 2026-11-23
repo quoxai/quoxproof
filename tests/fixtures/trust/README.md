@@ -251,7 +251,7 @@ vendored TypeScript reference returned when run, never a hand-written value.
 | Group | File | Vectors |
 |---|---|---|
 | canon/ward-canon-1 | `canon/ward-canon-1/cases.json` | 101 |
-| chain | `chain/cases.json` | 65 |
+| chain | `chain/cases.json` | 68 |
 
 ### canon/ward-canon-1
 
@@ -269,7 +269,8 @@ vendored TypeScript reference returned when run, never a hand-written value.
 - `input`: `{chain_id, entries, tips | null, public_key_pem | null, public_key | null, expected_key_id | null, require_signatures}`.
 - `expected`: the ward-sdk `verifyChain` result as JSON (`status`, `reason`, `details`, and for INTACT the head, counts and `warnings`).
 - Sources: the 9 ward-sdk conformance fixtures (asserted against ward-sdk's own manifest), the two WARD `examples` chains (single-chain asserted equal to its published `verification-result.json`), and generated chains: mixed versions, downgrade, unknown version, schema faults, tips, and each ward-pipe-v0.1 delimiter-injection tuple as the third entry of the captured chain under both versions, plus the A-to-B row rewrite keeping A's stored hash. In both captured pairs tuple B already fails Step 0 (a `|` in `payload_hash`, or a `source_kind` outside the enum), so B and the rewrite are SCHEMA_INVALID under either version, and tuple A under v0.1 is INTACT with the delimiter-injection warning. The collision itself (same v0.1 hash, different v0.2 hash) is pinned at the hash level in `canon/legacy/ward-pipe-v0.1.json`.
-- Results: BROKEN CHAIN_HASH_MISMATCH 3; BROKEN CHAIN_LINK_BROKEN 2; BROKEN DUPLICATE_SOURCE 2; BROKEN GENESIS_MISMATCH 2; BROKEN KEY_ID_MISMATCH 2; BROKEN SCHEMA_INVALID 22; BROKEN SEQ_INVALID 2; BROKEN SIGNATURE_REQUIRED 1; BROKEN TIP_MISMATCH 2; BROKEN TIP_SIGNATURE_INVALID 2; BROKEN VERSION_DOWNGRADE 1; INTACT 23; PARTIAL INCOMPLETE_CHAIN 1.
+- NFC precedence, identical in TypeScript, Python and Go: any decided failure (link, seq, chain hash, tip, a schema reject not resting on an undecided NFC answer) is BROKEN with that reason in the usual rule order; else any hash-body string whose NFC cannot be decided gives `UNVERIFIABLE` `NFC_UNVERIFIABLE`; else the normal verdict. The vectors carrying `nfc_undecidable` pin it: `code_points` are to be treated as locally unassigned (TypeScript and Python inject that through their test hooks; Go cannot decide them anyway), and the result must equal `expected_by_verifier` for that verifier, details compared without `message` and `unicode_version`. `expected` stays the full-data result.
+- Results: BROKEN CHAIN_HASH_MISMATCH 3; BROKEN CHAIN_LINK_BROKEN 4; BROKEN DUPLICATE_SOURCE 2; BROKEN GENESIS_MISMATCH 2; BROKEN KEY_ID_MISMATCH 2; BROKEN SCHEMA_INVALID 22; BROKEN SEQ_INVALID 2; BROKEN SIGNATURE_REQUIRED 1; BROKEN TIP_MISMATCH 2; BROKEN TIP_SIGNATURE_INVALID 2; BROKEN VERSION_DOWNGRADE 1; INTACT 24; PARTIAL INCOMPLETE_CHAIN 1.
 
 Known ward-sdk behaviour recorded as is (a verifier matching these vectors matches it):
 
@@ -292,4 +293,5 @@ from `nfc_tables` only. A string inside U+0000..U+00FF is NFC; an ASCII base fol
 The Go conformance test asserts that refusal and then SKIPS the vector with that reason (counted in
 its log), so a vector it cannot decide is never reported as a pass. Before skipping an accept vector it still
 asserts the exact bytes with the NFC rule switched off, so key order and escaping are checked there too. A chain whose v0.2 entries hold
-such a string verifies to status `UNVERIFIABLE` (exit 2 in the CLI), not INTACT.
+such a string verifies to status `UNVERIFIABLE` (exit 2 in the CLI), not INTACT, unless a decided failure exists, which
+is reported as BROKEN in its place (the precedence below, the same in every verifier).

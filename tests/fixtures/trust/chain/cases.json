@@ -4101,6 +4101,346 @@
           "found_key_id": "53513dd352e4bd64"
         }
       }
+    },
+    {
+      "name": "nfc_undecidable_then_broken_link",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.2 entry 1 holds an NFC-undecidable source_id and entry 3 links to the wrong predecessor: the decided CHAIN_LINK_BROKEN wins",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1-ж",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c2b87beb417ee216f6189bd0c04b57e99bfac7d3dfb41597f5a2ed27b7668ef2"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "b1c3bcf6abe32a8126e10a5783fd1e1874c94d0a18e92a4e78f00f0a78f55516"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "CHAIN_LINK_BROKEN",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "01WARD-P9-E003",
+          "expected_prev": "c2b87beb417ee216f6189bd0c04b57e99bfac7d3dfb41597f5a2ed27b7668ef2",
+          "found_prev": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c"
+        }
+      },
+      "nfc_undecidable": {
+        "code_points": [
+          1078
+        ],
+        "note": "Treat these code points as unassigned in the local Unicode data (NFC undecidable), as each verifier models it in `model`; the result must then equal `expected_by_verifier` for that verifier (details compared without message and unicode_version). `expected` is the result with full Unicode data.",
+        "model": {
+          "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
+          "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
+          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+        },
+        "expected_by_verifier": {
+          "typescript": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 3,
+              "ward_entry_id": "01WARD-P9-E003",
+              "expected_prev": "c2b87beb417ee216f6189bd0c04b57e99bfac7d3dfb41597f5a2ed27b7668ef2",
+              "found_prev": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c"
+            }
+          },
+          "python": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 3,
+              "ward_entry_id": "01WARD-P9-E003",
+              "expected_prev": "c2b87beb417ee216f6189bd0c04b57e99bfac7d3dfb41597f5a2ed27b7668ef2",
+              "found_prev": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c"
+            }
+          },
+          "go": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 3,
+              "ward_entry_id": "01WARD-P9-E003",
+              "expected_prev": "c2b87beb417ee216f6189bd0c04b57e99bfac7d3dfb41597f5a2ed27b7668ef2",
+              "found_prev": "fa79cb9067960a4ebdbb421bcbaaa39b3c4b79d47970dbea8d4f3576f3dc2e1c"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nfc_undecidable_otherwise_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.2 entry 2 holds an NFC-undecidable source_id and nothing else fails: UNVERIFIABLE NFC_UNVERIFIABLE (INTACT with full data)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2-ж",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "75c7897fc0fdd28d0c3bbb982eb197162a1149384ce376fe570c70622f3c1076"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "75c7897fc0fdd28d0c3bbb982eb197162a1149384ce376fe570c70622f3c1076",
+            "issuer_id": "quox-collector",
+            "chain_hash": "68b0feb8f44e8a3aec039acc9583f05de3ad5bf7992f51b6c3827a6ace3f7316"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "68b0feb8f44e8a3aec039acc9583f05de3ad5bf7992f51b6c3827a6ace3f7316",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      },
+      "nfc_undecidable": {
+        "code_points": [
+          1078
+        ],
+        "note": "Treat these code points as unassigned in the local Unicode data (NFC undecidable), as each verifier models it in `model`; the result must then equal `expected_by_verifier` for that verifier (details compared without message and unicode_version). `expected` is the result with full Unicode data.",
+        "model": {
+          "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
+          "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
+          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+        },
+        "expected_by_verifier": {
+          "typescript": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
+            }
+          },
+          "python": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
+            }
+          },
+          "go": {
+            "status": "UNVERIFIABLE",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "NFC_UNVERIFIABLE",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "field": "source_id"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nfc_undecidable_at_head_earlier_broken_link",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the head (seq 3) holds an NFC-undecidable source_id and seq 2 links to the wrong predecessor: the earlier decided CHAIN_LINK_BROKEN wins",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "issuer_id": "quox-collector",
+            "chain_hash": "ea0491da82ed1a41a12c8d4c05af5e227c5ed496d9e6f5cf116374c9144df06e"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3-ж",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "ea0491da82ed1a41a12c8d4c05af5e227c5ed496d9e6f5cf116374c9144df06e",
+            "issuer_id": "quox-collector",
+            "chain_hash": "74c1b1e50533bebdb5be2803142f5050b0aebd77cdd3b5f20df79e87ea03ec8c"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "CHAIN_LINK_BROKEN",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+          "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+        }
+      },
+      "nfc_undecidable": {
+        "code_points": [
+          1078
+        ],
+        "note": "Treat these code points as unassigned in the local Unicode data (NFC undecidable), as each verifier models it in `model`; the result must then equal `expected_by_verifier` for that verifier (details compared without message and unicode_version). `expected` is the result with full Unicode data.",
+        "model": {
+          "typescript": "setUnassignedPredicateForTests((cp) => code_points.includes(cp)) from src/nfc.ts",
+          "python": "quoxproof.nfc.is_unassigned replaced by (c) => c in code_points (monkeypatch)",
+          "go": "nothing injected: wardcanon.CheckNFC cannot decide any code point above U+00FF outside latin1_nfd_pairs"
+        },
+        "expected_by_verifier": {
+          "typescript": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+              "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+            }
+          },
+          "python": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+              "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+            }
+          },
+          "go": {
+            "status": "BROKEN",
+            "chain_id": "ward:org/acme/env/production",
+            "reason": "CHAIN_LINK_BROKEN",
+            "details": {
+              "seq": 2,
+              "ward_entry_id": "01WARD-P9-E002",
+              "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+              "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+            }
+          }
+        }
+      }
     }
   ]
 }
