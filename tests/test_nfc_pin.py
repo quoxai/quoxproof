@@ -1,29 +1,30 @@
-"""NFC is decided fully only on a tested Unicode version (TRUST-LAYER-P9).
+"""NFC verdicts never depend on the machine (TRUST-LAYER-P9).
 
-On any other ``unicodedata`` version a string with a code point above U+00FF
-is refused as NFC_UNVERIFIABLE (never accepted, never NON_NFC), the way the Go
-verifier behaves, so verdicts across machines agree or refuse, never differ.
-Latin-1-only strings, and the Latin-1 NFD pairs, are decided everywhere.
+Unicode's Normalization Stability policy: a string whose code points are all
+ASSIGNED in the local Unicode data has the same NFC status in every later
+version, so it is decided with unicodedata whatever the version. A string
+holding a code point unassigned locally (Cn, noncharacters excepted) is
+refused as NFC_UNVERIFIABLE by verifiers and writers alike (never accepted,
+never NON_NFC). The local version is reported for traceability only.
 """
-
-import unicodedata
 
 import pytest
 
 from quoxproof import nfc
+from quoxproof.canonical import canonicalize as receipt_canonicalize
+from quoxproof.canonical import is_well_formed_nfc
 from quoxproof.chain import ward_chain_hash_v0_2, ward_genesis_hash, verify_ward_chain
 from quoxproof.jcs import JcsError, jcs_canonicalize
 from quoxproof.wardcanon import WardCanonError, ward_canonicalize
 
-CYRILLIC = "привет"  # NFC on every version
-CAFE = "café"  # Latin-1, NFC
-CAFE_NFD = "café"  # a Latin-1 NFD pair: NOT NFC everywhere
-NON_NFC_OUTSIDE = "Ḍ̇"  # D-dot-above + dot-below: not NFC, outside the Latin-1 tables
-
-
-@pytest.fixture
-def untested(monkeypatch):
-    monkeypatch.setattr(nfc, "UNIDATA_VERSION", "99.0.0")
+CYRILLIC = "привет"  # NFC, assigned since Unicode 1.1
+CJK = "山田太郎"  # a Japanese name, NFC
+CAFE = "café"
+CAFE_NFD = "café"
+NON_NFC_OUTSIDE = "Ḍ̇"  # not NFC (canonical reordering), all assigned
+# U+1C89 CYRILLIC CAPITAL LETTER TJE: added in Unicode 16.0, so Cn in Python 3.12's 15.0.0 data
+NEW_IN_16 = "Ᲊ"
+NONCHARS = "﷐￿\U0010ffff"
 
 
 def code(fn):
@@ -32,58 +33,67 @@ def code(fn):
     return e.value.code
 
 
-def test_tested_set_is_pinned():
-    assert nfc.TESTED_UNIDATA == frozenset({"15.0.0"})
+@pytest.fixture
+def other_label(monkeypatch):
+    monkeypatch.setattr(nfc, "UNIDATA_VERSION", "99.0.0")
 
 
-def test_running_python_is_a_tested_version():
-    # The shared vectors are asserted unchanged only on a tested version; a
-    # machine outside the set refuses instead, so this names the mismatch.
-    assert unicodedata.unidata_version in nfc.TESTED_UNIDATA
-    assert nfc.nfc_decidable()
+@pytest.fixture
+def older_data(monkeypatch):
+    # Simulate local data that knows nothing above U+00FF.
+    monkeypatch.setattr(nfc, "is_unassigned", lambda c: c > 0xFF and not nfc.is_noncharacter(c))
 
 
-def test_tested_version_decides_fully():
+def test_worker_data_is_15():
+    # The NEW_IN_16 tests below rely on 15.0.0 data (Python 3.12).
+    assert nfc.UNIDATA_VERSION == "15.0.0"
+    assert nfc.is_unassigned(ord(NEW_IN_16))
+
+
+@pytest.mark.parametrize("label", [None, "other"])
+def test_assigned_strings_decide_regardless_of_version_label(label, monkeypatch):
+    if label:
+        monkeypatch.setattr(nfc, "UNIDATA_VERSION", "99.0.0")
     assert nfc.check_nfc(CYRILLIC) == nfc.IS_NFC
+    assert nfc.check_nfc(CJK) == nfc.IS_NFC
     assert nfc.check_nfc(NON_NFC_OUTSIDE) == nfc.NOT_NFC
-    assert ward_canonicalize({"a": CYRILLIC}) == '{"a":"%s"}' % CYRILLIC
+    assert ward_canonicalize({"a": CJK}) == '{"a":"%s"}' % CJK
     assert code(lambda: ward_canonicalize({"a": NON_NFC_OUTSIDE})) == "NON_NFC"
+    assert jcs_canonicalize({"a": CJK}) == '{"a":"%s"}' % CJK
+    assert receipt_canonicalize(CYRILLIC) == '"%s"' % CYRILLIC
 
 
-def test_latin1_pair_table_matches_go():
-    assert len(nfc.LATIN1_NFD_PAIRS) == 53
-    for base, mark, composed in nfc.LATIN1_NFD_PAIRS:
-        assert unicodedata.normalize("NFC", chr(base) + chr(mark)) == chr(composed)
+def test_noncharacters_are_decided():
+    assert nfc.check_nfc(NONCHARS) == nfc.IS_NFC
+    assert ward_canonicalize(NONCHARS) == '"%s"' % NONCHARS
 
 
-def test_untested_refuses_outside_latin1(untested):
-    assert not nfc.nfc_decidable()
-    assert nfc.check_nfc(CYRILLIC) == nfc.UNKNOWN
-    assert code(lambda: ward_canonicalize({"a": CYRILLIC})) == "NFC_UNVERIFIABLE"
-    assert code(lambda: ward_canonicalize({CYRILLIC: 1})) == "NFC_UNVERIFIABLE"
-    # never NON_NFC outside the tables
-    assert code(lambda: ward_canonicalize({"a": NON_NFC_OUTSIDE})) == "NFC_UNVERIFIABLE"
+def test_locally_unassigned_is_unverifiable():
+    assert nfc.check_nfc(NEW_IN_16) == nfc.UNKNOWN
+    assert code(lambda: ward_canonicalize({"a": NEW_IN_16})) == "NFC_UNVERIFIABLE"
+    assert code(lambda: ward_canonicalize({NEW_IN_16: 1})) == "NFC_UNVERIFIABLE"
+    with pytest.raises(WardCanonError) as e:
+        ward_canonicalize("x" + NEW_IN_16)
+    assert "U+1C89" in str(e.value) and "15.0.0" in str(e.value)
 
 
-def test_untested_still_decides_latin1(untested):
-    assert ward_canonicalize({"a": CAFE}) == '{"a":"café"}'
-    assert code(lambda: ward_canonicalize({"a": CAFE_NFD})) == "NON_NFC"
+def test_locally_unassigned_writers_refuse():
+    assert code(lambda: jcs_canonicalize({"a": NEW_IN_16})) == "NFC_UNVERIFIABLE"
+    assert jcs_canonicalize({"a": NEW_IN_16}, producer_rules=False) == '{"a":"%s"}' % NEW_IN_16
+    assert not is_well_formed_nfc(NEW_IN_16)
+    with pytest.raises(ValueError, match="NFC_UNVERIFIABLE"):
+        receipt_canonicalize({"a": NEW_IN_16})
+    with pytest.raises(ValueError, match="NFC_UNVERIFIABLE"):
+        receipt_canonicalize({NEW_IN_16: 1})
 
 
-def test_untested_definite_failure_wins(untested):
-    assert code(lambda: ward_canonicalize({"a": CYRILLIC, "b": 1.5})) == "NON_INTEGER"
-    assert code(lambda: ward_canonicalize([CYRILLIC, CAFE_NFD])) == "NON_NFC"
+def test_definite_failure_wins():
+    assert code(lambda: ward_canonicalize({"a": NEW_IN_16, "b": 1.5})) == "NON_INTEGER"
+    assert code(lambda: ward_canonicalize([NEW_IN_16, CAFE_NFD])) == "NON_NFC"
 
 
-def test_untested_check_nfc_false_still_encodes(untested):
-    assert ward_canonicalize({"a": CYRILLIC}, check_nfc=False) == '{"a":"%s"}' % CYRILLIC
-
-
-def test_untested_jcs_producer(untested):
-    assert code(lambda: jcs_canonicalize({"a": CYRILLIC})) == "NFC_UNVERIFIABLE"
-    assert code(lambda: jcs_canonicalize({"a": CAFE_NFD})) == "NON_NFC"
-    assert jcs_canonicalize({"a": CAFE}) == '{"a":"café"}'
-    assert jcs_canonicalize({"a": CYRILLIC}, producer_rules=False) == '{"a":"%s"}' % CYRILLIC
+def test_check_nfc_false_still_encodes():
+    assert ward_canonicalize({"a": NEW_IN_16}, check_nfc=False) == '{"a":"%s"}' % NEW_IN_16
 
 
 def _chain(source_id, chain_id="c1"):
@@ -102,31 +112,29 @@ def _chain(source_id, chain_id="c1"):
     return [dict(fields, chain_hash=ward_chain_hash_v0_2(fields, check_nfc=False))]
 
 
-def test_chain_tested_version_intact():
-    assert verify_ward_chain("c1", _chain(CYRILLIC))["status"] == "INTACT"
+def test_chain_assigned_intact_regardless_of_label(other_label):
+    assert verify_ward_chain("c1", _chain(CJK))["status"] == "INTACT"
+    assert verify_ward_chain("c1", _chain(CAFE))["status"] == "INTACT"
 
 
-def test_chain_untested_unverifiable(untested):
-    r = verify_ward_chain("c1", _chain(CYRILLIC))
+def test_chain_unassigned_unverifiable():
+    r = verify_ward_chain("c1", _chain(NEW_IN_16))
     assert r["status"] == "UNVERIFIABLE"
     assert r["reason"] == "NFC_UNVERIFIABLE"
     assert r["details"]["field"] == "source_id"
     assert r["details"]["seq"] == 1
+    assert r["details"]["unicode_version"] == "15.0.0"
 
 
-def test_chain_untested_latin1_intact(untested):
-    assert verify_ward_chain("c1", _chain(CAFE))["status"] == "INTACT"
-
-
-def test_chain_untested_definite_failure_wins(untested):
-    entries = _chain(CYRILLIC)
+def test_chain_unassigned_definite_failure_wins():
+    entries = _chain(NEW_IN_16)
     entries[0]["chain_hash"] = "b" * 64
     r = verify_ward_chain("c1", entries)
     assert r["status"] == "BROKEN"
     assert r["reason"] == "CHAIN_HASH_MISMATCH"
 
 
-# --- every shared vector on an untested version: agree or refuse, never differ ---
+# --- every shared vector under older local data: agree or refuse, never differ ---
 def _non_latin1(x):
     if isinstance(x, str):
         return any(ord(c) > 0xFF for c in x)
@@ -137,7 +145,7 @@ def _non_latin1(x):
     return False
 
 
-def test_untested_ward_canon_vectors_agree_or_refuse(untested):
+def test_older_data_ward_canon_vectors_agree_or_refuse(older_data):
     from test_trust_vectors import WARD_CANON_FILE, run_ward_canon
 
     refused = agreed = 0
@@ -153,7 +161,7 @@ def test_untested_ward_canon_vectors_agree_or_refuse(untested):
     assert refused > 0 and agreed > 0
 
 
-def test_untested_chain_vectors_agree_or_refuse(untested):
+def test_older_data_chain_vectors_agree_or_refuse(older_data):
     from test_trust_vectors import CHAIN_FILE, _without_message, run_chain_case
 
     refused = agreed = 0
