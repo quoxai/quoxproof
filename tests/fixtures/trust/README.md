@@ -245,7 +245,7 @@ node vectors/trust/tools/build-p1-vectors.mjs --check   # exit 1 if any file dif
 ## P9 vectors: ward-canon-1 and WARD chains
 
 Built by `tools/build-chain-vectors.mjs` (deterministic; `--check` exits 1 on drift) from ward-sdk
-`1a54e28d54d9641ab960a0d9f2d6ede4ac8426fa`, vendored under `tools/chain-src/` like the legacy sources. Every expectation is what the
+`b4d87e4e78bc73a9eb9c6f2ee967abe7e9a716b9`, vendored under `tools/chain-src/` like the legacy sources. Every expectation is what the
 vendored TypeScript reference returned when run, never a hand-written value.
 
 | Group | File | Vectors |
@@ -281,8 +281,8 @@ Known ward-sdk behaviour recorded as is (a verifier matching these vectors match
 
 | Verifier | jcs-rfc8785 | ward-canon-1 | ward-pipe-v0.1 | quox-sortkeys-v1 | chain walk |
 |---|---|---|---|---|---|
-| TypeScript (`@quox/ward`) | yes | yes (NFC decided on Unicode 17.0; other versions refuse non-Latin-1 as `NFC_UNVERIFIABLE`) | yes | stub | yes (the reference) |
-| Python (`quoxproof`) | yes | yes (NFC decided fully with `unicodedata` on Unicode 15.0.0, no vector skipped; other versions refuse non-Latin-1 as `NFC_UNVERIFIABLE`) | yes | stub | yes (`quoxproof.chain.verify_ward_chain`; all vectors, identical except free-text `details.message`) |
+| TypeScript (`@quox/ward`) | yes | yes (NFC decided when every code point is assigned in the local Unicode data; a locally unassigned one is `NFC_UNVERIFIABLE`) | yes | stub | yes (the reference) |
+| Python (`quoxproof`) | yes | yes (NFC decided with `unicodedata` when every code point is assigned locally, else `NFC_UNVERIFIABLE`; no vector skipped on 15.0.0) | yes | stub | yes (`quoxproof.chain.verify_ward_chain`; all vectors, identical except free-text `details.message`) |
 | Go (`verifiers/go`) | yes (plain JCS; no NFC producer rule) | yes, NFC decided only inside U+0000..U+00FF (see below) | yes | not yet | yes (`chain` package, `ward-verify-go chain`) |
 | Rust | pending | pending | pending | pending | pending |
 

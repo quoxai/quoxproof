@@ -4,12 +4,13 @@
   "source": {
     "repo": "ward-sdk",
     "remote": "github.com/quoxai/ward-sdk",
-    "commit": "1a54e28d54d9641ab960a0d9f2d6ede4ac8426fa",
+    "commit": "b4d87e4e78bc73a9eb9c6f2ee967abe7e9a716b9",
     "files": {
-      "src/verify.ts": "b6f3665d2e00049db0eba14fa942fa12ed853f56",
-      "src/crypto.ts": "33e58a4686166d5ed56537f80bc8faf45641e12e",
+      "src/verify.ts": "8005b59c07a3a42021b2a1b62151364713a39c81",
+      "src/crypto.ts": "2c97a3969f12d605bf4319b9a6b106f480740547",
+      "src/nfc.ts": "3a19a591539b18ac333fcda93a302fcd20494b3b",
       "src/sign.ts": "d7e276675c19f786baa635eb31995f156e6f6db8",
-      "src/types.ts": "bb5af1b2ceeb2e96a5721d6bac3aafcc7ae7158b"
+      "src/types.ts": "26ddd77aaf4f32592995fd0c282df72fd3173fcf"
     }
   },
   "notes": "Every `expected` is the JSON of what the pinned ward-sdk verifyChain returned for `input` (run as ward-sdk conformance runs it: verifyChain(chain_id, entries, {tips, publicKey, expectedKeyId, requireSignatures})). For the ward-sdk fixtures it is also asserted equal to the status and reason in ward-sdk conformance/fixtures/manifest.json, and for spec_v0_2_single_chain to the published verification-result.json. Tip keys of the generated cases are TEST ONLY (keyset/test-keys.json).",
