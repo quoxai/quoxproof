@@ -161,26 +161,36 @@ def test_older_data_ward_canon_vectors_agree_or_refuse(older_data):
     assert refused > 0 and agreed > 0
 
 
+# Under older data (nothing above U+00FF known), the exact result of every chain vector the
+# reference decides differently, by the one precedence (CANON.md section 4): a decided failure
+# gives that BROKEN reason, else the undecidable string gives UNVERIFIABLE NFC_UNVERIFIABLE.
+# Every other vector agrees exactly. (status, reason, details.seq)
+OLDER_DATA_CHAIN = {
+    # the reference rejects the NFD string; undecided here, the stored hash still fails
+    "schema_v0_2_nfd_source_id": ("BROKEN", "CHAIN_HASH_MISMATCH", 1),
+    "v0_1_nfd_source_id_as_v0_2_schema_invalid": ("BROKEN", "CHAIN_HASH_MISMATCH", 1),
+    # nothing decided fails
+    "v0_2_cyrillic_nfc_intact": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 1),
+    "v0_1_nfd_source_id_intact_warning": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 2),
+    "v0_1_nfd_two_fields_intact_warnings": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 1),
+    "nfc_undecidable_otherwise_intact": ("UNVERIFIABLE", "NFC_UNVERIFIABLE", 2),
+}
+
+
 def test_older_data_chain_vectors_agree_or_refuse(older_data):
     from test_trust_vectors import CHAIN_FILE, _without_message, run_chain_case
 
-    refused = agreed = 0
+    differ = {}
+    agreed = 0
     for vec in CHAIN_FILE["vectors"]:
         got, want = run_chain_case(vec), vec["expected"]
         if _without_message(got) == _without_message(want):
             agreed += 1
             continue
         assert _non_latin1(vec["input"]["entries"]), vec["name"]
-        nfc_reject = want.get("reason") == "SCHEMA_INVALID" and want.get("details", {}).get("rule") == "nfc-well-formed"
-        if got["status"] == "BROKEN":
-            # The reference rejected the string as non-NFC; with it undecided the walk
-            # still reaches a definite failure, whose reason may differ (as in Go).
-            assert nfc_reject, vec["name"]
-        else:
-            assert got["status"] == "UNVERIFIABLE" and got["reason"] == "NFC_UNVERIFIABLE", vec["name"]
-            assert want["status"] in ("INTACT", "PARTIAL") or nfc_reject, vec["name"]
-        refused += 1
-    assert refused > 0 and agreed > 0
+        differ[vec["name"]] = (got["status"], got.get("reason"), got.get("details", {}).get("seq"))
+    assert differ == OLDER_DATA_CHAIN
+    assert agreed == len(CHAIN_FILE["vectors"]) - len(OLDER_DATA_CHAIN)
 
 
 # --- one precedence in every verifier, pinned by the shared nfc_undecidable vectors ---
