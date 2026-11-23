@@ -1,0 +1,1848 @@
+{
+  "profile": "ward-canon-1",
+  "producer": "ward-sdk src/crypto.ts canonicalize (and src/strict-json.ts parseStrictJson for input_json_text)",
+  "source": {
+    "repo": "ward-sdk",
+    "remote": "github.com/quoxai/ward-sdk",
+    "commit": "1a54e28d54d9641ab960a0d9f2d6ede4ac8426fa",
+    "files": {
+      "src/crypto.ts": "33e58a4686166d5ed56537f80bc8faf45641e12e",
+      "src/strict-json.ts": "ba2708c47c0a043340ae036ffddca5bbac940d06"
+    }
+  },
+  "notes": "WARD SPEC 3.2 (WARD-CANON-1). `ward_sdk` is what the pinned TS reference did; `expect` is what a conforming verifier must do: the same result, with a throw named by its code. `outside_latin1` marks vectors with a string outside U+0000..U+00FF, where a verifier without Unicode normalisation tables cannot decide NFC.",
+  "input_encoding": "Tagged JSON as in canon/jcs: {\"$f64\": \"<16 hex>\"} is that IEEE 754 double; {\"$utf16\": [units]} is that exact UTF-16 string; {\"$nest\": {depth, container, leaf}} wraps leaf in depth containers. input_json_text is parsed strictly (duplicate member names rejected).",
+  "result_shape": "`expect` is {output, utf8_hex, sha256} or {reject: CODE}; `ward_sdk` is {output, utf8_hex, sha256} or {throws: message}.",
+  "codes": [
+    "DUPLICATE_KEY",
+    "NON_FINITE",
+    "INTEGER_RANGE",
+    "NON_INTEGER",
+    "LONE_SURROGATE",
+    "NON_NFC",
+    "DEPTH_EXCEEDED"
+  ],
+  "nfc_tables": {
+    "note": "Derived here with String.prototype.normalize. Every code point in U+0000..U+00FF is NFC, and no two of them compose (checked pair by pair on every run), so a string of such code points is NFC. latin1_nfd_pairs lists every Latin-1 composite as (ASCII base, combining mark): a string holding base immediately followed by mark is NOT NFC. Anything else needs full Unicode data.",
+    "nfc_safe_range": [
+      0,
+      255
+    ],
+    "latin1_nfd_pairs": [
+      [
+        65,
+        768,
+        192
+      ],
+      [
+        65,
+        769,
+        193
+      ],
+      [
+        65,
+        770,
+        194
+      ],
+      [
+        65,
+        771,
+        195
+      ],
+      [
+        65,
+        776,
+        196
+      ],
+      [
+        65,
+        778,
+        197
+      ],
+      [
+        67,
+        807,
+        199
+      ],
+      [
+        69,
+        768,
+        200
+      ],
+      [
+        69,
+        769,
+        201
+      ],
+      [
+        69,
+        770,
+        202
+      ],
+      [
+        69,
+        776,
+        203
+      ],
+      [
+        73,
+        768,
+        204
+      ],
+      [
+        73,
+        769,
+        205
+      ],
+      [
+        73,
+        770,
+        206
+      ],
+      [
+        73,
+        776,
+        207
+      ],
+      [
+        78,
+        771,
+        209
+      ],
+      [
+        79,
+        768,
+        210
+      ],
+      [
+        79,
+        769,
+        211
+      ],
+      [
+        79,
+        770,
+        212
+      ],
+      [
+        79,
+        771,
+        213
+      ],
+      [
+        79,
+        776,
+        214
+      ],
+      [
+        85,
+        768,
+        217
+      ],
+      [
+        85,
+        769,
+        218
+      ],
+      [
+        85,
+        770,
+        219
+      ],
+      [
+        85,
+        776,
+        220
+      ],
+      [
+        89,
+        769,
+        221
+      ],
+      [
+        97,
+        768,
+        224
+      ],
+      [
+        97,
+        769,
+        225
+      ],
+      [
+        97,
+        770,
+        226
+      ],
+      [
+        97,
+        771,
+        227
+      ],
+      [
+        97,
+        776,
+        228
+      ],
+      [
+        97,
+        778,
+        229
+      ],
+      [
+        99,
+        807,
+        231
+      ],
+      [
+        101,
+        768,
+        232
+      ],
+      [
+        101,
+        769,
+        233
+      ],
+      [
+        101,
+        770,
+        234
+      ],
+      [
+        101,
+        776,
+        235
+      ],
+      [
+        105,
+        768,
+        236
+      ],
+      [
+        105,
+        769,
+        237
+      ],
+      [
+        105,
+        770,
+        238
+      ],
+      [
+        105,
+        776,
+        239
+      ],
+      [
+        110,
+        771,
+        241
+      ],
+      [
+        111,
+        768,
+        242
+      ],
+      [
+        111,
+        769,
+        243
+      ],
+      [
+        111,
+        770,
+        244
+      ],
+      [
+        111,
+        771,
+        245
+      ],
+      [
+        111,
+        776,
+        246
+      ],
+      [
+        117,
+        768,
+        249
+      ],
+      [
+        117,
+        769,
+        250
+      ],
+      [
+        117,
+        770,
+        251
+      ],
+      [
+        117,
+        776,
+        252
+      ],
+      [
+        121,
+        769,
+        253
+      ],
+      [
+        121,
+        776,
+        255
+      ]
+    ]
+  },
+  "vectors": [
+    {
+      "name": "hash_body_spec_single_chain_1",
+      "group": "ward",
+      "note": "SPEC 4.4 hash body of examples/single-chain entry 1; sha256 is its chain_hash",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "issuer_id": "ward-issuer-stg-01",
+        "payload_hash": "4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32",
+        "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+        "seq": 1,
+        "source_id": "aee-env-001",
+        "source_kind": "AEE",
+        "ward_entry_id": "01WARD-STG-E001",
+        "ward_version": "0.2",
+        "witnessed_at": "2026-03-05T15:00:00.000Z"
+      },
+      "ward_sdk": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":1,\"source_id\":\"aee-env-001\",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a312c22736f757263655f6964223a226165652d656e762d303031222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e"
+      },
+      "expect": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":1,\"source_id\":\"aee-env-001\",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a312c22736f757263655f6964223a226165652d656e762d303031222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "hash_body_spec_single_chain_2",
+      "group": "ward",
+      "note": "entry 2",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "issuer_id": "ward-issuer-stg-01",
+        "payload_hash": "47db4d957b52b6b7d530121bc8c07d0926e73b014a4fa3520d9bcab1dbc241ce",
+        "prev_chain_hash": "1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e",
+        "seq": 2,
+        "source_id": "aocl-dec-002",
+        "source_kind": "AOCL",
+        "ward_entry_id": "01WARD-STG-E002",
+        "ward_version": "0.2",
+        "witnessed_at": "2026-03-05T15:00:01.000Z"
+      },
+      "ward_sdk": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"47db4d957b52b6b7d530121bc8c07d0926e73b014a4fa3520d9bcab1dbc241ce\",\"prev_chain_hash\":\"1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e\",\"seq\":2,\"source_id\":\"aocl-dec-002\",\"source_kind\":\"AOCL\",\"ward_entry_id\":\"01WARD-STG-E002\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:01.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234376462346439353762353262366237643533303132316263386330376430393236653733623031346134666133353230643962636162316462633234316365222c22707265765f636861696e5f68617368223a2231653339323131383761316463383034343238663535653332336262313162633136613231336565373238653363656138633037623030393565313930363265222c22736571223a322c22736f757263655f6964223a22616f636c2d6465632d303032222c22736f757263655f6b696e64223a22414f434c222c22776172645f656e7472795f6964223a223031574152442d5354472d45303032222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30312e3030305a227d",
+        "sha256": "1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713"
+      },
+      "expect": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"47db4d957b52b6b7d530121bc8c07d0926e73b014a4fa3520d9bcab1dbc241ce\",\"prev_chain_hash\":\"1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e\",\"seq\":2,\"source_id\":\"aocl-dec-002\",\"source_kind\":\"AOCL\",\"ward_entry_id\":\"01WARD-STG-E002\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:01.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234376462346439353762353262366237643533303132316263386330376430393236653733623031346134666133353230643962636162316462633234316365222c22707265765f636861696e5f68617368223a2231653339323131383761316463383034343238663535653332336262313162633136613231336565373238653363656138633037623030393565313930363265222c22736571223a322c22736f757263655f6964223a22616f636c2d6465632d303032222c22736f757263655f6b696e64223a22414f434c222c22776172645f656e7472795f6964223a223031574152442d5354472d45303032222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30312e3030305a227d",
+        "sha256": "1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "hash_body_spec_single_chain_3",
+      "group": "ward",
+      "note": "entry 3",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "issuer_id": "ward-issuer-stg-01",
+        "payload_hash": "b56a5880cc8942ace3836f6108e991dd13da2af7d587db77cd6fbc68132a16c0",
+        "prev_chain_hash": "1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713",
+        "seq": 3,
+        "source_id": "volt-bundle-003",
+        "source_kind": "VOLT",
+        "ward_entry_id": "01WARD-STG-E003",
+        "ward_version": "0.2",
+        "witnessed_at": "2026-03-05T15:00:05.000Z"
+      },
+      "ward_sdk": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"b56a5880cc8942ace3836f6108e991dd13da2af7d587db77cd6fbc68132a16c0\",\"prev_chain_hash\":\"1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713\",\"seq\":3,\"source_id\":\"volt-bundle-003\",\"source_kind\":\"VOLT\",\"ward_entry_id\":\"01WARD-STG-E003\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:05.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2262353661353838306363383934326163653338333666363130386539393164643133646132616637643538376462373763643666626336383133326131366330222c22707265765f636861696e5f68617368223a2231646634393363663033666263613632316363663561333335656434356331353965306234333565313364323334623466666231656439653365333931373133222c22736571223a332c22736f757263655f6964223a22766f6c742d62756e646c652d303033222c22736f757263655f6b696e64223a22564f4c54222c22776172645f656e7472795f6964223a223031574152442d5354472d45303033222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30352e3030305a227d",
+        "sha256": "88893edd241f630801a44bb4b839f85200a1e47ac38b5d6ec895c85e3a937791"
+      },
+      "expect": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"b56a5880cc8942ace3836f6108e991dd13da2af7d587db77cd6fbc68132a16c0\",\"prev_chain_hash\":\"1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713\",\"seq\":3,\"source_id\":\"volt-bundle-003\",\"source_kind\":\"VOLT\",\"ward_entry_id\":\"01WARD-STG-E003\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:05.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2262353661353838306363383934326163653338333666363130386539393164643133646132616637643538376462373763643666626336383133326131366330222c22707265765f636861696e5f68617368223a2231646634393363663033666263613632316363663561333335656434356331353965306234333565313364323334623466666231656439653365333931373133222c22736571223a332c22736f757263655f6964223a22766f6c742d62756e646c652d303033222c22736f757263655f6b696e64223a22564f4c54222c22776172645f656e7472795f6964223a223031574152442d5354472d45303033222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30352e3030305a227d",
+        "sha256": "88893edd241f630801a44bb4b839f85200a1e47ac38b5d6ec895c85e3a937791"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "hash_body_seq_max_safe",
+      "group": "ward",
+      "note": "seq at 2^53 - 1",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "issuer_id": "ward-issuer-stg-01",
+        "payload_hash": "4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32",
+        "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+        "seq": 9007199254740991,
+        "source_id": "aee-env-001",
+        "source_kind": "AEE",
+        "ward_entry_id": "01WARD-STG-E001",
+        "ward_version": "0.2",
+        "witnessed_at": "2026-03-05T15:00:00.000Z"
+      },
+      "ward_sdk": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":9007199254740991,\"source_id\":\"aee-env-001\",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a393030373139393235343734303939312c22736f757263655f6964223a226165652d656e762d303031222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "a2419627fcf9be197ad2592abac99739abebfdaeb5b8d31589a868405967e8b0"
+      },
+      "expect": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":9007199254740991,\"source_id\":\"aee-env-001\",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a393030373139393235343734303939312c22736f757263655f6964223a226165652d656e762d303031222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "a2419627fcf9be197ad2592abac99739abebfdaeb5b8d31589a868405967e8b0"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "hash_body_escapes",
+      "group": "ward",
+      "note": "minimal escaping inside a hash body",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "issuer_id": "ward-issuer-stg-01",
+        "payload_hash": "4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32",
+        "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+        "seq": 1,
+        "source_id": "a\"b\\c/d\n\u0001 ",
+        "source_kind": "AEE",
+        "ward_entry_id": "01WARD-STG-E001",
+        "ward_version": "0.2",
+        "witnessed_at": "2026-03-05T15:00:00.000Z"
+      },
+      "ward_sdk": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":1,\"source_id\":\"a\\\"b\\\\c/d\\n\\u0001 \",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a312c22736f757263655f6964223a22615c22625c5c632f645c6e5c75303030317fe280a8222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "f16ee365d9f7004373a5c9c0092df84f9f41fb472e482d6067bc686f0b1db0ec"
+      },
+      "expect": {
+        "output": "{\"chain_id\":\"ward:org/quox/env/staging\",\"issuer_id\":\"ward-issuer-stg-01\",\"payload_hash\":\"4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32\",\"prev_chain_hash\":\"5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e\",\"seq\":1,\"source_id\":\"a\\\"b\\\\c/d\\n\\u0001 \",\"source_kind\":\"AEE\",\"ward_entry_id\":\"01WARD-STG-E001\",\"ward_version\":\"0.2\",\"witnessed_at\":\"2026-03-05T15:00:00.000Z\"}",
+        "utf8_hex": "7b22636861696e5f6964223a22776172643a6f72672f71756f782f656e762f73746167696e67222c226973737565725f6964223a22776172642d6973737565722d7374672d3031222c227061796c6f61645f68617368223a2234616139363565386536356564343331333938646438636233373032633238323630653836653761303066343765366661363937626361613664363862663332222c22707265765f636861696e5f68617368223a2235646432626337336435623339336566316166383136313930326664613665383231626364336663303735303838643331356262663338633365313266663265222c22736571223a312c22736f757263655f6964223a22615c22625c5c632f645c6e5c75303030317fe280a8222c22736f757263655f6b696e64223a22414545222c22776172645f656e7472795f6964223a223031574152442d5354472d45303031222c22776172645f76657273696f6e223a22302e32222c227769746e65737365645f6174223a22323032362d30332d30355431353a30303a30302e3030305a227d",
+        "sha256": "f16ee365d9f7004373a5c9c0092df84f9f41fb472e482d6067bc686f0b1db0ec"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "keys_ascii_order",
+      "group": "structure",
+      "note": "byte order on ASCII",
+      "input": {
+        "b": 1,
+        "B": 2,
+        "a": 3,
+        "_": 4,
+        "aa": 5,
+        "": 6
+      },
+      "ward_sdk": {
+        "output": "{\"\":6,\"B\":2,\"_\":4,\"a\":3,\"aa\":5,\"b\":1}",
+        "utf8_hex": "7b22223a362c2242223a322c225f223a342c2261223a332c226161223a352c2262223a317d",
+        "sha256": "a0509c1cecb58a1123bf0617db9e5b3384b01739e3c29c2320b2bf36905be793"
+      },
+      "expect": {
+        "output": "{\"\":6,\"B\":2,\"_\":4,\"a\":3,\"aa\":5,\"b\":1}",
+        "utf8_hex": "7b22223a362c2242223a322c225f223a342c2261223a332c226161223a352c2262223a317d",
+        "sha256": "a0509c1cecb58a1123bf0617db9e5b3384b01739e3c29c2320b2bf36905be793"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "keys_integer_like",
+      "group": "structure",
+      "note": "integer-like keys sort as text",
+      "input": {
+        "9": "nine",
+        "10": "ten",
+        "a": "a",
+        "-1": "neg"
+      },
+      "ward_sdk": {
+        "output": "{\"-1\":\"neg\",\"10\":\"ten\",\"9\":\"nine\",\"a\":\"a\"}",
+        "utf8_hex": "7b222d31223a226e6567222c223130223a2274656e222c2239223a226e696e65222c2261223a2261227d",
+        "sha256": "d183a5261143bcb110c7489b752db829da2cf6f11e1e36b47262805fe50b2f4b"
+      },
+      "expect": {
+        "output": "{\"-1\":\"neg\",\"10\":\"ten\",\"9\":\"nine\",\"a\":\"a\"}",
+        "utf8_hex": "7b222d31223a226e6567222c223130223a2274656e222c2239223a226e696e65222c2261223a2261227d",
+        "sha256": "d183a5261143bcb110c7489b752db829da2cf6f11e1e36b47262805fe50b2f4b"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "keys_latin1_vs_ascii",
+      "group": "structure",
+      "note": "Latin-1 keys sort after ASCII by UTF-8 bytes",
+      "input": {
+        "é": 1,
+        "z": 2,
+        "ÿ": 3,
+        "~": 4
+      },
+      "ward_sdk": {
+        "output": "{\"z\":2,\"~\":4,\"é\":1,\"ÿ\":3}",
+        "utf8_hex": "7b227a223a322c227e223a342c22c3a9223a312c22c3bf223a337d",
+        "sha256": "1ef1f3bc65b698c41cf43261b6ca40137e199b26dee98cb1c545b752722da476"
+      },
+      "expect": {
+        "output": "{\"z\":2,\"~\":4,\"é\":1,\"ÿ\":3}",
+        "utf8_hex": "7b227a223a322c227e223a342c22c3a9223a312c22c3bf223a337d",
+        "sha256": "1ef1f3bc65b698c41cf43261b6ca40137e199b26dee98cb1c545b752722da476"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "keys_supplementary_vs_bmp",
+      "group": "structure",
+      "note": "SPEC 3.2 rule 2 counter-example: U+E000 before U+10000 (UTF-16 order is the reverse)",
+      "input": {
+        "𐀀": "linear-b",
+        "": "bmp-private-use"
+      },
+      "ward_sdk": {
+        "output": "{\"\":\"bmp-private-use\",\"𐀀\":\"linear-b\"}",
+        "utf8_hex": "7b22ee8080223a22626d702d707269766174652d757365222c22f0908080223a226c696e6561722d62227d",
+        "sha256": "4254113d49c994b1b6187134b107c2af6a8b5e3cb3f08feb1f35b15efecb1bee"
+      },
+      "expect": {
+        "output": "{\"\":\"bmp-private-use\",\"𐀀\":\"linear-b\"}",
+        "utf8_hex": "7b22ee8080223a22626d702d707269766174652d757365222c22f0908080223a226c696e6561722d62227d",
+        "sha256": "4254113d49c994b1b6187134b107c2af6a8b5e3cb3f08feb1f35b15efecb1bee"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "keys_supplementary_vs_fffd",
+      "group": "structure",
+      "note": "U+FFFD before U+1F600 by UTF-8 bytes",
+      "input": {
+        "�": "replacement",
+        "😀": "emoji",
+        "z": "ascii"
+      },
+      "ward_sdk": {
+        "output": "{\"z\":\"ascii\",\"�\":\"replacement\",\"😀\":\"emoji\"}",
+        "utf8_hex": "7b227a223a226173636969222c22efbfbd223a227265706c6163656d656e74222c22f09f9880223a22656d6f6a69227d",
+        "sha256": "68343d94551087d87dd3bc0bdf7adfc5580ba4977b3f231d9ad51ed33c5ea6b6"
+      },
+      "expect": {
+        "output": "{\"z\":\"ascii\",\"�\":\"replacement\",\"😀\":\"emoji\"}",
+        "utf8_hex": "7b227a223a226173636969222c22efbfbd223a227265706c6163656d656e74222c22f09f9880223a22656d6f6a69227d",
+        "sha256": "68343d94551087d87dd3bc0bdf7adfc5580ba4977b3f231d9ad51ed33c5ea6b6"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "nested_object",
+      "group": "structure",
+      "note": "sorted at every level, array order kept",
+      "input": {
+        "b": {
+          "d": 1,
+          "c": [
+            3,
+            2,
+            1
+          ]
+        },
+        "a": "x"
+      },
+      "ward_sdk": {
+        "output": "{\"a\":\"x\",\"b\":{\"c\":[3,2,1],\"d\":1}}",
+        "utf8_hex": "7b2261223a2278222c2262223a7b2263223a5b332c322c315d2c2264223a317d7d",
+        "sha256": "3f4114d907f386ac8380349073c10fef717900cab81b997df79d8ea9ceddee26"
+      },
+      "expect": {
+        "output": "{\"a\":\"x\",\"b\":{\"c\":[3,2,1],\"d\":1}}",
+        "utf8_hex": "7b2261223a2278222c2262223a7b2263223a5b332c322c315d2c2264223a317d7d",
+        "sha256": "3f4114d907f386ac8380349073c10fef717900cab81b997df79d8ea9ceddee26"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "literals",
+      "group": "structure",
+      "note": "null, booleans, empty containers",
+      "input": [
+        null,
+        true,
+        false,
+        {},
+        [],
+        ""
+      ],
+      "ward_sdk": {
+        "output": "[null,true,false,{},[],\"\"]",
+        "utf8_hex": "5b6e756c6c2c747275652c66616c73652c7b7d2c5b5d2c22225d",
+        "sha256": "865303c5001cece61605ec3bdf941344888e9a6055d195f9f4f2d467756f32c1"
+      },
+      "expect": {
+        "output": "[null,true,false,{},[],\"\"]",
+        "utf8_hex": "5b6e756c6c2c747275652c66616c73652c7b7d2c5b5d2c22225d",
+        "sha256": "865303c5001cece61605ec3bdf941344888e9a6055d195f9f4f2d467756f32c1"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "depth_128",
+      "group": "structure",
+      "note": "deepest accepted nesting (container counts)",
+      "input": {
+        "$nest": {
+          "depth": 128,
+          "container": "array",
+          "leaf": 0
+        }
+      },
+      "ward_sdk": {
+        "output": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+        "utf8_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b305d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d",
+        "sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba"
+      },
+      "expect": {
+        "output": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+        "utf8_hex": "5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b305d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d",
+        "sha256": "a87f12d34d179c4dd058f06d205b96585bd84797eab5360fe32bc414d56028ba"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "depth_129",
+      "group": "structure",
+      "note": "one deeper than the CANON.md limit",
+      "input": {
+        "$nest": {
+          "depth": 129,
+          "container": "array",
+          "leaf": 0
+        }
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: DEPTH_EXCEEDED: nesting deeper than 128 (CANON.md section 3)"
+      },
+      "expect": {
+        "reject": "DEPTH_EXCEEDED"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "dup_key_top",
+      "group": "structure",
+      "note": "SPEC 3.2 rule 5",
+      "input_json_text": "{\"a\":1,\"a\":2}",
+      "ward_sdk": {
+        "throws": "parseStrictJson: duplicate member name \"a\" at offset 10"
+      },
+      "expect": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "dup_key_nested",
+      "group": "structure",
+      "note": "SPEC 3.2 rule 5, nested",
+      "input_json_text": "{\"x\":{\"b\":1,\"b\":1}}",
+      "ward_sdk": {
+        "throws": "parseStrictJson: duplicate member name \"b\" at offset 15"
+      },
+      "expect": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "dup_key_after_unescape",
+      "group": "structure",
+      "note": "duplicate once escapes are decoded",
+      "input_json_text": "{\"a\":1,\"\\u0061\":2}",
+      "ward_sdk": {
+        "throws": "parseStrictJson: duplicate member name \"a\" at offset 15"
+      },
+      "expect": {
+        "reject": "DUPLICATE_KEY"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_zero",
+      "group": "number",
+      "note": "",
+      "input": 0,
+      "ward_sdk": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "expect": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_neg_zero",
+      "group": "number",
+      "note": "-0 is the integer 0",
+      "input": {
+        "$f64": "8000000000000000"
+      },
+      "ward_sdk": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "expect": {
+        "output": "0",
+        "utf8_hex": "30",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_negative",
+      "group": "number",
+      "note": "",
+      "input": -42,
+      "ward_sdk": {
+        "output": "-42",
+        "utf8_hex": "2d3432",
+        "sha256": "fec80006df0542549b4cbaafb8987eee00bb49bca396eefe9ac8be5b5928e8f6"
+      },
+      "expect": {
+        "output": "-42",
+        "utf8_hex": "2d3432",
+        "sha256": "fec80006df0542549b4cbaafb8987eee00bb49bca396eefe9ac8be5b5928e8f6"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_max_safe",
+      "group": "number",
+      "note": "2^53 - 1",
+      "input": 9007199254740991,
+      "ward_sdk": {
+        "output": "9007199254740991",
+        "utf8_hex": "39303037313939323534373430393931",
+        "sha256": "f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26"
+      },
+      "expect": {
+        "output": "9007199254740991",
+        "utf8_hex": "39303037313939323534373430393931",
+        "sha256": "f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_min_safe",
+      "group": "number",
+      "note": "-(2^53 - 1)",
+      "input": -9007199254740991,
+      "ward_sdk": {
+        "output": "-9007199254740991",
+        "utf8_hex": "2d39303037313939323534373430393931",
+        "sha256": "4c933a456bb8f2e9894b2d0b26480439cd72d52fb8a27cbf8fd7f323f22c7815"
+      },
+      "expect": {
+        "output": "-9007199254740991",
+        "utf8_hex": "2d39303037313939323534373430393931",
+        "sha256": "4c933a456bb8f2e9894b2d0b26480439cd72d52fb8a27cbf8fd7f323f22c7815"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_2_pow_53",
+      "group": "number",
+      "note": "outside the range",
+      "input": 9007199254740992,
+      "ward_sdk": {
+        "throws": "canonicalize: integer 9007199254740992 is outside the WARD-CANON-1 range +/-(2^53 - 1)"
+      },
+      "expect": {
+        "reject": "INTEGER_RANGE"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_neg_2_pow_53",
+      "group": "number",
+      "note": "outside the range",
+      "input": -9007199254740992,
+      "ward_sdk": {
+        "throws": "canonicalize: integer -9007199254740992 is outside the WARD-CANON-1 range +/-(2^53 - 1)"
+      },
+      "expect": {
+        "reject": "INTEGER_RANGE"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_1e21",
+      "group": "number",
+      "note": "integer-valued, outside the range",
+      "input": 1e+21,
+      "ward_sdk": {
+        "throws": "canonicalize: integer 1e+21 is outside the WARD-CANON-1 range +/-(2^53 - 1)"
+      },
+      "expect": {
+        "reject": "INTEGER_RANGE"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "int_from_text_1_0",
+      "group": "number",
+      "note": "the parsed value is the integer 1",
+      "input_json_text": "1.0",
+      "ward_sdk": {
+        "output": "1",
+        "utf8_hex": "31",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "expect": {
+        "output": "1",
+        "utf8_hex": "31",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "num_1_5",
+      "group": "number",
+      "note": "non-integer",
+      "input": 1.5,
+      "ward_sdk": {
+        "throws": "canonicalize: NON_INTEGER: number 1.5 is not an integer; WARD-CANON-1 defines no serialisation for non-integers (SPEC §3.2 rule 4)"
+      },
+      "expect": {
+        "reject": "NON_INTEGER"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "num_0_1",
+      "group": "number",
+      "note": "non-integer",
+      "input": 0.1,
+      "ward_sdk": {
+        "throws": "canonicalize: NON_INTEGER: number 0.1 is not an integer; WARD-CANON-1 defines no serialisation for non-integers (SPEC §3.2 rule 4)"
+      },
+      "expect": {
+        "reject": "NON_INTEGER"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "num_1e-7",
+      "group": "number",
+      "note": "non-integer needing an exponent",
+      "input": 1e-7,
+      "ward_sdk": {
+        "throws": "canonicalize: NON_INTEGER: number 1e-7 is not an integer; WARD-CANON-1 defines no serialisation for non-integers (SPEC §3.2 rule 4)"
+      },
+      "expect": {
+        "reject": "NON_INTEGER"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "num_nan",
+      "group": "number",
+      "note": "",
+      "input": {
+        "$f64": "7ff8000000000000"
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: non-finite number is not serializable: NaN"
+      },
+      "expect": {
+        "reject": "NON_FINITE"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "num_infinity",
+      "group": "number",
+      "note": "",
+      "input": {
+        "$f64": "7ff0000000000000"
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: non-finite number is not serializable: Infinity"
+      },
+      "expect": {
+        "reject": "NON_FINITE"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "str_ascii_controls",
+      "group": "string",
+      "note": "two-character escapes where defined, else \\u00xx lowercase; DEL literal",
+      "input": "\u0000\u0001\b\t\n\f\r\u001f",
+      "ward_sdk": {
+        "output": "\"\\u0000\\u0001\\b\\t\\n\\f\\r\\u001f\"",
+        "utf8_hex": "225c75303030305c75303030315c625c745c6e5c665c725c75303031667f22",
+        "sha256": "a692ae325ae20657a2e6cb76bf1eb6d572257483bf2c27ab8b1391ab767d87f8"
+      },
+      "expect": {
+        "output": "\"\\u0000\\u0001\\b\\t\\n\\f\\r\\u001f\"",
+        "utf8_hex": "225c75303030305c75303030315c625c745c6e5c665c725c75303031667f22",
+        "sha256": "a692ae325ae20657a2e6cb76bf1eb6d572257483bf2c27ab8b1391ab767d87f8"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "str_quote_backslash_slash",
+      "group": "string",
+      "note": "slash stays literal",
+      "input": "\"\\/",
+      "ward_sdk": {
+        "output": "\"\\\"\\\\/\"",
+        "utf8_hex": "225c225c5c2f22",
+        "sha256": "106814b96b4576ad5efb709458f6a5e1d0b0653cf234738e0ccc6c435bdef084"
+      },
+      "expect": {
+        "output": "\"\\\"\\\\/\"",
+        "utf8_hex": "225c225c5c2f22",
+        "sha256": "106814b96b4576ad5efb709458f6a5e1d0b0653cf234738e0ccc6c435bdef084"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "str_line_separators",
+      "group": "string",
+      "note": "U+2028/2029 literal (outside the Latin-1 NFC tables)",
+      "input": "a b c",
+      "ward_sdk": {
+        "output": "\"a b c\"",
+        "utf8_hex": "2261e280a862e280a96322",
+        "sha256": "18c6bee2c10cadf5dec772e4b216f9060a21814a302ce989e183178afcf43e1a"
+      },
+      "expect": {
+        "output": "\"a b c\"",
+        "utf8_hex": "2261e280a862e280a96322",
+        "sha256": "18c6bee2c10cadf5dec772e4b216f9060a21814a302ce989e183178afcf43e1a"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_latin1_nfc",
+      "group": "string",
+      "note": "precomposed Latin-1 is NFC",
+      "input": "café Ångström ÿ ",
+      "ward_sdk": {
+        "output": "\"café Ångström ÿ \"",
+        "utf8_hex": "22636166c3a920c3856e67737472c3b66d20c3bfc2a022",
+        "sha256": "a0ba1ae97a860f5af06f13e91b2e11c9dbc7a2dcb125cc764e6dcb0cbeb0608f"
+      },
+      "expect": {
+        "output": "\"café Ångström ÿ \"",
+        "utf8_hex": "22636166c3a920c3856e67737472c3b66d20c3bfc2a022",
+        "sha256": "a0ba1ae97a860f5af06f13e91b2e11c9dbc7a2dcb125cc764e6dcb0cbeb0608f"
+      },
+      "outside_latin1": false
+    },
+    {
+      "name": "str_nfd_e_acute",
+      "group": "string",
+      "note": "NFD: e + U+0301",
+      "input": "café",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"café\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_in_key",
+      "group": "string",
+      "note": "NFD member name",
+      "input": {
+        "Zoë": 1
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: object key is not well-formed Unicode in NFC (WARD-CANON-1 rule 3): \"Zoë\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_upper_ring",
+      "group": "string",
+      "note": "NFD: A + U+030A",
+      "input": "Ångström",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ångström\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_combining_no_precomposed",
+      "group": "string",
+      "note": "NFC: no precomposed q-acute exists",
+      "input": "q́",
+      "ward_sdk": {
+        "output": "\"q́\"",
+        "utf8_hex": "2271cc8122",
+        "sha256": "a14e1c47ae919d7bac934190a633bab56039a502d3360e180f0b179b44b84a35"
+      },
+      "expect": {
+        "output": "\"q́\"",
+        "utf8_hex": "2271cc8122",
+        "sha256": "a14e1c47ae919d7bac934190a633bab56039a502d3360e180f0b179b44b84a35"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_combining_after_latin1",
+      "group": "string",
+      "note": "NFC: e-acute then a second acute",
+      "input": "é́",
+      "ward_sdk": {
+        "output": "\"é́\"",
+        "utf8_hex": "22c3a9cc8122",
+        "sha256": "920e46432c83afddcd1edf729a552db44a59876f90102251795961bd0e077818"
+      },
+      "expect": {
+        "output": "\"é́\"",
+        "utf8_hex": "22c3a9cc8122",
+        "sha256": "920e46432c83afddcd1edf729a552db44a59876f90102251795961bd0e077818"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_fb33",
+      "group": "string",
+      "note": "U+FB33 is not NFC (composition exclusion)",
+      "input": "דּ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"דּ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_ohm_sign",
+      "group": "string",
+      "note": "U+2126 OHM SIGN is not NFC (singleton to U+03A9)",
+      "input": "Ω",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ω\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_cyrillic",
+      "group": "string",
+      "note": "NFC, outside Latin-1",
+      "input": "привет",
+      "ward_sdk": {
+        "output": "\"привет\"",
+        "utf8_hex": "22d0bfd180d0b8d0b2d0b5d18222",
+        "sha256": "1a581f572189d5de0469e7ecb4867ab769111295f03a76d3b0bab399fc80467d"
+      },
+      "expect": {
+        "output": "\"привет\"",
+        "utf8_hex": "22d0bfd180d0b8d0b2d0b5d18222",
+        "sha256": "1a581f572189d5de0469e7ecb4867ab769111295f03a76d3b0bab399fc80467d"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_cjk",
+      "group": "string",
+      "note": "NFC, outside Latin-1",
+      "input": "日本",
+      "ward_sdk": {
+        "output": "\"日本\"",
+        "utf8_hex": "22e697a5e69cac22",
+        "sha256": "ac3da3e9f3bcd6e9b9ee193f0e443867ef7c17e6faf5799a56541c2c7d3eff57"
+      },
+      "expect": {
+        "output": "\"日本\"",
+        "utf8_hex": "22e697a5e69cac22",
+        "sha256": "ac3da3e9f3bcd6e9b9ee193f0e443867ef7c17e6faf5799a56541c2c7d3eff57"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_emoji",
+      "group": "string",
+      "note": "NFC, supplementary plane",
+      "input": "😀",
+      "ward_sdk": {
+        "output": "\"😀\"",
+        "utf8_hex": "22f09f988022",
+        "sha256": "7a0c50b92434b015545fe93ab723db2d4b2cdd14a441405624a9ce8be29f1d5a"
+      },
+      "expect": {
+        "output": "\"😀\"",
+        "utf8_hex": "22f09f988022",
+        "sha256": "7a0c50b92434b015545fe93ab723db2d4b2cdd14a441405624a9ce8be29f1d5a"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_hangul_jamo_nfd",
+      "group": "string",
+      "note": "NFD Hangul (composes to U+AC00)",
+      "input": "가",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"가\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_lone_high",
+      "group": "string",
+      "note": "unpaired surrogate",
+      "input": {
+        "$utf16": [
+          55296
+        ]
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"\\ud800\""
+      },
+      "expect": {
+        "reject": "LONE_SURROGATE"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_lone_low_in_key",
+      "group": "string",
+      "note": "unpaired surrogate member name",
+      "input": {
+        "\udc00": 1
+      },
+      "ward_sdk": {
+        "throws": "canonicalize: object key is not well-formed Unicode in NFC (WARD-CANON-1 rule 3): \"\\udc00\""
+      },
+      "expect": {
+        "reject": "LONE_SURROGATE"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c0",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C0",
+      "input": "À",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"À\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c1",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C1",
+      "input": "Á",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Á\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c2",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C2",
+      "input": "Â",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Â\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c3",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C3",
+      "input": "Ã",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ã\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c4",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C4",
+      "input": "Ä",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ä\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c5",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C5",
+      "input": "Å",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Å\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c7",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C7",
+      "input": "Ç",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ç\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c8",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C8",
+      "input": "È",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"È\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00c9",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00C9",
+      "input": "É",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"É\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ca",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CA",
+      "input": "Ê",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ê\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00cb",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CB",
+      "input": "Ë",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ë\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00cc",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CC",
+      "input": "Ì",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ì\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00cd",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CD",
+      "input": "Í",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Í\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ce",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CE",
+      "input": "Î",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Î\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00cf",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00CF",
+      "input": "Ï",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ï\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d1",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D1",
+      "input": "Ñ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ñ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d2",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D2",
+      "input": "Ò",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ò\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d3",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D3",
+      "input": "Ó",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ó\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d4",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D4",
+      "input": "Ô",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ô\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d5",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D5",
+      "input": "Õ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Õ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d6",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D6",
+      "input": "Ö",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ö\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00d9",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00D9",
+      "input": "Ù",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ù\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00da",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00DA",
+      "input": "Ú",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ú\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00db",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00DB",
+      "input": "Û",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Û\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00dc",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00DC",
+      "input": "Ü",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ü\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00dd",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00DD",
+      "input": "Ý",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"Ý\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e0",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E0",
+      "input": "à",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"à\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e1",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E1",
+      "input": "á",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"á\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e2",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E2",
+      "input": "â",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"â\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e3",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E3",
+      "input": "ã",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ã\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e4",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E4",
+      "input": "ä",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ä\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e5",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E5",
+      "input": "å",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"å\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e7",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E7",
+      "input": "ç",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ç\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e8",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E8",
+      "input": "è",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"è\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00e9",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00E9",
+      "input": "é",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"é\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ea",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00EA",
+      "input": "ê",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ê\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00eb",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00EB",
+      "input": "ë",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ë\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ec",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00EC",
+      "input": "ì",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ì\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ed",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00ED",
+      "input": "í",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"í\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ee",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00EE",
+      "input": "î",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"î\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ef",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00EF",
+      "input": "ï",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ï\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f1",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F1",
+      "input": "ñ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ñ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f2",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F2",
+      "input": "ò",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ò\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f3",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F3",
+      "input": "ó",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ó\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f4",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F4",
+      "input": "ô",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ô\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f5",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F5",
+      "input": "õ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"õ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f6",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F6",
+      "input": "ö",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ö\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00f9",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00F9",
+      "input": "ù",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ù\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00fa",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00FA",
+      "input": "ú",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ú\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00fb",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00FB",
+      "input": "û",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"û\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00fc",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00FC",
+      "input": "ü",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ü\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00fd",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00FD",
+      "input": "ý",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ý\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    },
+    {
+      "name": "str_nfd_latin1_u00ff",
+      "group": "nfd-latin1",
+      "note": "NFD of U+00FF",
+      "input": "ÿ",
+      "ward_sdk": {
+        "throws": "canonicalize: string is not well-formed Unicode in NFC (WARD-CANON-1 rule 3 rejects, never repairs): \"ÿ\""
+      },
+      "expect": {
+        "reject": "NON_NFC"
+      },
+      "outside_latin1": true
+    }
+  ]
+}

@@ -1,0 +1,4105 @@
+{
+  "profile_dispatch": "per entry on ward_version: \"0.1\" is ward-pipe-v0.1 (SPEC Appendix A), \"0.2\" is the ward-canon-1 hash body (SPEC 4.4)",
+  "producer": "ward-sdk src/verify.ts verifyChain",
+  "source": {
+    "repo": "ward-sdk",
+    "remote": "github.com/quoxai/ward-sdk",
+    "commit": "1a54e28d54d9641ab960a0d9f2d6ede4ac8426fa",
+    "files": {
+      "src/verify.ts": "b6f3665d2e00049db0eba14fa942fa12ed853f56",
+      "src/crypto.ts": "33e58a4686166d5ed56537f80bc8faf45641e12e",
+      "src/sign.ts": "d7e276675c19f786baa635eb31995f156e6f6db8",
+      "src/types.ts": "bb5af1b2ceeb2e96a5721d6bac3aafcc7ae7158b"
+    }
+  },
+  "notes": "Every `expected` is the JSON of what the pinned ward-sdk verifyChain returned for `input` (run as ward-sdk conformance runs it: verifyChain(chain_id, entries, {tips, publicKey, expectedKeyId, requireSignatures})). For the ward-sdk fixtures it is also asserted equal to the status and reason in ward-sdk conformance/fixtures/manifest.json, and for spec_v0_2_single_chain to the published verification-result.json. Tip keys of the generated cases are TEST ONLY (keyset/test-keys.json).",
+  "input_shape": "{chain_id, entries, tips | null, public_key_pem | null (SPKI), public_key | null (the same key, raw base64url), expected_key_id | null, require_signatures}",
+  "vectors": [
+    {
+      "name": "sdk_valid_chain",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/valid-chain.json",
+        "blob": "6f4695a108e054927bf11c4afc766b198c613916"
+      },
+      "description": "ward-sdk conformance fixture valid-chain.json (manifest: INTACT)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/quox/env/staging",
+        "ward_version": "0.1",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "sdk_valid_chain_with_tip",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/valid-chain-with-tip.json",
+        "blob": "5d5a0f1a3fb43f63c23384206174361b0ac91a13"
+      },
+      "description": "ward-sdk conformance fixture valid-chain-with-tip.json (manifest: INTACT)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-stg-002",
+            "chain_id": "ward:org/quox/env/staging",
+            "tip_seq": 3,
+            "tip_chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "entry_count": 3,
+            "created_at": "2026-03-05T15:01:00.000Z",
+            "sig": "IzveIggFx7E9EbVnh/lZXQYGQ13UR6wukyZFdGALHR+AjO4IXLxigN2CT7szQzSm4hgQgZLIQ5PVWQttfpkDAQ==",
+            "key_id": "406de12dd8a7c8da",
+            "notes": "End-of-batch tip for staging, March 5 2026"
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQG3hLdinyNr8BgUQVAHgXpaPPzzgyAZ/Puq3o0ExA0M=\n-----END PUBLIC KEY-----\n",
+        "public_key": "QG3hLdinyNr8BgUQVAHgXpaPPzzgyAZ_Puq3o0ExA0M",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/quox/env/staging",
+        "ward_version": "0.1",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 1,
+        "warnings": []
+      }
+    },
+    {
+      "name": "sdk_tampered_modified_entry",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-modified-entry.json",
+        "blob": "2c950a459c772c95d859374f2e421982cbcf957d"
+      },
+      "description": "ward-sdk conformance fixture tampered-modified-entry.json (manifest: BROKEN CHAIN_HASH_MISMATCH)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "CHAIN_HASH_MISMATCH",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-STG-E002",
+          "expected_chain_hash": "115791cb9cd1a8065951da9991e061749fa5bc20ee608cb28a50988e0b8b9cb0",
+          "found_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_broken_link",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-broken-link.json",
+        "blob": "30d57bf5c5f6569bdf48ee92bbafe502d96c8d80"
+      },
+      "description": "ward-sdk conformance fixture tampered-broken-link.json (manifest: BROKEN CHAIN_LINK_BROKEN)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "CHAIN_LINK_BROKEN",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "01WARD-STG-E003",
+          "expected_prev": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+          "found_prev": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_genesis",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-genesis.json",
+        "blob": "2028abf105fc2c930229617254dfa22ae2619fff"
+      },
+      "description": "ward-sdk conformance fixture tampered-genesis.json (manifest: BROKEN GENESIS_MISMATCH)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "GENESIS_MISMATCH",
+        "details": {
+          "expected": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+          "found": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_seq",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-seq.json",
+        "blob": "27854b0d13384cf321d9c2168690eb79d5c61cb5"
+      },
+      "description": "ward-sdk conformance fixture tampered-seq.json (manifest: BROKEN SEQ_INVALID)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "SEQ_INVALID",
+        "details": {
+          "expected_seq": 2,
+          "found_seq": 3,
+          "ward_entry_id": "01WARD-STG-E003"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_duplicate_source",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-duplicate-source.json",
+        "blob": "130ffbea75910dc5c93f0def8cec9a2199d652de"
+      },
+      "description": "ward-sdk conformance fixture tampered-duplicate-source.json (manifest: BROKEN DUPLICATE_SOURCE)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-DUP-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-dup-1",
+            "payload_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "2eca7a2b8ab5b815c3b72bad8ae8e55abeead11d716188c790d4a34d62509255",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-DUP-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-dup-1",
+            "payload_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "prev_chain_hash": "2eca7a2b8ab5b815c3b72bad8ae8e55abeead11d716188c790d4a34d62509255",
+            "chain_hash": "4f12de75217e9590c07c397f03eb35823c1f9ef569f665be2accd95d26765fa7",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "DUPLICATE_SOURCE",
+        "details": {
+          "seq": 2,
+          "source_kind": "AEE",
+          "source_id": "aee-dup-1"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_forged_tip",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-forged-tip.json",
+        "blob": "55837cf2588a33cd4312ee69114ca71574a40eee"
+      },
+      "description": "ward-sdk conformance fixture tampered-forged-tip.json (manifest: BROKEN TIP_MISMATCH)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-forged-001",
+            "chain_id": "ward:org/quox/env/staging",
+            "tip_seq": 3,
+            "tip_chain_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "entry_count": 3,
+            "created_at": "2026-03-05T15:01:00.000Z"
+          }
+        ],
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "TIP_MISMATCH",
+        "details": {
+          "tip_id": "tip-forged-001",
+          "tip_seq": 3,
+          "expected": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+          "found": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "sdk_tampered_bad_signature",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/tampered-bad-signature.json",
+        "blob": "784cb8a31ba7787e1189cd32e6f2381a223c3534"
+      },
+      "description": "ward-sdk conformance fixture tampered-bad-signature.json (manifest: BROKEN TIP_SIGNATURE_INVALID)",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "aaaa1111bbbb2222cccc3333dddd4444eeee5555ffff6666aaaa7777bbbb8888",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "1111aaaa2222bbbb3333cccc4444dddd5555eeee6666ffff7777aaaa8888bbbb",
+            "prev_chain_hash": "00d7d44043e84cc8d87266ac55c6094c71807ff851beec0be833fb14b9cce0c8",
+            "chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "issuer_id": "ward-issuer-stg-01"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "ffff9999eeee8888dddd7777cccc6666bbbb5555aaaa444499993333888822ff",
+            "prev_chain_hash": "ba97b4bd13ceebfa3a7bcecad1de12cada8e9ec33a42eca9fe3487d9659ba0d8",
+            "chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "issuer_id": "ward-issuer-stg-01"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-badsig-001",
+            "chain_id": "ward:org/quox/env/staging",
+            "tip_seq": 3,
+            "tip_chain_hash": "2da8387c665e3acff8a39607fc6c9bd7aaa547c482f491b49ff50409ecf44a24",
+            "entry_count": 3,
+            "created_at": "2026-03-05T15:01:00.000Z",
+            "sig": "IzveIggFx7E9EbVnh/lZXQYGQ13UR6wukyZFdGALHR+AjO4IXLxigN2CT7szQzSm4hgQgZLIQ5PVWQttfpkDAAAA",
+            "key_id": "406de12dd8a7c8da"
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQG3hLdinyNr8BgUQVAHgXpaPPzzgyAZ/Puq3o0ExA0M=\n-----END PUBLIC KEY-----\n",
+        "public_key": "QG3hLdinyNr8BgUQVAHgXpaPPzzgyAZ_Puq3o0ExA0M",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/quox/env/staging",
+        "reason": "TIP_SIGNATURE_INVALID",
+        "details": {
+          "tip_id": "tip-badsig-001",
+          "tip_seq": 3,
+          "key_id": "406de12dd8a7c8da"
+        }
+      }
+    },
+    {
+      "name": "spec_v0_2_single_chain",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/spec-v0.2/single-chain/*.json",
+        "blob": "ff19c71383a32c301ff4d00f0d7518dda72ccd26"
+      },
+      "description": "WARD examples/single-chain: three v0.2 entries and a signed tip with an opaque key_id bound out of band; result must equal the published verification-result.json",
+      "input": {
+        "chain_id": "ward:org/quox/env/staging",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-STG-E001",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T15:00:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-env-001",
+            "payload_hash": "4aa965e8e65ed431398dd8cb3702c28260e86e7a00f47e6fa697bcaa6d68bf32",
+            "prev_chain_hash": "5dd2bc73d5b393ef1af8161902fda6e821bcd3fc075088d315bbf38c3e12ff2e",
+            "issuer_id": "ward-issuer-stg-01",
+            "chain_hash": "1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-STG-E002",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T15:00:01.000Z",
+            "source_kind": "AOCL",
+            "source_id": "aocl-dec-002",
+            "payload_hash": "47db4d957b52b6b7d530121bc8c07d0926e73b014a4fa3520d9bcab1dbc241ce",
+            "prev_chain_hash": "1e3921187a1dc804428f55e323bb11bc16a213ee728e3cea8c07b0095e19062e",
+            "issuer_id": "ward-issuer-stg-01",
+            "chain_hash": "1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-STG-E003",
+            "chain_id": "ward:org/quox/env/staging",
+            "seq": 3,
+            "witnessed_at": "2026-03-05T15:00:05.000Z",
+            "source_kind": "VOLT",
+            "source_id": "volt-bundle-003",
+            "payload_hash": "b56a5880cc8942ace3836f6108e991dd13da2af7d587db77cd6fbc68132a16c0",
+            "prev_chain_hash": "1df493cf03fbca621ccf5a335ed45c159e0b435e13d234b4ffb1ed9e3e391713",
+            "issuer_id": "ward-issuer-stg-01",
+            "chain_hash": "88893edd241f630801a44bb4b839f85200a1e47ac38b5d6ec895c85e3a937791"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-stg-002",
+            "chain_id": "ward:org/quox/env/staging",
+            "tip_seq": 3,
+            "tip_chain_hash": "88893edd241f630801a44bb4b839f85200a1e47ac38b5d6ec895c85e3a937791",
+            "entry_count": 3,
+            "created_at": "2026-03-05T15:01:00.000Z",
+            "sig": "lHFDS97QRZSwAcmtxDyJxSNDutvZLJmcQIPyX4UeKYSPK+IsVie5xWQkTOrfs0ioVmQHcUPTJpZOmtM0XIOCDA==",
+            "key_id": "ed25519:sha256:765fe10404e81eb5",
+            "sink_ref": "https://gitea.example.com/ward-tips/tags/stg-tip-002",
+            "notes": "End-of-batch tip for staging, March 5 2026"
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEApDN4/yZmzhkKfzDCHS5uc6seNgrcnei2+cJ3liDPwrc=\n-----END PUBLIC KEY-----\n",
+        "public_key": "pDN4_yZmzhkKfzDCHS5uc6seNgrcnei2-cJ3liDPwrc",
+        "expected_key_id": "ed25519:sha256:765fe10404e81eb5",
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/quox/env/staging",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "88893edd241f630801a44bb4b839f85200a1e47ac38b5d6ec895c85e3a937791",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 1,
+        "warnings": []
+      }
+    },
+    {
+      "name": "spec_v0_2_meta_chain",
+      "source": {
+        "repo": "ward-sdk",
+        "path": "conformance/fixtures/spec-v0.2/meta-chain/*.json",
+        "blob": "0436f82fc63a090b801641dcdbcbb5e354afc576"
+      },
+      "description": "WARD examples/meta-chain: two v0.2 entries whose source_id uses the reserved \"::\" (allowed in source_id, not chain_id)",
+      "input": {
+        "chain_id": "ward:meta/quox-global",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-META-E001",
+            "chain_id": "ward:meta/quox-global",
+            "seq": 1,
+            "witnessed_at": "2026-03-05T16:00:05.000Z",
+            "source_kind": "WARD",
+            "source_id": "ward:org/quox/env/production::1",
+            "payload_hash": "dcd9838d47580cc5d9f6af2b92f994245a52370d05820a7f4ce689e85ce89a8d",
+            "prev_chain_hash": "81b83fccff97ccbe2897a3d9e09f0fe99e8c2146e3837fd00105c99ab04db378",
+            "issuer_id": "ward-issuer-meta-01",
+            "chain_hash": "7e9b77784ba8be4e92089550802d59d5e667613f1d790071f7f053c01cbed063"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-META-E002",
+            "chain_id": "ward:meta/quox-global",
+            "seq": 2,
+            "witnessed_at": "2026-03-05T16:00:06.000Z",
+            "source_kind": "WARD",
+            "source_id": "ward:org/quox/env/staging::3",
+            "payload_hash": "9386917a7d669e4a54db27926a5d9768c8a14658b62660a8bf5ab0a817dc0161",
+            "prev_chain_hash": "7e9b77784ba8be4e92089550802d59d5e667613f1d790071f7f053c01cbed063",
+            "issuer_id": "ward-issuer-meta-01",
+            "chain_hash": "00790dccb042f8d42762c0f8a495389a314e3ce27c0180deeffee67f2bb194bb"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:meta/quox-global",
+        "ward_version": "0.2",
+        "entry_count": 2,
+        "head_seq": 2,
+        "head_chain_hash": "00790dccb042f8d42762c0f8a495389a314e3ce27c0180deeffee67f2bb194bb",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "v0_2_chain_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "three v0.2 entries",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "mixed_v0_1_then_v0_2_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "writer upgraded mid-chain (SPEC 16.1): each entry verifies under its own ward_version",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "909d566f3d6c700b2f78cbb23b0fe94258f133ecaf434d50598865d7631d817c"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "909d566f3d6c700b2f78cbb23b0fe94258f133ecaf434d50598865d7631d817c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "7164c3339f117615995730e78631e348f23bcd468f8bf2c9c25f7d790a73f2b4"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E004",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 4,
+            "witnessed_at": "2026-11-21T09:00:04.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-4",
+            "payload_hash": "85261d40c625814f4e9eae3aac7948691fbcd76d4e19d85a71e30a665add4d3b",
+            "prev_chain_hash": "7164c3339f117615995730e78631e348f23bcd468f8bf2c9c25f7d790a73f2b4",
+            "issuer_id": "quox-collector",
+            "chain_hash": "38d35f35e708ec9d3ef45df7b96f5760ca91679724bb138b8e1825ee4d841741"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 4,
+        "head_seq": 4,
+        "head_chain_hash": "38d35f35e708ec9d3ef45df7b96f5760ca91679724bb138b8e1825ee4d841741",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "version_downgrade",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "a v0.1 entry after a v0.2 entry",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "6a312acf53f1b2bca776291e85852872205d0d89b8a292182960d98dd85dc45d"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "6a312acf53f1b2bca776291e85852872205d0d89b8a292182960d98dd85dc45d",
+            "issuer_id": "quox-collector",
+            "chain_hash": "8e351eee0e372f5a22c6d20a6d54b9777a998dbf240df19b93075013ed5a78a1"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "VERSION_DOWNGRADE",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "01WARD-P9-E003",
+          "message": "entry declares ward_version \"0.1\" after a \"0.2\" entry earlier in the chain"
+        }
+      }
+    },
+    {
+      "name": "unknown_ward_version",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "ward_version 0.3 has no hash scheme",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.3",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "CHAIN_HASH_MISMATCH",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "message": "unrecognized ward_version: 0.3",
+          "ward_version": "0.3"
+        }
+      }
+    },
+    {
+      "name": "v0_2_issuer_id_tampered",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "issuer_id is in the v0.2 hash body",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector-2",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "CHAIN_HASH_MISMATCH",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "expected_chain_hash": "b8a7062b550a1e91e73a14360a0328ce0654a946526a8009fc293eb02b3ece24",
+          "found_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+        }
+      }
+    },
+    {
+      "name": "v0_1_issuer_id_not_committed",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "issuer_id is NOT in the v0.1 pipe preimage (SPEC Appendix A), so changing it goes unnoticed",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c",
+            "issuer_id": "someone-else",
+            "chain_hash": "909d566f3d6c700b2f78cbb23b0fe94258f133ecaf434d50598865d7631d817c"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 2,
+        "head_seq": 2,
+        "head_chain_hash": "909d566f3d6c700b2f78cbb23b0fe94258f133ecaf434d50598865d7631d817c",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "schema_seq_string",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "seq as a JSON string",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": "1",
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": "1",
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "seq",
+          "rule": "seq-range",
+          "message": "seq must be an integer in [1, 2^53 - 1], got 1"
+        }
+      }
+    },
+    {
+      "name": "schema_seq_fraction",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "seq not an integer",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1.5,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1.5,
+          "ward_entry_id": "01WARD-P9-E002",
+          "field": "seq",
+          "rule": "seq-range",
+          "message": "seq must be an integer in [1, 2^53 - 1], got 1.5"
+        }
+      }
+    },
+    {
+      "name": "schema_seq_over_range",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "seq above 2^53 - 1",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 9007199254740992,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 9007199254740992,
+          "ward_entry_id": "01WARD-P9-E002",
+          "field": "seq",
+          "rule": "seq-range",
+          "message": "seq must be an integer in [1, 2^53 - 1], got 9007199254740992"
+        }
+      }
+    },
+    {
+      "name": "schema_missing_issuer_id",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "a required hash-body field absent",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "issuer_id",
+          "rule": "required-field",
+          "message": "issuer_id is missing or not a non-empty string"
+        }
+      }
+    },
+    {
+      "name": "schema_null_issuer_id",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "a hash-body member null",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": null,
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "issuer_id",
+          "rule": "no-null-hash-body-member",
+          "message": "issuer_id is null"
+        }
+      }
+    },
+    {
+      "name": "schema_empty_source_id",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "an empty hash-body string",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "source_id",
+          "rule": "required-field",
+          "message": "source_id is missing or not a non-empty string"
+        }
+      }
+    },
+    {
+      "name": "schema_uppercase_hex",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "payload_hash must be lowercase hex",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2E6709AF8DBFE7CD5ABB2F716924848E527B4486C30C4509B0E4AA8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "payload_hash",
+          "rule": "hex64",
+          "message": "payload_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "schema_missing_chain_hash",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "chain_hash absent",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "chain_hash",
+          "rule": "hex64",
+          "message": "chain_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "schema_unknown_source_kind",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "source_kind outside the SPEC 9 enum",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "SYSLOG",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: SYSLOG"
+        }
+      }
+    },
+    {
+      "name": "schema_v0_2_nfd_source_id",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.2 hash-body string not in NFC (e + U+0301); chain_hash kept from the NFC original because chainHashV2 refuses NFD",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "café",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "source_id",
+          "rule": "nfc-well-formed",
+          "message": "source_id is not well-formed Unicode in NFC (WARD-CANON-1 rule 3)"
+        }
+      }
+    },
+    {
+      "name": "v0_2_latin1_nfc_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "precomposed Latin-1 in a v0.2 source_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "café-Å",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "b5be542ae0730c069dfb5b4a268d441f1198cd9012378595ce247bf8755b9d9a"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 2,
+        "head_seq": 2,
+        "head_chain_hash": "b5be542ae0730c069dfb5b4a268d441f1198cd9012378595ce247bf8755b9d9a",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "v0_2_cyrillic_nfc_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "NFC Cyrillic in a v0.2 source_id: a verifier without Unicode tables cannot decide NFC here",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "привет",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "dd9b0f96ceb6fa82803784749c9a3d0166e136c29a51ac59892001e182dd8849"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 1,
+        "head_seq": 1,
+        "head_chain_hash": "dd9b0f96ceb6fa82803784749c9a3d0166e136c29a51ac59892001e182dd8849",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "schema_chain_id_double_colon",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "chain_id containing the reserved \"::\" (SPEC 5.2)",
+      "input": {
+        "chain_id": "ward:org/acme::x",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme::x",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "2ea483941397fb3d2668d18614b9e635a4a93bd1a7adda099745d4a445f24dff",
+            "issuer_id": "quox-collector",
+            "chain_hash": "3b86645218e92c35fd46716a35f5fbf5f26d4829241b6ffe795b2ced74531d8b"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme::x",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "chain_id",
+          "rule": "reserved-delimiter",
+          "message": "chain_id MUST NOT contain \"::\" (SPEC §5.2)"
+        }
+      }
+    },
+    {
+      "name": "v0_1_nfd_source_id_intact_warning",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.1 entry 2 with a non-NFC source_id (e + U+0301): INTACT with the Appendix A warning",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "café",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "388c02193c5b215777873bfee6aafc9444c31d39ad93b713825c799ef0ee132d"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 2,
+        "head_seq": 2,
+        "head_chain_hash": "388c02193c5b215777873bfee6aafc9444c31d39ad93b713825c799ef0ee132d",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 2 is ward_version 0.1 and its source_id is not well-formed Unicode in NFC; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "v0_1_nfd_source_id_as_v0_2_schema_invalid",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same entries declared v0.2 (stored chain_hash kept): Step 0 rejects the non-NFC source_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "café",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "c0de079f5b14f8ecb5ead1166142baa68c0b0be9499d78de060d77e7b8c6b14c",
+            "issuer_id": "quox-collector",
+            "chain_hash": "388c02193c5b215777873bfee6aafc9444c31d39ad93b713825c799ef0ee132d"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "field": "source_id",
+          "rule": "nfc-well-formed",
+          "message": "source_id is not well-formed Unicode in NFC (WARD-CANON-1 rule 3)"
+        }
+      }
+    },
+    {
+      "name": "v0_1_nfd_two_fields_intact_warnings",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.1 entry with two non-NFC fields: one warning per field, in hash-body field order",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "Zoë",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "Ångström",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "5c68dc0f63405bc236b8d149d9ccb0f4c8df8b0e99825bf63f5d75e13db28913"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 1,
+        "head_seq": 1,
+        "head_chain_hash": "5c68dc0f63405bc236b8d149d9ccb0f4c8df8b0e99825bf63f5d75e13db28913",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 1 is ward_version 0.1 and its ward_entry_id is not well-formed Unicode in NFC; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID (SPEC Appendix A)",
+          "entry seq 1 is ward_version 0.1 and its source_id is not well-formed Unicode in NFC; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "v0_1_lone_surrogate_intact_warning",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.1 entry whose ward_entry_id holds an unpaired surrogate: INTACT with the Appendix A warning (the v0.1 hash encodes it as U+FFFD)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-\ud800",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "092e95dc2a43d4bc8a55b19dc19153fbdde123e5717e76e5eb37c74c3e4ca54f"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 1,
+        "head_seq": 1,
+        "head_chain_hash": "092e95dc2a43d4bc8a55b19dc19153fbdde123e5717e76e5eb37c74c3e4ca54f",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 1 is ward_version 0.1 and its ward_entry_id is not well-formed Unicode in NFC; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "v0_1_chain_id_double_colon_intact_warning",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.1 chain whose chain_id contains \"::\": INTACT with one Appendix A warning per entry",
+      "input": {
+        "chain_id": "ward:org/acme::legacy",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme::legacy",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "17c318cdb1c8d0d19fdbc442a3deec123aaa20d6754d39223339b98e51545d43",
+            "issuer_id": "quox-collector",
+            "chain_hash": "4f6f078a64914951b5c30fc62021e9eb3ba04c92b31d6bb33a7c9465e8c01f3d"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme::legacy",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "4f6f078a64914951b5c30fc62021e9eb3ba04c92b31d6bb33a7c9465e8c01f3d",
+            "issuer_id": "quox-collector",
+            "chain_hash": "01a511db5fcf3641a1749f89360f6ec2e90da446f420587007e9ab3ddbc1f7c8"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme::legacy",
+        "ward_version": "0.1",
+        "entry_count": 2,
+        "head_seq": 2,
+        "head_chain_hash": "01a511db5fcf3641a1749f89360f6ec2e90da446f420587007e9ab3ddbc1f7c8",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 1 is ward_version 0.1 and its chain_id contains the reserved \"::\"; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID, and meta-chain references to this chain are ambiguous to parse (SPEC Appendix A)",
+          "entry seq 2 is ward_version 0.1 and its chain_id contains the reserved \"::\"; accepted under the legacy hash scheme, where a v0.2 entry is SCHEMA_INVALID, and meta-chain references to this chain are ambiguous to parse (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "v0_1_chain_id_double_colon_as_v0_2_schema_invalid",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same entries declared v0.2 (stored chain_hash kept): Step 0 rejects the \"::\" chain_id",
+      "input": {
+        "chain_id": "ward:org/acme::legacy",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme::legacy",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "17c318cdb1c8d0d19fdbc442a3deec123aaa20d6754d39223339b98e51545d43",
+            "issuer_id": "quox-collector",
+            "chain_hash": "4f6f078a64914951b5c30fc62021e9eb3ba04c92b31d6bb33a7c9465e8c01f3d"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme::legacy",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "4f6f078a64914951b5c30fc62021e9eb3ba04c92b31d6bb33a7c9465e8c01f3d",
+            "issuer_id": "quox-collector",
+            "chain_hash": "01a511db5fcf3641a1749f89360f6ec2e90da446f420587007e9ab3ddbc1f7c8"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme::legacy",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 1,
+          "ward_entry_id": "01WARD-P9-E001",
+          "field": "chain_id",
+          "rule": "reserved-delimiter",
+          "message": "chain_id MUST NOT contain \"::\" (SPEC §5.2)"
+        }
+      }
+    },
+    {
+      "name": "v0_1_nfd_warning_then_schema_fault",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "v0.1 entry 1 non-NFC (a warning) and entry 2 with a source_kind outside the enum: the hard Step 0 failure wins",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "café",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "b3c8aad9b56ed7824c0f48fb347410b6762a46dff3dc96b73be0144005204e49"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "SYSLOG",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "b3c8aad9b56ed7824c0f48fb347410b6762a46dff3dc96b73be0144005204e49",
+            "issuer_id": "quox-collector",
+            "chain_hash": "b544c37db8f8b49f73dde53b7048387832441fcb9da36a9b41c735cd5df3943c"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: SYSLOG"
+        }
+      }
+    },
+    {
+      "name": "seq_gap",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "entry 2 removed",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SEQ_INVALID",
+        "details": {
+          "expected_seq": 2,
+          "found_seq": 3,
+          "ward_entry_id": "01WARD-P9-E003"
+        }
+      }
+    },
+    {
+      "name": "duplicate_source_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "same (chain_id, source_kind, source_id) twice, hashes recomputed",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "b2b3a6cd5decdf75a1472cd3399f10c1831a8674d6ff71ae6a57489272bc5da0"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "DUPLICATE_SOURCE",
+        "details": {
+          "seq": 2,
+          "source_kind": "AEE",
+          "source_id": "aee-p9-1"
+        }
+      }
+    },
+    {
+      "name": "broken_link_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "entry 2 links to a wrong (but self-consistently hashed) predecessor",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "issuer_id": "quox-collector",
+            "chain_hash": "ea0491da82ed1a41a12c8d4c05af5e227c5ed496d9e6f5cf116374c9144df06e"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "CHAIN_LINK_BROKEN",
+        "details": {
+          "seq": 2,
+          "ward_entry_id": "01WARD-P9-E002",
+          "expected_prev": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+          "found_prev": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335"
+        }
+      }
+    },
+    {
+      "name": "genesis_of_other_chain",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "seq 1 links to another chain's genesis",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "9df1a21613da417bd69ffa8fde9a7c9aeab9255a2f3d2ebc75715369344074dd",
+            "issuer_id": "quox-collector",
+            "chain_hash": "4fceb2e71b571c8df6e0dd5d6e1e604fd70e568740ed8c8c4e9e40d7ca3a4a73"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "GENESIS_MISMATCH",
+        "details": {
+          "expected": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+          "found": "9df1a21613da417bd69ffa8fde9a7c9aeab9255a2f3d2ebc75715369344074dd"
+        }
+      }
+    },
+    {
+      "name": "empty_chain",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "no entries: INTACT with head = genesis (ward-sdk behaviour)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 0,
+        "head_seq": 0,
+        "head_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_a_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "ward-pipe-v0.1 delimiter_injection source_id_payload_hash_shift tuple A as entry 3 under v0.1 (A and B share one v0.1 chain_hash)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "c5279f5c19e5d54e6ad7f0b54f9eaf49111b174c64861e917f63916d3af49e34",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "c5279f5c19e5d54e6ad7f0b54f9eaf49111b174c64861e917f63916d3af49e34",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 3 (9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d) is ward_version 0.1 and its ward_entry_id or source_id contains \"|\", exposing it to delimiter-injection collision under the legacy hash scheme (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_a_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same tuple A declared v0.2 (ward-canon-1 hash body; A and B differ)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "2c22c18aa12cf37e1b86f24305b7f286b6066444f9ec951def2fdc0bb16c1205",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "2c22c18aa12cf37e1b86f24305b7f286b6066444f9ec951def2fdc0bb16c1205",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_b_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "ward-pipe-v0.1 delimiter_injection source_id_payload_hash_shift tuple B as entry 3 under v0.1 (A and B share one v0.1 chain_hash)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "c5279f5c19e5d54e6ad7f0b54f9eaf49111b174c64861e917f63916d3af49e34",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "payload_hash",
+          "rule": "hex64",
+          "message": "payload_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_b_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same tuple B declared v0.2 (ward-canon-1 hash body; A and B differ)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "bf159662750d5f9bfff292083d6cbb6e72a895d1ec3341d23da3cf569013ff19",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "payload_hash",
+          "rule": "hex64",
+          "message": "payload_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_rewrite_a_to_b_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "stored row rewritten from tuple A to tuple B keeping A's v0.1 chain_hash",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector",
+            "chain_hash": "c5279f5c19e5d54e6ad7f0b54f9eaf49111b174c64861e917f63916d3af49e34"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "payload_hash",
+          "rule": "hex64",
+          "message": "payload_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_id_payload_hash_shift_rewrite_a_to_b_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same rewrite under v0.2, keeping A's v0.2 chain_hash",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "EXTERNAL",
+            "source_id": "evt-77",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b|78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector",
+            "chain_hash": "2c22c18aa12cf37e1b86f24305b7f286b6066444f9ec951def2fdc0bb16c1205"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "payload_hash",
+          "rule": "hex64",
+          "message": "payload_hash must be 64-char lowercase hex"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_a_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "ward-pipe-v0.1 delimiter_injection source_kind_source_id_shift tuple A as entry 3 under v0.1 (A and B share one v0.1 chain_hash)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "x|y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "87f1bb573b84b7bd18257b8ec8754936f7243498714ea6fa7ff23932e3525593",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.1",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "87f1bb573b84b7bd18257b8ec8754936f7243498714ea6fa7ff23932e3525593",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": [
+          "entry seq 3 (9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d) is ward_version 0.1 and its ward_entry_id or source_id contains \"|\", exposing it to delimiter-injection collision under the legacy hash scheme (SPEC Appendix A)"
+        ]
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_a_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same tuple A declared v0.2 (ward-canon-1 hash body; A and B differ)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE",
+            "source_id": "x|y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "06d5a48463a87cc51d0029affb9ab0a59511de22280072f11c6767797874d7b8",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "06d5a48463a87cc51d0029affb9ab0a59511de22280072f11c6767797874d7b8",
+        "genesis_verified": true,
+        "tips_verified": 0,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_b_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "ward-pipe-v0.1 delimiter_injection source_kind_source_id_shift tuple B as entry 3 under v0.1 (A and B share one v0.1 chain_hash)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE|x",
+            "source_id": "y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "87f1bb573b84b7bd18257b8ec8754936f7243498714ea6fa7ff23932e3525593",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: AEE|x"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_b_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same tuple B declared v0.2 (ward-canon-1 hash body; A and B differ)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE|x",
+            "source_id": "y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "chain_hash": "46ea354d345a21f1adb7d6b800ca7cc04e9bc3f554fa6c9ac3170f419ea3c101",
+            "issuer_id": "quox-collector"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: AEE|x"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_rewrite_a_to_b_v0_1",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "stored row rewritten from tuple A to tuple B keeping A's v0.1 chain_hash",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE|x",
+            "source_id": "y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector",
+            "chain_hash": "87f1bb573b84b7bd18257b8ec8754936f7243498714ea6fa7ff23932e3525593"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: AEE|x"
+        }
+      }
+    },
+    {
+      "name": "pipe_source_kind_source_id_shift_rewrite_a_to_b_v0_2",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "the same rewrite under v0.2, keeping A's v0.2 chain_hash",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "6f1c2a9e-3b4d-4e5f-8a7b-1c2d3e4f5a6b",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:00.123Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0A1B2C3D4E5F6G7H8J9K",
+            "payload_hash": "c5afe0c26213457722b62cc473e7b32d6dc63dabf94d4b112ea59f6543601893",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.1",
+            "ward_entry_id": "0d9e8f7a-6b5c-4d3e-9f2a-1b0c9d8e7f6a",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:05.456Z",
+            "source_kind": "AEE",
+            "source_id": "aee_01K7XX0B2C3D4E5F6G7H8J9K0M",
+            "payload_hash": "f5a05c0f2f9dce7e30d0cf3e0e0aaafab3cc22ea973082fa803b05fbfc6b8569",
+            "prev_chain_hash": "18b25507da10221103f3d4d6d0816eeff7d28436ef2c34da3f0d36b7d133a9bb",
+            "chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:01:00.000Z",
+            "source_kind": "AEE|x",
+            "source_id": "y",
+            "payload_hash": "78a8bd54c79a2db41ec6693828e68d9188000617039d4c9218163c67f3c0a95b",
+            "prev_chain_hash": "3aa4368723b9a6df0f9708c2bb3e8f8ff0c76eb743df62f443cc9fdb26243139",
+            "issuer_id": "quox-collector",
+            "chain_hash": "06d5a48463a87cc51d0029affb9ab0a59511de22280072f11c6767797874d7b8"
+          }
+        ],
+        "tips": null,
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SCHEMA_INVALID",
+        "details": {
+          "seq": 3,
+          "ward_entry_id": "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+          "field": "source_kind",
+          "rule": "enum",
+          "message": "unrecognized source_kind: AEE|x"
+        }
+      }
+    },
+    {
+      "name": "tip_signed_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "tips at seq 2 and 3 signed by the test key; key_id derived from the key",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-2",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 2,
+            "tip_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "entry_count": 2,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "3VdBNl3PEX88UyhAYKC/taCUNwaPWVA/aPb1EcJGCkCPjYX0tNxEP7Y8MpNAbseOmlLdmJlEmgtGRvOim21JAg=="
+          },
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "YH8IPFYWE9HR69Y3a14tMjB4GGBK0CzkR3UPbUsQhNtMncM31R9LzUYoWN1YpoC7xsSjHvCwmefDhZ7XFF+AAQ=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 2,
+        "signatures_verified": 2,
+        "warnings": []
+      }
+    },
+    {
+      "name": "tip_unsigned_intact",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "an unsigned tip without key_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z"
+          }
+        ],
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "tip_key_id_without_sig",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "a tip declaring key_id but carrying no sig (possible downgrade warning)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64"
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 0,
+        "warnings": [
+          "tip tip-p9-3 declares key_id 53513dd352e4bd64 but carries no signature (possible downgrade)"
+        ]
+      }
+    },
+    {
+      "name": "tip_sig_without_key",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "a signed tip and no public key supplied (warning, nothing verified)",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "YH8IPFYWE9HR69Y3a14tMjB4GGBK0CzkR3UPbUsQhNtMncM31R9LzUYoWN1YpoC7xsSjHvCwmefDhZ7XFF+AAQ=="
+          }
+        ],
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 0,
+        "warnings": [
+          "tip tip-p9-3 has a signature but no public key was provided for verification"
+        ]
+      }
+    },
+    {
+      "name": "tip_signed_by_other_key",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "signed by a different key that declares its own key_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "329a8a5f82625b77",
+            "sig": "1FMgzMMy3IWMLWmvhwMgs5yFm4bFpjb9y1PX5K984HxvUFuzAXfro8dQRXKzrlzaSsHuWmwsYNMJ8dH3R2KqBg=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "KEY_ID_MISMATCH",
+        "details": {
+          "tip_id": "tip-p9-3",
+          "tip_seq": 3,
+          "expected_key_id": "53513dd352e4bd64",
+          "found_key_id": "329a8a5f82625b77"
+        }
+      }
+    },
+    {
+      "name": "tip_sig_other_key_claimed_id",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "signed by a different key but claiming the expected key_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "1FMgzMMy3IWMLWmvhwMgs5yFm4bFpjb9y1PX5K984HxvUFuzAXfro8dQRXKzrlzaSsHuWmwsYNMJ8dH3R2KqBg=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "TIP_SIGNATURE_INVALID",
+        "details": {
+          "tip_id": "tip-p9-3",
+          "tip_seq": 3,
+          "key_id": "53513dd352e4bd64"
+        }
+      }
+    },
+    {
+      "name": "tip_hash_mismatch",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "tip at seq 3 carrying seq 2's hash",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "YH8IPFYWE9HR69Y3a14tMjB4GGBK0CzkR3UPbUsQhNtMncM31R9LzUYoWN1YpoC7xsSjHvCwmefDhZ7XFF+AAQ=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "TIP_MISMATCH",
+        "details": {
+          "tip_id": "tip-p9-3",
+          "tip_seq": 3,
+          "expected": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+          "found": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+        }
+      }
+    },
+    {
+      "name": "tip_beyond_head",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "tip_seq 4 on a 3-entry chain",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 4,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z"
+          }
+        ],
+        "public_key_pem": null,
+        "public_key": null,
+        "expected_key_id": null,
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "PARTIAL",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "INCOMPLETE_CHAIN",
+        "details": {
+          "verified_through_seq": 3,
+          "tip_references_seq": 4
+        }
+      }
+    },
+    {
+      "name": "tip_require_signatures_unsigned",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "requireSignatures with an unsigned tip",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z"
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": true
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "SIGNATURE_REQUIRED",
+        "details": {
+          "tip_id": "tip-p9-3",
+          "tip_seq": 3
+        }
+      }
+    },
+    {
+      "name": "tip_require_signatures_ok",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "requireSignatures with a signed tip",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "YH8IPFYWE9HR69Y3a14tMjB4GGBK0CzkR3UPbUsQhNtMncM31R9LzUYoWN1YpoC7xsSjHvCwmefDhZ7XFF+AAQ=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": null,
+        "require_signatures": true
+      },
+      "expected": {
+        "status": "INTACT",
+        "chain_id": "ward:org/acme/env/production",
+        "ward_version": "0.2",
+        "entry_count": 3,
+        "head_seq": 3,
+        "head_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+        "genesis_verified": true,
+        "tips_verified": 1,
+        "signatures_verified": 1,
+        "warnings": []
+      }
+    },
+    {
+      "name": "tip_expected_key_id_mismatch",
+      "source": {
+        "repo": "ward",
+        "path": "vectors/trust/tools/build-chain-vectors.mjs"
+      },
+      "description": "expected_key_id bound out of band differs from the tip key_id",
+      "input": {
+        "chain_id": "ward:org/acme/env/production",
+        "entries": [
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E001",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 1,
+            "witnessed_at": "2026-11-21T09:00:01.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-1",
+            "payload_hash": "2e6709af8dbfe7cd5abb2f716924848e527b4486c30c4509b0e4aa8171987335",
+            "prev_chain_hash": "508e6f57afa9718a9ab41d4168f6fb76b98a3b5428b02a979339969aac651f4f",
+            "issuer_id": "quox-collector",
+            "chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E002",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 2,
+            "witnessed_at": "2026-11-21T09:00:02.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-2",
+            "payload_hash": "bddd3a6e5dab59fa05fa8fb0d789a3c2ad3c9982dcc4a368f3d5719f421ffda8",
+            "prev_chain_hash": "0314b17652fbf9e06656dc164358ba744376a4babc76e7c5894932d9f0813eac",
+            "issuer_id": "quox-collector",
+            "chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56"
+          },
+          {
+            "ward_version": "0.2",
+            "ward_entry_id": "01WARD-P9-E003",
+            "chain_id": "ward:org/acme/env/production",
+            "seq": 3,
+            "witnessed_at": "2026-11-21T09:00:03.000Z",
+            "source_kind": "AEE",
+            "source_id": "aee-p9-3",
+            "payload_hash": "c97811e4375fda6eb4b46693d20752e6d584a4ec8a7910a25c52f09988c2d4cb",
+            "prev_chain_hash": "e981f1476c4a076a514d57f4ba8f74d506d64a6fbc061a9d0761b07929e46b56",
+            "issuer_id": "quox-collector",
+            "chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b"
+          }
+        ],
+        "tips": [
+          {
+            "tip_id": "tip-p9-3",
+            "chain_id": "ward:org/acme/env/production",
+            "tip_seq": 3,
+            "tip_chain_hash": "16704a4c62f61dad23afca741cdbc902ce79bc7f828bb2b0d4e1475009bf633b",
+            "entry_count": 3,
+            "created_at": "2026-11-21T09:10:00.000Z",
+            "key_id": "53513dd352e4bd64",
+            "sig": "YH8IPFYWE9HR69Y3a14tMjB4GGBK0CzkR3UPbUsQhNtMncM31R9LzUYoWN1YpoC7xsSjHvCwmefDhZ7XFF+AAQ=="
+          }
+        ],
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAU1E901LkvWQzsxOLzptqcw/u0YdibTlec9hQWhPjJsI=\n-----END PUBLIC KEY-----\n",
+        "public_key": "U1E901LkvWQzsxOLzptqcw_u0YdibTlec9hQWhPjJsI",
+        "expected_key_id": "ed25519:sha256:0000000000000000",
+        "require_signatures": false
+      },
+      "expected": {
+        "status": "BROKEN",
+        "chain_id": "ward:org/acme/env/production",
+        "reason": "KEY_ID_MISMATCH",
+        "details": {
+          "tip_id": "tip-p9-3",
+          "tip_seq": 3,
+          "expected_key_id": "ed25519:sha256:0000000000000000",
+          "found_key_id": "53513dd352e4bd64"
+        }
+      }
+    }
+  ]
+}

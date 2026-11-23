@@ -1,8 +1,8 @@
 {
   "source": "github.com/quoxai/ward vectors/trust",
-  "commit": "9c78b623fb2b5f272eeea7dd482e9325f2d20e25",
+  "commit": "58a25cd0166c5fd65056493502ed22e0d44d5ea4",
   "files": {
-    "README.md": "b1128fef28f21d5baf297e35afdc03632069a0ce237032b7a8cd3d7149d4fb9a",
+    "README.md": "5699ca1e2420a6b0f29f2400062cf0f60653ee574d9d686b5408ef8998302224",
     "canon/jcs/depth.json": "2262f38ec45cbee730bda40b41ceec9261686da24e936b92da49fa76723b6773",
     "canon/jcs/escapes.json": "5a6096501f81a7790ac6dd1ef23e6290f4230214c612b63a08bad0fdc0100e34",
     "canon/jcs/numbers.json": "867ded9dea8c0e549b8a8347044b4c9a0fc1b85e7a85c72adbeb066a1e004d1d",
@@ -13,6 +13,8 @@
     "canon/legacy/volt-canonical-src.json": "c8a4dffe7bbf1e94dd81be30c75862c24bec27431fba7f8b6cb556703f12220b",
     "canon/legacy/volt-sdk-canonical.json": "00c395a17c038b59ae8fd8ad1a85fdf4af7373711d6c735956b00d72f478d3d2",
     "canon/legacy/ward-pipe-v0.1.json": "16b54dc1f2072cae6ea97e56a8563b1ea4671c0b62c0afb88737bd82b1b6d127",
+    "canon/ward-canon-1/cases.json": "bed59939191636e600626441e0eb5513e0fd6a412416fa2615f590660ea8fa84",
+    "chain/cases.json": "08bda2c3b6fe74829aa4eb561c0c6cceb9b5c5063544a70b7617005ef72a7781",
     "envelope/cases.json": "8bf143697ded8f6b6b42cfbce511dfe2e102c10e3a669743ef67a150ae6db78e",
     "keyset/cases.json": "829dab15db40dbfdcf0922d49aad5afa293112a3acf9223ae4bd5d7dab743604",
     "keyset/keyset-valid.json": "e0cdae9476207e7ca9a5386d9da4831fc7eb444fb025d33cc691312cd8593ec4",

@@ -125,12 +125,62 @@ def test_legacy_ward_pipe_v0_1_dispatch_refuses():
         canonicalize_for_profile("ward-pipe-v0.1", {})
 
 
-@pytest.mark.skip(
-    reason="ward-pipe-v0.1 chain hash (and ward-canon-1 chainHashV2) are not implemented in "
-    "quoxproof; quoxproof receipts never used WARD chain hashes. Vectors stay in the fixture copy."
-)
+def _pipe_fields(t, version, issuer):
+    """A ward-pipe-v0.1 input tuple as WARD hash-body fields."""
+    return {
+        "ward_version": version,
+        "ward_entry_id": t["wardEntryId"],
+        "chain_id": t["chainId"],
+        "seq": t["seq"],
+        "witnessed_at": t["timestamp"],
+        "source_kind": t["sourceKind"],
+        "source_id": t["sourceId"],
+        "payload_hash": t["payloadHash"],
+        "prev_chain_hash": t["prevChainHash"],
+        "issuer_id": issuer,
+    }
+
+
+def test_legacy_ward_pipe_v0_1_genesis_recomputed():
+    from quoxproof.chain import ward_genesis_hash
+
+    for g in load("canon/legacy/ward-pipe-v0.1.json")["genesis"]:
+        assert ward_genesis_hash(g["chain_id"]) == g["genesis_hash"], g["chain_id"]
+
+
+def test_legacy_ward_pipe_v0_1_payloads_agree_under_ward_canon_1():
+    # The captured payloads hold only ASCII strings, nulls and objects, where
+    # crypto.js canonicalize and ward-canon-1 agree byte for byte.
+    from quoxproof.wardcanon import ward_canonicalize
+
+    for p in load("canon/legacy/ward-pipe-v0.1.json")["payloads"]:
+        assert ward_canonicalize(p["input"]) == p["canonical"], p["name"]
+
+
 def test_legacy_ward_pipe_v0_1_chain_hash():
-    pass
+    from quoxproof.chain import ward_chain_hash_v0_1
+
+    f = load("canon/legacy/ward-pipe-v0.1.json")
+    entries = f["chain"]["entries"] + f["entries"]
+    assert entries
+    for e in entries:
+        assert ward_chain_hash_v0_1(_pipe_fields(e["input"], "0.1", "")) == e["chain_hash"], e["name"]
+
+
+def test_legacy_ward_pipe_v0_1_delimiter_injection_collides_and_v0_2_differs():
+    from quoxproof.chain import ward_chain_hash_v0_1, ward_chain_hash_v0_2
+
+    pairs = load("canon/legacy/ward-pipe-v0.1.json")["delimiter_injection"]
+    assert len(pairs) == 2
+    for d in pairs:
+        v01, v02 = d["v0_1"], d["v0_2_ward_canon_1"]
+        issuer = v02["extra_fields"]["issuer_id"]
+        ha = ward_chain_hash_v0_1(_pipe_fields(d["tuple_a"], "0.1", ""))
+        hb = ward_chain_hash_v0_1(_pipe_fields(d["tuple_b"], "0.1", ""))
+        assert (ha, hb) == (v01["chain_hash_a"], v01["chain_hash_b"]) and ha == hb, d["name"]
+        a2 = ward_chain_hash_v0_2(_pipe_fields(d["tuple_a"], "0.2", issuer))
+        b2 = ward_chain_hash_v0_2(_pipe_fields(d["tuple_b"], "0.2", issuer))
+        assert (a2, b2) == (v02["chain_hash_a"], v02["chain_hash_b"]) and a2 != b2, d["name"]
 
 
 @pytest.mark.parametrize(
@@ -163,6 +213,91 @@ def test_ward_canon_1_dispatches_to_existing_canonicaliser():
 
     v = {"b": 1, "a": [2, "x"]}
     assert canonicalize_for_profile("ward-canon-1", v) == canonicalize(v) == '{"a":[2,"x"],"b":1}'
+
+
+# --- ward-canon-1 (WARD SPEC 3.2) --------------------------------------------
+WARD_CANON_FILE = load("canon/ward-canon-1/cases.json")
+WARD_CANON_VECTORS = [pytest.param(v, id=f"{v['group']}/{v['name']}") for v in WARD_CANON_FILE["vectors"]]
+
+
+def run_ward_canon(vec):
+    from quoxproof.wardcanon import WardCanonError, ward_canonicalize, ward_parse
+
+    try:
+        value = ward_parse(vec["input_json_text"]) if "input_json_text" in vec else untag(vec["input"])
+        out = ward_canonicalize(value)
+        b = out.encode("utf-8")
+        return {"output": out, "utf8_hex": b.hex(), "sha256": hashlib.sha256(b).hexdigest()}
+    except WardCanonError as e:
+        return {"reject": e.code}
+
+
+def test_ward_canon_1_file_header():
+    assert WARD_CANON_FILE["profile"] == "ward-canon-1"
+    assert WARD_CANON_FILE["nfc_tables"]["nfc_safe_range"] == [0, 255]
+
+
+def test_ward_canon_1_nfc_tables_agree_with_unicodedata():
+    # Python decides NFC fully (unicodedata); the generator's tables, derived from
+    # String.prototype.normalize, must agree with it on every pair they name.
+    import unicodedata
+
+    pairs = WARD_CANON_FILE["nfc_tables"]["latin1_nfd_pairs"]
+    assert len(pairs) == 53
+    for base, mark, composed in pairs:
+        assert unicodedata.normalize("NFC", chr(base) + chr(mark)) == chr(composed)
+        assert unicodedata.normalize("NFD", chr(composed)) == chr(base) + chr(mark)
+    latin1 = "".join(chr(c) for c in range(0x100))
+    assert unicodedata.normalize("NFC", latin1) == latin1
+
+
+@pytest.mark.parametrize("vec", WARD_CANON_VECTORS)
+def test_ward_canon_1_case(vec):
+    # Every vector is decided here, including the outside_latin1 ones the Go
+    # verifier refuses as NFC_UNVERIFIABLE: no skip, no permitted difference.
+    assert run_ward_canon(vec) == vec["expect"]
+
+
+# --- WARD chains (per-entry profile dispatch on ward_version) -----------------
+CHAIN_FILE = load("chain/cases.json")
+CHAIN_CASES = [pytest.param(v, id=v["name"]) for v in CHAIN_FILE["vectors"]]
+
+
+def _without_message(r):
+    r = dict(r)
+    if isinstance(r.get("details"), dict):
+        r["details"] = {k: v for k, v in r["details"].items() if k != "message"}
+    return json.dumps(r, sort_keys=True)
+
+
+def run_chain_case(v):
+    import base64
+
+    from cryptography.hazmat.primitives import serialization
+
+    from quoxproof.chain import verify_ward_chain
+
+    inp = v["input"]
+    pub = None
+    if inp["public_key_pem"] is not None:
+        k = serialization.load_pem_public_key(inp["public_key_pem"].encode("ascii"))
+        pub = k.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        assert base64.urlsafe_b64encode(pub).rstrip(b"=").decode() == inp["public_key"]
+    return verify_ward_chain(
+        inp["chain_id"],
+        inp["entries"],
+        tips=inp["tips"],
+        public_key=pub,
+        expected_key_id=inp["expected_key_id"],
+        require_signatures=inp["require_signatures"],
+    )
+
+
+@pytest.mark.parametrize("vec", CHAIN_CASES)
+def test_chain_case(vec):
+    # Status, reason, every details member except the free-text message, and
+    # (for INTACT) head, counts and warnings, exactly as the reference returned.
+    assert _without_message(run_chain_case(vec)) == _without_message(vec["expected"])
 
 
 # --- keys and key set ---------------------------------------------------------
@@ -328,6 +463,8 @@ HANDLED = [
     r"^canon/legacy/(quox-sortkeys-v1|volt-canonical-src|volt-sdk-canonical)\.json$",
     r"^keyset/(test-keys|keyset-valid|cases)\.json$",
     r"^envelope/cases\.json$",
+    r"^canon/ward-canon-1/cases\.json$",
+    r"^chain/cases\.json$",
     r"^README\.md$",
 ]
 
@@ -350,3 +487,6 @@ def test_vector_counts_match_the_addendum():
     assert len(JCS_VECTORS) == 81
     assert len(KEYSET_CASES) == 63
     assert len(ENVELOPE_CASES) == 21
+    # TRUST-LAYER P9 (README "P9 vectors"): ward-canon-1 101, chain 65.
+    assert len(WARD_CANON_VECTORS) == 101
+    assert len(CHAIN_CASES) == 65

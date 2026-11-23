@@ -10,7 +10,8 @@ sibling path at test time. It mirrors ward-sdk's conformance/sync-trust-vectors.
     python scripts/sync_trust_vectors.py [--ward <dir>] --check   # exit 1 if the copy differs
 
 --ward defaults to ../ward beside this repo. Only vector data is copied
-(*.json under canon/, keyset/, envelope/ and README.md); the generators in
+(*.json under canon/ (jcs, legacy, ward-canon-1), keyset/,
+envelope/, chain/ and README.md); the generators in
 tools/ stay in the spec repo. MANIFEST.json records the source commit and a
 sha256 per file; tests/test_trust_vectors.py re-hashes the copy against it on
 every run, and --check compares the copy with the spec repo.
@@ -29,7 +30,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEST = os.path.join(ROOT, "tests", "fixtures", "trust")
-_WANTED = re.compile(r"^(canon|keyset|envelope)/")
+_WANTED = re.compile(r"^(canon|keyset|envelope|chain)/")
 
 
 def _walk(base: str, rel: str = ""):
