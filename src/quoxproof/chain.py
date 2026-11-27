@@ -441,23 +441,26 @@ def _verify_ward_chain(
                 )
             )
 
-    # Step 1: genesis.
+    # Step 1: genesis. A first entry with seq > 1 (Step 0 proved seq is an
+    # integer >= 1) is an exported window: walked from its own start, which is
+    # unanchored, so the best it reaches is PARTIAL WINDOWED; a decided failure
+    # inside it is still BROKEN.
     first = entries[0]
-    if _get(first, "seq") != 1:
-        return broken("SEQ_INVALID", _details(("message", "first entry seq is not 1"), ("found_seq", _get(first, "seq"))))
-    if _str_or_empty(first, "prev_chain_hash") != genesis:
+    first_seq = _get(first, "seq")
+    windowed = first_seq > 1
+    if not windowed and _str_or_empty(first, "prev_chain_hash") != genesis:
         return broken("GENESIS_MISMATCH", _details(("expected", genesis), ("found", _get(first, "prev_chain_hash"))))
 
     # Steps 2 to 4.
     seen = set()
-    prev = genesis
+    prev = _str_or_empty(first, "prev_chain_hash") if windowed else genesis
     warnings = list(legacy_warnings)
     saw_current = False
     for i, e in enumerate(entries):
         seq = _get(e, "seq")
         eid = _get(e, "ward_entry_id")
-        if seq != i + 1:
-            return broken("SEQ_INVALID", _details(("expected_seq", i + 1), ("found_seq", seq), ("ward_entry_id", eid)))
+        if seq != first_seq + i:
+            return broken("SEQ_INVALID", _details(("expected_seq", first_seq + i), ("found_seq", seq), ("ward_entry_id", eid)))
         if _str_or_empty(e, "prev_chain_hash") != prev:
             return broken(
                 "CHAIN_LINK_BROKEN",
@@ -524,9 +527,13 @@ def _verify_ward_chain(
         expected_key_id = key_id_from_raw_public_key(public_key)
     tips_verified = 0
     sigs_verified = 0
+    tips_outside = []  # a window lists the tips it cannot check, never fails them
     for tip in tips or []:
         tip_seq = _get(tip, "tip_seq")
         at = next((x for x in entries if _js_equal(_get(x, "seq"), tip_seq)), None)
+        if at is None and windowed:
+            tips_outside.append(None if tip_seq is _ABSENT else tip_seq)
+            continue
         if at is None:
             return {
                 "status": "PARTIAL",
@@ -575,6 +582,33 @@ def _verify_ward_chain(
             )
     if require_signatures and sigs_verified == 0:
         return broken("SIGNATURE_REQUIRED", {"message": "requireSignatures is set but no signature was verified"})
+    if windowed:
+        head_seq = _get(last, "seq")
+        return {
+            "status": "PARTIAL",
+            "chain_id": chain_id,
+            "reason": "WINDOWED",
+            "details": {
+                "message": (
+                    f"window seq {_js_string(first_seq)}..{_js_string(head_seq)}: every link, seq and chain hash inside it "
+                    "verified; its first entry is not anchored to genesis (its prev_chain_hash is not checked against "
+                    "any earlier entry)"
+                ),
+                "window_from": first_seq,
+                "window_to": head_seq,
+                "unanchored_seq": first_seq,
+                "unanchored_prev_chain_hash": _get(first, "prev_chain_hash"),
+                "ward_version": _get(last, "ward_version"),
+                "entry_count": len(entries),
+                "head_seq": head_seq,
+                "head_chain_hash": _get(last, "chain_hash"),
+                "genesis_verified": False,
+                "tips_verified": tips_verified,
+                "signatures_verified": sigs_verified,
+                "tips_outside_window": tips_outside,
+                "warnings": warnings,
+            },
+        }
     return {
         "status": "INTACT",
         "chain_id": chain_id,
