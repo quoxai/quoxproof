@@ -432,6 +432,20 @@ def test_keyset_case(vec):
     assert _summary(run_keyset_case(vec)) == _expected(vec)
 
 
+# FND_01M94FSW3660KZSME43G4ZJ9K4: every pinned root must sign the set. Same
+# shape and rule engine as keyset/cases.json, kept in its own file.
+ROTATION_CASES = [pytest.param(v, id=f"{v['name']}->{v['expected_result_code']}") for v in load("keyset/root-rotation-cases.json")["vectors"]]
+
+
+def test_root_rotation_vectors_present():
+    assert len(ROTATION_CASES) > 0
+
+
+@pytest.mark.parametrize("vec", ROTATION_CASES)
+def test_root_rotation_case(vec):
+    assert _summary(run_keyset_case(vec)) == _expected(vec)
+
+
 @pytest.mark.parametrize("vec", ENVELOPE_CASES)
 def test_envelope_case(vec):
     assert _summary(run_envelope_case(vec)) == _expected(vec)
@@ -477,6 +491,7 @@ HANDLED = [
     r"^canon/legacy/ward-pipe-v0\.1\.json$",
     r"^canon/legacy/(quox-sortkeys-v1|volt-canonical-src|volt-sdk-canonical)\.json$",
     r"^keyset/(test-keys|keyset-valid|cases)\.json$",
+    r"^keyset/root-rotation-cases\.json$",
     r"^envelope/cases\.json$",
     r"^canon/ward-canon-1/cases\.json$",
     r"^chain/cases\.json$",
