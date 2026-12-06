@@ -130,6 +130,7 @@ libraries are tools only, pinned in `tools/xcheck/package.json` (`npm ci` there 
 | canon/jcs | `canon/jcs/reject.json` | 7 |
 | canon/jcs | `canon/jcs/depth.json` | 12 |
 | keyset | `keyset/cases.json` | 63 |
+| keyset | `keyset/root-rotation-cases.json` | 6 |
 | envelope | `envelope/cases.json` | 21 |
 
 Also: `keyset/test-keys.json` (seeds, public keys, key_ids) and `keyset/keyset-valid.json` (the
@@ -197,7 +198,7 @@ Key set path (draft section 4):
 1. `alg` must be `Ed25519`, else `UNSUPPORTED_ALG`.
 2. The claimed time must be in the strict time profile, else `ARTIFACT_INVALID` (before any key set work, with or without a key set or time proof).
 3. No key set: with an embedded key, verify with it: `INTEGRITY_ONLY` if it verifies, else `SIGNATURE_INVALID`. Without one: `UNKNOWN_KEY`.
-4. Key set (structure first, including every time and required-null field: `KEYSET_INVALID`): a `set_signatures` entry by a pinned root must verify over jcs(set minus set_signatures), else `KEYSET_SIGNATURE_INVALID` (a malformed set is `KEYSET_INVALID`). `seq < last_seen_seq` is `KEYSET_ROLLBACK` (equal is fine).
+4. Key set (structure first, including every time and required-null field: `KEYSET_INVALID`): a `set_signatures` entry by EVERY pinned root must verify over jcs(set minus set_signatures) (the root re-derives to its key_id), else `KEYSET_SIGNATURE_INVALID`; signatures by keys that are not pinned are ignored, and no pinned root at all is `KEYSET_SIGNATURE_INVALID` (a malformed set is `KEYSET_INVALID`). `seq < last_seen_seq` is `KEYSET_ROLLBACK` (equal is fine).
 5. Entries whose `key_id` equals the artifact's: none is `UNKNOWN_KEY`; if none of them re-derives to that key_id from its public key, `KEY_ID_MISMATCH`. Each re-deriving candidate is evaluated (steps 6 to 11); the first VALID wins, else the first candidate's result.
 6. Purpose not listed: `KEY_PURPOSE`.
 7. Embedded key not byte-equal to the resolved key: `EMBEDDED_KEY_MISMATCH`.

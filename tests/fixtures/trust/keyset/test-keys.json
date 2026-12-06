@@ -85,6 +85,13 @@
       "public_key": "hxZSy8SbTNnZ9tEjjOpvlrWkTIgWdGyPSeMyt4qsZFQ",
       "public_key_hex": "871652cbc49b4cd9d9f6d1238cea6f96b5a44c8816746c8f49e332b78aac6454",
       "key_id": "871652cbc49b4cd9"
+    },
+    {
+      "name": "root-next",
+      "seed_hex": "a725b3a9459d82a94f690b7f11eea550ca0d8d246a5a647f9c5f680feb4b7879",
+      "public_key": "4_xiVPSTgFcJE5UdnanBndUlEtVB89xGkkhHKbLgA9Y",
+      "public_key_hex": "e3fc6254f49380570913951d9da9c19dd52512d541f3dc4692484729b2e003d6",
+      "key_id": "e3fc6254f4938057"
     }
   ]
 }

@@ -218,16 +218,24 @@ def _root_verifies(root: Any, s: Mapping[str, Any], data: bytes) -> bool:
 
 
 def verify_keyset(doc: Any, pinned_roots: Iterable[Mapping[str, Any]], last_seen_seq: Optional[int] = None) -> dict:
-    """Verify a key set: structure, a set signature by a pinned root (the root
-    must re-derive to its key_id), and seq monotonicity. Raises KeysetError."""
+    """Verify a key set: structure, a valid set signature by EVERY pinned root
+    (each root must re-derive to its key_id; signatures by keys that are not
+    pinned are ignored), and seq monotonicity. Raises KeysetError."""
     ks = parse_keyset(doc)
     try:
         data = keyset_signed_bytes(ks)
     except JcsError as e:
         raise KeysetError("KEYSET_INVALID", f"not canonicalisable: {e}") from None
     roots = list(pinned_roots or [])
-    if not any(_root_verifies(r, s, data) for s in ks["set_signatures"] for r in roots):
+    if not roots:
         raise KeysetError("KEYSET_SIGNATURE_INVALID", "no set signature verifies against a pinned root")
+    # EVERY pinned root must have a valid set signature (KEYSET.md: a rotation
+    # set is signed by the old root AND the new root). Signatures by keys that
+    # are not pinned are ignored.
+    for r in roots:
+        if not any(_root_verifies(r, s, data) for s in ks["set_signatures"]):
+            kid = r.get("key_id") if _is_obj(r) else None
+            raise KeysetError("KEYSET_SIGNATURE_INVALID", f"pinned root {kid} has no valid set signature")
     if last_seen_seq is not None and ks["seq"] < last_seen_seq:
         raise KeysetError("KEYSET_ROLLBACK", f"seq {ks['seq']} is lower than last seen {last_seen_seq}")
     return ks

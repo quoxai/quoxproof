@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from quoxproof.cose import CborError, CborTag, cbor_decode, cbor_encode, sign_cose_sign1, verify_cose_sign1
 from quoxproof.jcs import JcsError, jcs_canonicalize
-from quoxproof.keyset import encode_base64url, key_id_from_raw_public_key, keyset_signed_bytes, parse_utc_time
+from quoxproof.keyset import KeysetError, encode_base64url, key_id_from_raw_public_key, keyset_signed_bytes, parse_utc_time, verify_keyset
 from quoxproof.profiles import ProfileNotImplementedError, canonicalize_for_profile
 from quoxproof.verify_artifact import TrustContext, _raw_public_key, sign_json_envelope, verify_json_envelope
 
@@ -154,3 +154,84 @@ def test_profile_dispatch_and_stubs():
     for p in ("quox-sortkeys-v1", "ward-pipe-v0.1", "nope"):
         with pytest.raises(ProfileNotImplementedError):
             canonicalize_for_profile(p, {})
+
+
+# --- every pinned root must sign the set (FND_01M94FSW3660KZSME43G4ZJ9K4) ----
+# KEYSET.md: a rotation set is signed by the old root AND the new root, so
+# verify_keyset requires a valid set signature by EVERY pinned root; signatures
+# by keys that are not pinned are ignored.
+
+
+def _root():
+    priv = Ed25519PrivateKey.generate()
+    raw = _raw_public_key(priv)
+    kid = key_id_from_raw_public_key(raw)
+    return priv, {"key_id": kid, "alg": "Ed25519", "public_key": encode_base64url(raw)}
+
+
+def _signed_by(body, *signers):
+    data = keyset_signed_bytes(body)
+    return {
+        **body,
+        "set_signatures": [
+            {"key_id": (as_pin or pin)["key_id"], "alg": "Ed25519", "sig": encode_base64url(priv.sign(data))}
+            for priv, pin, as_pin in signers
+        ],
+    }
+
+
+def _every_root_fixture():
+    _, _, ctx = fresh_keyset()
+    body = {k: v for k, v in ctx.keyset.items() if k != "set_signatures"}
+    return body, _root(), _root(), _root()
+
+
+def _sig_error(doc, pins):
+    with pytest.raises(KeysetError) as e:
+        verify_keyset(doc, pins)
+    assert e.value.code == "KEYSET_SIGNATURE_INVALID"
+    return str(e.value)
+
+
+def test_single_pinned_root_signing_passes():
+    body, (rp, root), _, _ = _every_root_fixture()
+    assert verify_keyset(_signed_by(body, (rp, root, None)), [root])["seq"] == 1
+
+
+def test_two_pinned_roots_both_signing_passes():
+    body, (rp, root), (np_, nxt), _ = _every_root_fixture()
+    assert verify_keyset(_signed_by(body, (rp, root, None), (np_, nxt, None)), [root, nxt])["seq"] == 1
+
+
+def test_stripped_second_root_signature_fails_naming_the_root():
+    body, (rp, root), (_, nxt), _ = _every_root_fixture()
+    msg = _sig_error(_signed_by(body, (rp, root, None)), [root, nxt])
+    assert f"pinned root {nxt['key_id']} has no valid set signature" in msg
+
+
+def test_stripped_first_root_signature_fails():
+    body, (_, root), (np_, nxt), _ = _every_root_fixture()
+    assert root["key_id"] in _sig_error(_signed_by(body, (np_, nxt, None)), [root, nxt])
+
+
+def test_present_but_invalid_pinned_root_signature_fails():
+    body, (rp, root), (_, nxt), _ = _every_root_fixture()
+    # nxt's entry is present but made with root's key, so it does not verify for nxt.
+    doc = _signed_by(body, (rp, root, None), (rp, root, nxt))
+    assert nxt["key_id"] in _sig_error(doc, [root, nxt])
+
+
+def test_unpinned_extra_signer_is_ignored():
+    body, (rp, root), (np_, nxt), (op, outsider) = _every_root_fixture()
+    assert verify_keyset(_signed_by(body, (rp, root, None), (np_, nxt, None)), [root])["seq"] == 1
+    assert verify_keyset(_signed_by(body, (op, outsider, None), (rp, root, None)), [root])["seq"] == 1
+
+
+def test_only_unpinned_signers_fails():
+    body, (_, root), _, (op, outsider) = _every_root_fixture()
+    _sig_error(_signed_by(body, (op, outsider, None)), [root])
+
+
+def test_no_pinned_roots_still_fails():
+    body, (rp, root), _, _ = _every_root_fixture()
+    _sig_error(_signed_by(body, (rp, root, None)), [])

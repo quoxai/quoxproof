@@ -1,8 +1,8 @@
 {
   "source": "github.com/quoxai/ward vectors/trust",
-  "commit": "328239ca3234280baa001938efadc077640b9ee4",
+  "commit": "73bf788d5d81c0f2b37ece6aae7d16f805208d58",
   "files": {
-    "README.md": "adbb41bc675d4321bfffb8414f5398475acc7b138a3008bf7db9a9c6f7aeeff2",
+    "README.md": "bece2f61b875ae2c00cf41496544d8f7e3a19dd20cb57724fc374d276c41a036",
     "canon/jcs/depth.json": "2262f38ec45cbee730bda40b41ceec9261686da24e936b92da49fa76723b6773",
     "canon/jcs/escapes.json": "5a6096501f81a7790ac6dd1ef23e6290f4230214c612b63a08bad0fdc0100e34",
     "canon/jcs/numbers.json": "867ded9dea8c0e549b8a8347044b4c9a0fc1b85e7a85c72adbeb066a1e004d1d",
@@ -18,6 +18,7 @@
     "envelope/cases.json": "8bf143697ded8f6b6b42cfbce511dfe2e102c10e3a669743ef67a150ae6db78e",
     "keyset/cases.json": "829dab15db40dbfdcf0922d49aad5afa293112a3acf9223ae4bd5d7dab743604",
     "keyset/keyset-valid.json": "e0cdae9476207e7ca9a5386d9da4831fc7eb444fb025d33cc691312cd8593ec4",
-    "keyset/test-keys.json": "e6168dcad8af59c88f2ff23beeffc30f768945ed816a5fd4bdb32dc40f546f3c"
+    "keyset/root-rotation-cases.json": "d838d347ec167d82411c24d74e251b9505c1b0d8b11131abb4a873750258dc8a",
+    "keyset/test-keys.json": "42722318a7e48f2b0edd46b782192fe791c7335acccb0c434fe3845da9e594f9"
   }
 }
