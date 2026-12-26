@@ -61,6 +61,11 @@ key inside the file is never used. The key that signed the receipts cannot also 
 the witness. If the witness does not hold, the command says why and exits 1, even
 when the receipts themselves are intact.
 
+Every entry must name the chain the file names. WARD version 0.1 entries join their
+fields with `|` before hashing, so a 0.1 entry with `|` inside any field is refused:
+the same signed hash could be read with another date or id. Version 0.2 entries do
+not have this problem.
+
 A pass means the holder of that key recorded this chain head, at the time on their
 own clock. It does not mean the tool calls were right, or that they ran in a
 governed plane. The check is all that exists so far: no command here sends a

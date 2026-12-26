@@ -9,9 +9,12 @@ when all of this holds, and every answer names the first point that failed:
   because whoever made the file could have put it there;
 - that key did not sign the receipts or the checkpoint: a chain you sign yourself is
   an anchor (see tip.py), not a witness;
-- the WARD chain verifies, and every tip in it is signed by that key;
+- every entry belongs to the chain the file names, the WARD chain verifies, and every
+  tip in it is signed by that key;
 - an entry holds the checkpoint's hash and id, and a signed tip at or after that entry
-  covers it. A tip outside the supplied entries is not checked, so it covers nothing.
+  covers it. A tip outside the supplied entries is not checked, so it covers nothing;
+- that entry can be read in only one way. A ward_version 0.1 hash joins the fields with
+  "|", so an entry with "|" inside a field could be cut to show another date or id.
 
 What it proves: the holder of the witness key recorded this chain head, by its own
 clock. Not that the tool calls were right, or that they ran in a governed plane.
@@ -22,8 +25,9 @@ from __future__ import annotations
 import base64
 from typing import Any, Mapping, Optional, Sequence
 
-from .chain import verify_ward_chain
+from .chain import WARD_LEGACY_VERSION, verify_ward_chain
 from .crypto import public_key_from_raw_b64, raw_public_key_b64
+from .wardcanon import MAX_SAFE_INTEGER
 
 
 def _same_key_form(b64: Any) -> Optional[str]:
@@ -35,6 +39,10 @@ def _same_key_form(b64: Any) -> Optional[str]:
 def _embedded_key(signed: Any) -> Any:
     sig = signed.get("sig") if isinstance(signed, Mapping) else None
     return sig.get("public_key") if isinstance(sig, Mapping) else None
+
+
+def _is_seq(v: Any) -> bool:
+    return type(v) is int and 1 <= v <= MAX_SAFE_INTEGER
 
 
 def verify_witness(
@@ -72,6 +80,10 @@ def verify_witness(
         isinstance(rows, list) and rows and all(isinstance(r, Mapping) for r in rows) for rows in (entries, tips)
     ):
         return no("witness_file_malformed")
+    if not all(_is_seq(e.get("seq")) for e in entries) or not all(_is_seq(t.get("tip_seq")) for t in tips):
+        return no("witness_file_malformed")
+    if any(e.get("chain_id") != chain_id for e in entries):
+        return no("witness_chain_id_mismatch")
 
     result = verify_ward_chain(
         chain_id, entries, tips=tips, public_key=base64.b64decode(witness_key), require_signatures=True
@@ -86,8 +98,10 @@ def verify_witness(
     )
     if entry is None:
         return no("checkpoint_not_in_witness_chain")
+    if entry["ward_version"] == WARD_LEGACY_VERSION and any("|" in v for v in entry.values() if isinstance(v, str)):
+        return no("witness_entry_ambiguous")
     seqs = {e["seq"] for e in entries}
-    if not any(t.get("tip_seq") in seqs and t["tip_seq"] >= entry["seq"] for t in tips):
+    if not any(t["tip_seq"] in seqs and t["tip_seq"] >= entry["seq"] for t in tips):
         return no("entry_not_covered_by_a_signed_tip")
     return {
         "available": True,
