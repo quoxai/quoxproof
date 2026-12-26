@@ -15,6 +15,8 @@ import copy
 import json
 import os
 
+import pytest
+
 DIR = os.path.join(os.path.dirname(__file__), "fixtures", "trust")
 
 
@@ -101,3 +103,48 @@ def test_empty_chain_is_intact_at_genesis():
     r = verify_ward_chain("ward:org/acme/env/production", [])
     assert r["status"] == "INTACT" and r["head_chain_hash"] == ward_genesis_hash("ward:org/acme/env/production")
     assert (r["entry_count"], r["head_seq"], r["ward_version"]) == (0, 0, "0.2")
+
+
+# --- integers too large for a double: JavaScript reads them as Infinity, so the
+# --- walker must answer with a verdict and never raise (docstring: "Never raises")
+HUGE = 10**400
+
+
+@pytest.mark.parametrize("seq,text", [(HUGE, "Infinity"), (-HUGE, "-Infinity"), (2**1024, "Infinity")])
+def test_entry_seq_too_large_for_a_double_is_schema_invalid(seq, text):
+    inp = copy.deepcopy(_case("tip_signed_intact")["input"])
+    inp["entries"][0]["seq"] = seq
+    r = _verify(inp)
+    assert (r["status"], r["reason"]) == ("BROKEN", "SCHEMA_INVALID")
+    assert (r["details"]["field"], r["details"]["rule"]) == ("seq", "seq-range")
+    assert r["details"]["message"].endswith(f", got {text}")
+
+
+@pytest.mark.parametrize("seq", [HUGE, -HUGE])
+def test_later_entry_seq_too_large_for_a_double_is_schema_invalid(seq):
+    inp = copy.deepcopy(_case("tip_signed_intact")["input"])
+    inp["entries"][-1]["seq"] = seq
+    r = _verify(inp)
+    assert (r["status"], r["reason"]) == ("BROKEN", "SCHEMA_INVALID")
+
+
+@pytest.mark.parametrize("sig", [HUGE, -HUGE])
+def test_tip_sig_too_large_for_a_double_never_counts_as_verified(sig):
+    inp = copy.deepcopy(_case("tip_signed_intact")["input"])
+    inp["tips"][0]["sig"] = sig
+    r = _verify(inp)
+    assert r["status"] == "INTACT" and r["signatures_verified"] == 0
+    assert any("has a signature but no public key" in w for w in r["warnings"])
+    r = _verify(inp, keyset=_ctx())
+    assert (r["status"], r["reason"]) == ("BROKEN", "TIP_SIGNATURE_INVALID")
+    r = _verify(inp, public_key=bytes(32), expected_key_id=inp["tips"][0]["key_id"])
+    assert (r["status"], r["reason"]) == ("BROKEN", "TIP_SIGNATURE_INVALID")
+
+
+@pytest.mark.parametrize("tip_id,text", [(HUGE, "Infinity"), (-HUGE, "-Infinity"), ([HUGE, 1], "Infinity,1")])
+def test_tip_id_too_large_for_a_double_is_named_in_the_warning(tip_id, text):
+    inp = copy.deepcopy(_case("tip_signed_intact")["input"])
+    inp["tips"][0]["tip_id"] = tip_id
+    r = _verify(inp)
+    assert r["status"] == "INTACT" and r["signatures_verified"] == 0
+    assert any(w.startswith(f"tip {text} has a signature") for w in r["warnings"])
