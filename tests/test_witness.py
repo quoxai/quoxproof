@@ -6,7 +6,7 @@ import json
 import pytest
 
 from quoxproof import cli
-from quoxproof.chain import GENESIS_PREV_HASH, ward_chain_hash_v0_2, ward_genesis_hash
+from quoxproof.chain import GENESIS_PREV_HASH, ward_chain_hash_v0_1, ward_chain_hash_v0_2, ward_genesis_hash
 from quoxproof.crypto import generate_keypair, raw_public_key_b64, sign_hash
 from quoxproof.receipt import build_receipt
 from quoxproof.tip import build_tip
@@ -149,6 +149,60 @@ def test_a_tip_outside_the_window_covers_nothing(w):
     w.witness["entries"] = [*w.witness["entries"][1:], late]
     w.witness["tips"].append({"tip_id": "far", "tip_seq": 99, "tip_chain_hash": "e" * 64, "sig": "AAAA"})
     assert (w.rung()["verified"], w.rung()["reason"]) == (False, "entry_not_covered_by_a_signed_tip")
+
+
+@pytest.mark.parametrize("skip", [0, 1])
+def test_a_file_that_names_another_chain_is_refused(w, skip):
+    w.witness["entries"] = w.witness["entries"][skip:]
+    w.witness["chain_id"] = "ward:org/some-famous-witness"
+    assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_chain_id_mismatch")
+
+
+def _legacy(w, source_id):
+    """Rebuild the witness chain as ward_version 0.1, where the hash joins the fields with "|"."""
+    w.build(source_id, w.tip["tip_chain_hash"])
+    prev = ward_genesis_hash(CHAIN)
+    for e in w.witness["entries"]:
+        e.update(ward_version="0.1", prev_chain_hash=prev)
+        prev = e["chain_hash"] = ward_chain_hash_v0_1(e)
+    w.witness["tips"] = [_ward_tip(w.ward, w.witness["entries"][2], w.ward.key_id)]
+
+
+def test_a_plain_0_1_entry_still_counts(w):
+    _legacy(w, w.tip["tip_id"])
+    assert (w.rung()["verified"], w.rung()["witnessed_at"]) == (True, "2026-12-26T01:00:02.000Z")
+
+
+def test_a_0_1_entry_cut_in_other_places_cannot_change_the_date(w):
+    _legacy(w, "2020-01-01T00:00:00.000Z|VOLT|" + w.tip["tip_id"])
+    e = w.witness["entries"][1]
+    e.update(ward_entry_id="|".join([e["ward_entry_id"], e["witnessed_at"], e["source_kind"]]),
+             witnessed_at="2020-01-01T00:00:00.000Z", source_kind="VOLT", source_id=w.tip["tip_id"])
+    assert ward_chain_hash_v0_1(e) == e["chain_hash"]  # the same genuine signed hash
+    assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_entry_ambiguous")
+
+
+@pytest.mark.parametrize("field", ["ward_entry_id", "witnessed_at"])
+def test_a_0_1_entry_with_the_separator_in_any_field_is_refused(w, field):
+    _legacy(w, w.tip["tip_id"])
+    e, last = w.witness["entries"][1:]
+    e[field] += "|x"
+    e["chain_hash"] = last["prev_chain_hash"] = ward_chain_hash_v0_1(e)
+    last["chain_hash"] = ward_chain_hash_v0_1(last)
+    w.witness["tips"] = [_ward_tip(w.ward, last, w.ward.key_id)]
+    assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_entry_ambiguous")
+
+
+@pytest.mark.parametrize("skip", [0, 1])
+@pytest.mark.parametrize("bad", [{}, [1], None, "3", True, 10**400])
+def test_a_tip_or_entry_number_that_is_not_a_number_is_malformed(w, skip, bad):
+    w.witness["entries"] = w.witness["entries"][skip:]
+    whole = copy.deepcopy(w.witness)
+    w.witness["tips"].insert(0, {**w.witness["tips"][0], "tip_seq": bad})
+    assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_file_malformed")
+    whole["entries"][-1]["seq"] = bad
+    rung = w.rung(witness=whole)
+    assert (rung["verified"], rung["reason"]) == (False, "witness_file_malformed")
 
 
 def test_receipts_added_after_the_checkpoint_are_not_witnessed(w):
