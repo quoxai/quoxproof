@@ -30,7 +30,10 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     tip = None
     if getattr(args, "tip", None):
         tip = store.load_tip_path(args.tip)
-    result = verify_chain(receipts, pinned_public_key_b64=args.pubkey, tip=tip)
+    witness = store.load_tip_path(args.witness) if args.witness else None
+    result = verify_chain(
+        receipts, pinned_public_key_b64=args.pubkey, tip=tip, witness=witness, witness_public_key_b64=args.witness_key
+    )
     intact = result["status"] == "INTACT"
     tl = result.get("trust_ladder", {})
     ks = tl.get("key_source")
@@ -62,11 +65,18 @@ def _cmd_verify(args: argparse.Namespace) -> int:
                 print(f"  checkpoint:         not supplied  (pin one with `quoxproof checkpoint`)")
             for rung in ("witnessed", "governed_execution", "external_attested"):
                 info = tl.get(rung, {})
+                if info.get("verified"):
+                    print(f"  {rung}: yes  ({info['chain_id']} seq {info['seq']}, {info['witnessed_at']})")
+                    continue
+                if info.get("available"):
+                    print(f"  {rung}: NO  ({info.get('reason', '')})")
+                    continue
                 print(f"  {rung}: not available  ({info.get('reason', '')})")
         else:
             print(f"reason: {result.get('reason')}")
             print(f"details: {json.dumps(result.get('details', {}))}")
-    return 0 if intact else 1
+    # Asking for a witness and not getting one is a failed check, even when the receipts themselves are intact.
+    return 0 if intact and (not args.witness or tl["witnessed"].get("verified")) else 1
 
 
 def _cmd_show(args: argparse.Namespace) -> int:
@@ -122,6 +132,8 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("path", help="path to a session NDJSON file")
     v.add_argument("--pubkey", help="pin a raw base64 Ed25519 public key (identity-verify)")
     v.add_argument("--tip", help="path to a checkpoint (.tip.json) to check the chain head against")
+    v.add_argument("--witness", help="path to a witness file: a WARD chain that holds the checkpoint (needs --tip)")
+    v.add_argument("--witness-key", help="the witness's raw base64 Ed25519 public key, from a source other than the file")
     v.add_argument("--json", action="store_true", help="emit the full result as JSON")
     v.set_defaults(func=_cmd_verify)
 

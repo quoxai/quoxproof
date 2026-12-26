@@ -85,13 +85,29 @@ def verify_chain(
     receipts: Sequence[dict],
     pinned_public_key_b64: str | None = None,
     tip: dict | None = None,
+    witness: Any = None,
+    witness_public_key_b64: str | None = None,
 ) -> dict:
     """Verify an ordered receipt chain. ``receipts`` MUST be seq-ascending.
 
     Returns a result dict with an overall ``status`` in {INTACT, BROKEN},
     per-receipt findings, and the trust ladder. An empty chain is INTACT.
-    An optional ``tip`` (a signed checkpoint) adds the anti-rewrite rung.
+    An optional ``tip`` (a signed checkpoint) adds the anti-rewrite rung. An
+    optional ``witness`` (a WARD chain holding that checkpoint, see witness.py)
+    adds the witnessed rung; it never changes ``status``.
     """
+
+    def upper_rungs() -> dict:
+        checkpoint = _checkpoint_rung(tip, receipts, pinned_public_key_b64)
+        rungs = {"checkpoint": checkpoint, **_higher_rungs()}
+        if witness is not None:
+            from .witness import verify_witness
+
+            rungs["witnessed"] = verify_witness(
+                witness, tip, checkpoint, receipts, witness_public_key_b64, pinned_public_key_b64
+            )
+        return rungs
+
     per_receipt: list[dict] = []
     signatures_verified = 0
     key_sources: set[str] = set()
@@ -107,8 +123,7 @@ def verify_chain(
                 "sig": {"all_valid": True, "verified": 0},
                 "chain": True,
                 "key_source": None,
-                "checkpoint": _checkpoint_rung(tip, receipts, pinned_public_key_b64),
-                **_higher_rungs(),
+                **upper_rungs(),
             },
             "receipts": [],
         }
@@ -217,8 +232,7 @@ def verify_chain(
             "sig": {"all_valid": True, "verified": signatures_verified},
             "chain": True,
             "key_source": overall_key_source,
-            "checkpoint": _checkpoint_rung(tip, receipts, pinned_public_key_b64),
-            **_higher_rungs(),
+            **upper_rungs(),
         },
         "receipts": per_receipt,
     }

@@ -32,9 +32,9 @@ def _entry(seq, prev, source_id, payload_hash):
     return {**e, "chain_hash": ward_chain_hash_v0_2(e)}
 
 
-def _ward_tip(kp, entry):
+def _ward_tip(kp, entry, key_id):
     return {"tip_id": f"T{entry['seq']}", "chain_id": CHAIN, "tip_seq": entry["seq"], "tip_chain_hash": entry["chain_hash"],
-            "entry_count": entry["seq"], "created_at": "2026-12-26T01:01:00.000Z", "key_id": "w",
+            "entry_count": entry["seq"], "created_at": "2026-12-26T01:01:00.000Z", "key_id": key_id,
             "sig": sign_hash(entry["chain_hash"], kp.private_key)}
 
 
@@ -48,12 +48,14 @@ class World:
         self.key = raw_public_key_b64(self.ward.public_key)
         self.build(self.tip["tip_id"], self.tip["tip_chain_hash"])
 
-    def build(self, source_id, payload_hash, tip_at=3, signer=None):
+    def build(self, source_id, payload_hash, tip_at=3, signer=None, key_id=None):
+        """key_id is what the tip claims: the witness's own by default, whoever really signed it."""
         entries, prev = [], ward_genesis_hash(CHAIN)
         for seq, (sid, h) in enumerate([("other-1", "a" * 64), (source_id, payload_hash), ("other-2", "b" * 64)], 1):
             entries.append(_entry(seq, prev, sid, h))
             prev = entries[-1]["chain_hash"]
-        self.witness = {"chain_id": CHAIN, "entries": entries, "tips": [_ward_tip(signer or self.ward, entries[tip_at - 1])]}
+        self.witness = {"chain_id": CHAIN, "entries": entries, "tips": [
+            _ward_tip(signer or self.ward, entries[tip_at - 1], key_id or self.ward.key_id)]}
 
     def rung(self, **kw):
         args = {"tip": self.tip, "witness": self.witness, "witness_public_key_b64": self.key, **kw}
@@ -88,6 +90,12 @@ def test_signed_by_another_key_is_refused(w):
     assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_chain_TIP_SIGNATURE_INVALID")
 
 
+def test_a_tip_that_names_another_key_is_refused(w):
+    other = generate_keypair()
+    w.build(w.tip["tip_id"], w.tip["tip_chain_hash"], signer=other, key_id=other.key_id)
+    assert (w.rung()["verified"], w.rung()["reason"]) == (False, "witness_chain_KEY_ID_MISMATCH")
+
+
 def test_witnessing_yourself_does_not_count(w):
     w.build(w.tip["tip_id"], w.tip["tip_chain_hash"], signer=w.dev)
     rung = w.rung(witness_public_key_b64=raw_public_key_b64(w.dev.public_key))
@@ -111,7 +119,7 @@ def test_an_unsigned_tip_is_refused(w):
 
 
 def test_an_unsigned_later_tip_does_not_borrow_an_earlier_signature(w):
-    first = _ward_tip(w.ward, w.witness["entries"][0])
+    first = _ward_tip(w.ward, w.witness["entries"][0], w.ward.key_id)
     del w.witness["tips"][0]["sig"]
     w.witness["tips"].insert(0, first)
     assert w.rung()["verified"] is False

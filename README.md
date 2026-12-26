@@ -45,6 +45,27 @@ quoxproof verify ~/.quox/proofs/<session>.ndjson --tip ~/.quox/proofs/<session>.
 A checkpoint is a WARD tip by another name (Ed25519 over the head hash). It is an
 anti-rewrite anchor, not third-party witnessing, and the verifier says so.
 
+## Witnessed checkpoints (offline check)
+
+If someone else records your checkpoint in a WARD chain they sign, the verifier can
+check that record with no network:
+
+```
+quoxproof verify <session>.ndjson --tip <session>.tip.json \
+  --witness <witness>.json --witness-key <the witness's public key, base64>
+```
+
+The witness file is `{"chain_id", "entries", "tips"}`: WARD entries in order and the
+signed tips over them. Get the witness's key from the witness, not from the file: a
+key inside the file is never used. The key that signed the receipts cannot also be
+the witness. If the witness does not hold, the command says why and exits 1, even
+when the receipts themselves are intact.
+
+A pass means the holder of that key recorded this chain head, at the time on their
+own clock. It does not mean the tool calls were right, or that they ran in a
+governed plane. The check is all that exists so far: no command here sends a
+checkpoint to a witness or fetches a witness file.
+
 ## In-browser viewer
 
 `viewer/receipt-viewer.html` is a single self-contained page: drop a receipt file
@@ -53,8 +74,9 @@ browser via WebCrypto. No install, no upload, no backend.
 
 Status: local signing, chaining, checkpoints, and offline verification are driven
 end to end (Python + an in-browser verifier). LangChain and MCP auto-hooks are
-driven against the real frameworks. QuoxCORE witnessing and governed execution are
-the upgrade tiers.
+driven against the real frameworks. The witnessed check is tested against made-up
+WARD chains, not yet against a live witness. Sending checkpoints to QuoxCORE and
+governed execution are not built.
 
 ## Canonical forms and WARD chains
 

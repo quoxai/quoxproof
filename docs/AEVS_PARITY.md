@@ -50,6 +50,7 @@ venv), not from marketing copy. File references are to the installed package.
 | Local-first / no account | no (api_key required, POSTs to backend) | **yes** (`~/.quox/proofs/`, no key, no network) |
 | Chain genesis | secret-derived anchor | public constant (64 zeros) |
 | Verifier honesty | receipt == "recorded" | **trust ladder**: sig / chain / key-source / witnessed / governed-execution / external-attested, never collapsed |
+| Witnessed by someone else | not compared | offline check of a WARD chain that holds the checkpoint; sending a checkpoint to a witness is not built |
 | Prove the action ran (not just recorded) | out of scope | QuoxCORE governed-execution tier (L3+) |
 | Blockchain | none | none (by design) |
 
