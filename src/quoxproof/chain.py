@@ -189,6 +189,14 @@ def _js_equal(a: Any, b: Any) -> bool:
     return False
 
 
+def _js_number(v: Any) -> float:
+    """The double JSON.parse gives for a JSON number: an integer too large for one is +-Infinity."""
+    try:
+        return float(v)
+    except OverflowError:
+        return math.inf if v > 0 else -math.inf
+
+
 def _js_string(v: Any) -> str:
     """JavaScript String(v) for a JSON value, as used in template literals."""
     if v is _ABSENT:
@@ -198,7 +206,7 @@ def _js_string(v: Any) -> str:
     if isinstance(v, bool):
         return "true" if v else "false"
     if _is_num(v):
-        f = float(v)
+        f = _js_number(v)
         if math.isnan(f):
             return "NaN"
         if math.isinf(f):
@@ -220,7 +228,7 @@ def _js_truthy(v: Any) -> bool:
     if isinstance(v, bool):
         return v
     if _is_num(v):
-        return v != 0 and not math.isnan(float(v))
+        return v != 0 and not math.isnan(_js_number(v))
     if isinstance(v, str):
         return len(v) > 0
     return True
