@@ -154,7 +154,7 @@ def parse_keyset(doc: Any) -> dict:
     if not isinstance(doc.get("issuer"), str) or not doc.get("issuer"):
         bad("issuer required")
     seq = doc.get("seq")
-    if not (_is_num(seq) and float(seq).is_integer() and abs(seq) <= MAX_SAFE_INTEGER and seq >= 0):
+    if not (_is_num(seq) and 0 <= seq <= MAX_SAFE_INTEGER and float(seq).is_integer()):
         bad("seq must be a non-negative integer")
     if parse_utc_time(doc.get("issued_at")) is None:
         bad("issued_at must be RFC 3339 UTC")
