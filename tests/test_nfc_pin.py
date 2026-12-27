@@ -24,7 +24,7 @@ CJK = "山田太郎"  # a Japanese name, NFC
 CAFE = "café"
 CAFE_NFD = "café"
 NON_NFC_OUTSIDE = "Ḍ̇"  # not NFC (canonical reordering), all assigned
-# U+1C89 CYRILLIC CAPITAL LETTER TJE: added in Unicode 16.0, so Cn in Python 3.12's 15.0.0 data
+# U+1C89 CYRILLIC CAPITAL LETTER TJE: added in Unicode 16.0, so Cn in the data of Python 3.9 to 3.12
 NEW_IN_16 = "Ᲊ"
 # The Unicode data each supported Python ships, typed here and never read from the running one.
 UNICODE_OF_PYTHON = {(3, 9): "13.0.0", (3, 10): "13.0.0", (3, 11): "14.0.0", (3, 12): "15.0.0"}
@@ -54,9 +54,9 @@ def older_data(monkeypatch):
     monkeypatch.setattr(nfc, "is_unassigned", lambda c: c > 0xFF and not nfc.is_noncharacter(c))
 
 
-def test_worker_data_is_15():
-    # The NEW_IN_16 tests below rely on 15.0.0 data (Python 3.12).
-    assert nfc.UNIDATA_VERSION == "15.0.0"
+def test_local_unicode_data_is_the_one_typed_for_this_python():
+    # The NEW_IN_16 tests below rely on data older than 16.0.0 (Python 3.9 to 3.12).
+    assert nfc.UNIDATA_VERSION == LOCAL_UNICODE
     assert nfc.is_unassigned(ord(NEW_IN_16))
 
 
@@ -84,7 +84,7 @@ def test_locally_unassigned_is_unverifiable():
     assert code(lambda: ward_canonicalize({NEW_IN_16: 1})) == "NFC_UNVERIFIABLE"
     with pytest.raises(WardCanonError) as e:
         ward_canonicalize("x" + NEW_IN_16)
-    assert "U+1C89" in str(e.value) and "15.0.0" in str(e.value)
+    assert "U+1C89" in str(e.value) and "(%s)" % LOCAL_UNICODE in str(e.value)
 
 
 def test_locally_unassigned_writers_refuse():
@@ -133,7 +133,7 @@ def test_chain_unassigned_unverifiable():
     assert r["reason"] == "NFC_UNVERIFIABLE"
     assert r["details"]["field"] == "source_id"
     assert r["details"]["seq"] == 1
-    assert r["details"]["unicode_version"] == "15.0.0"
+    assert r["details"]["unicode_version"] == LOCAL_UNICODE
 
 
 def test_chain_unassigned_definite_failure_wins():
