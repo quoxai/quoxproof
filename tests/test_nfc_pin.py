@@ -8,6 +8,8 @@ refused as NFC_UNVERIFIABLE by verifiers and writers alike (never accepted,
 never NON_NFC). The local version is reported for traceability only.
 """
 
+import sys
+
 import pytest
 
 from quoxproof import nfc
@@ -24,6 +26,14 @@ CAFE_NFD = "café"
 NON_NFC_OUTSIDE = "Ḍ̇"  # not NFC (canonical reordering), all assigned
 # U+1C89 CYRILLIC CAPITAL LETTER TJE: added in Unicode 16.0, so Cn in Python 3.12's 15.0.0 data
 NEW_IN_16 = "Ᲊ"
+# The Unicode data each supported Python ships, typed here and never read from the running one.
+UNICODE_OF_PYTHON = {(3, 9): "13.0.0", (3, 10): "13.0.0", (3, 11): "14.0.0", (3, 12): "15.0.0"}
+LOCAL_UNICODE = UNICODE_OF_PYTHON.get(sys.version_info[:2], "no Unicode version typed for this Python")
+# One character per Unicode version that some supported Pythons know and others do not.
+ADDED_IN = {
+    "14.0.0": "\u061d",  # ARABIC END OF TEXT MARK
+    "15.0.0": "\u0cf3",  # KANNADA SIGN COMBINING ANUSVARA ABOVE RIGHT
+}
 NONCHARS = "﷐￿\U0010ffff"
 
 
@@ -234,3 +244,40 @@ def test_nfc_undecidable_canon_vectors_whole_string(monkeypatch):
             got = run_ward_canon(vec)
         assert got == vec["nfc_undecidable"]["expected_by_verifier"]["python"], vec["name"]
         assert run_ward_canon(vec) == vec["expect"], vec["name"]
+
+
+# --- an older Python: decide what its Unicode data knows, refuse the rest, name its version ---
+def _major(version):
+    return int(version.split(".")[0])
+
+
+@pytest.mark.parametrize("added", sorted(ADDED_IN))
+def test_character_newer_than_this_python_is_refused_else_decided(added):
+    ch = ADDED_IN[added]
+    entries = _chain("x" + ch)
+    if _major(LOCAL_UNICODE) >= _major(added):
+        assert nfc.check_nfc(ch) == nfc.IS_NFC
+        assert ward_canonicalize({"a": ch}) == '{"a":"%s"}' % ch
+        assert jcs_canonicalize({"a": ch}) == '{"a":"%s"}' % ch
+        assert receipt_canonicalize(ch) == '"%s"' % ch
+        assert verify_ward_chain("c1", entries)["status"] == "INTACT"
+        return
+    assert nfc.check_nfc(ch) == nfc.UNKNOWN
+    assert code(lambda: jcs_canonicalize({"a": ch})) == "NFC_UNVERIFIABLE"
+    with pytest.raises(ValueError, match="NFC_UNVERIFIABLE"):
+        receipt_canonicalize(ch)
+    with pytest.raises(WardCanonError) as e:
+        ward_canonicalize({"a": ch})
+    assert e.value.code == "NFC_UNVERIFIABLE"
+    assert "U+%04X is unassigned in this Unicode data (%s)" % (ord(ch), LOCAL_UNICODE) in str(e.value)
+    r = verify_ward_chain("c1", entries)
+    assert (r["status"], r["reason"]) == ("UNVERIFIABLE", "NFC_UNVERIFIABLE")
+    assert r["details"]["unicode_version"] == LOCAL_UNICODE
+
+
+@pytest.mark.parametrize("added", sorted(ADDED_IN))
+def test_changed_entry_is_broken_even_with_a_character_this_python_does_not_know(added):
+    entries = _chain("x" + ADDED_IN[added])
+    entries[0]["payload_hash"] = "b" * 64
+    r = verify_ward_chain("c1", entries)
+    assert (r["status"], r["reason"]) == ("BROKEN", "CHAIN_HASH_MISMATCH")

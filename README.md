@@ -94,4 +94,7 @@ governed execution are not built.
   trust vectors (`tests/fixtures/trust/`).
 - NFC is decided with `unicodedata` when every code point is assigned in the local
   Unicode data (stable on every later version, UAX #15); a locally unassigned code point
-  is refused as NFC_UNVERIFIABLE (`quoxproof.nfc`), so verdicts never differ by machine.
+  is refused as NFC_UNVERIFIABLE (`quoxproof.nfc`), so two machines agree or one refuses.
+  An older Python knows fewer characters (3.9 and 3.10 ship Unicode 13, 3.11 ships 14,
+  3.12 ships 15), so it refuses newer ones and names its Unicode version in the refusal.
+  A chain that holds one is UNVERIFIABLE there, or BROKEN if another check fails.

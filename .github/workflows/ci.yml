@@ -7,8 +7,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: from 26.04 on that image has no Python 3.9, and the job stops before any test.
+    runs-on: ubuntu-24.04
     strategy:
+      # Every version reports its own result, also when another one fails.
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
     steps:
